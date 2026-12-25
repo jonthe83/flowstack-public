@@ -107,6 +107,21 @@ if (!function_exists('flow_privat_dir_or')) {
     }
 }
 
+if (!function_exists('flow_tenant_private_id')) {
+    function flow_tenant_private_id(): int
+    {
+        return 1;
+    }
+}
+
+if (!function_exists('flow_tenant_private_dir')) {
+    function flow_tenant_private_dir(?int $tenant = null): string
+    {
+        unset($tenant);
+        return flow_data_dir();
+    }
+}
+
 if (!function_exists('flow_tenant_dir')) {
     function flow_tenant_dir(string $sub = ''): string
     {

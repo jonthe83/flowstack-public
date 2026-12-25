@@ -7,6 +7,7 @@ require_once dirname(__DIR__, 2) . '/src/fullmakt/FullmaktRepository.php';
 require_once dirname(__DIR__, 2) . '/src/fullmakt/FullmaktDomain.php';
 require_once dirname(__DIR__, 2) . '/src/fullmakt/Ports.php';
 require_once __DIR__ . '/status.php';
+require_once __DIR__ . '/s3.php';
 
 function fullmakt_pending_path(string $token): string
 {
@@ -18,7 +19,19 @@ function fullmakt_signed_json_path(string $token): string
     return fullmakt_slot('signed/' . $token . '.json');
 }
 
+/** Platsen på disk. Saknas filen men finns i S3 hämtas den dit först. */
 function fullmakt_signed_pdf_path(string $token): string
+{
+    $path = fullmakt_signed_pdf_slot($token);
+    if (!is_file($path)) {
+        fullmakt_s3_restore($token, 's3_signed', $path);
+    }
+
+    return $path;
+}
+
+/** Bara platsen på disk, aldrig S3. För skrivning, lås och gallring. */
+function fullmakt_signed_pdf_slot(string $token): string
 {
     return fullmakt_slot('signed/' . $token . '.pdf');
 }
@@ -50,7 +63,19 @@ function fullmakt_serve_signed_pdf(string $token): bool
     return true;
 }
 
+/** Platsen på disk. Saknas filen men finns i S3 hämtas den dit först. */
 function fullmakt_original_pdf_path(string $token): string
+{
+    $path = fullmakt_original_pdf_slot($token);
+    if (!is_file($path)) {
+        fullmakt_s3_restore($token, 's3_original', $path);
+    }
+
+    return $path;
+}
+
+/** Bara platsen på disk, aldrig S3. För skrivning, lås och gallring. */
+function fullmakt_original_pdf_slot(string $token): string
 {
     return fullmakt_slot('originals/' . $token . '.pdf');
 }
@@ -366,6 +391,7 @@ function fullmakt_create_doc(array $fields, ?string $pdfBytes = null, ?string $p
     $token = bin2hex(random_bytes(16));
     $doc = fullmakt_stamp_uploader($fields);
     $doc['token'] = $token;
+    unset($doc['s3_original'], $doc['s3_signed']); // en kopia får aldrig peka på ett annat dokuments filer
     // Utkast från e-signeringen får stanna i draft. Övriga skapanden är pending.
     $wanted = strtolower(trim((string) ($fields['status'] ?? '')));
     $doc['status'] = $wanted === 'draft' ? 'draft' : 'pending';
@@ -378,12 +404,16 @@ function fullmakt_create_doc(array $fields, ?string $pdfBytes = null, ?string $p
     }
 
     if ($pdfBytes !== null && $pdfBytes !== '') {
-        $pdfPath = fullmakt_original_pdf_path($token);
+        $pdfPath = fullmakt_original_pdf_slot($token);
         if (file_put_contents($pdfPath, $pdfBytes, LOCK_EX) === false) {
             throw new RuntimeException('Kunde inte spara käll-PDF');
         }
         @chmod($pdfPath, 0640);
         $doc['source_pdf'] = $token . '.pdf';
+        $s3 = fullmakt_s3_save($token, 's3_original', $doc, $pdfBytes);
+        if ($s3 !== null) {
+            $doc['s3_original'] = $s3;
+        }
     }
     if ($previewBytes !== null && $previewBytes !== '') {
         $pngPath = fullmakt_preview_png_path($token);
@@ -395,7 +425,12 @@ function fullmakt_create_doc(array $fields, ?string $pdfBytes = null, ?string $p
     }
 
     if (fullmakt_sql_active()) {
-        fullmakt_sql_put($doc);
+        try {
+            fullmakt_sql_put($doc);
+        } catch (Throwable $e) {
+            fullmakt_s3_drop_unused($token, 's3_original', $doc['s3_original'] ?? null);
+            throw $e;
+        }
         if (function_exists('flow_esign_sync_uploader_column')) {
             flow_esign_sync_uploader_column($token, (string) ($doc['uploaded_by'] ?? ''));
         }
@@ -981,7 +1016,17 @@ function fullmakt_evidence_signed(array $signed): void
 
 function fullmakt_mark_signed(string $token, array $pending, string $pdfBytes, array $extra = []): array
 {
-    $signed = fullmakt_mark_signed_store($token, $pending, $pdfBytes, $extra);
+    // Före radlåset, så att en långsam uppladdning aldrig håller det. Referensen sparas i samma skrivning som signeringen.
+    unset($extra['s3_signed']);
+    $s3 = fullmakt_s3_save($token, 's3_signed', $pending, $pdfBytes);
+    if ($s3 !== null) {
+        $extra['s3_signed'] = $s3;
+    }
+    try {
+        $signed = fullmakt_mark_signed_store($token, $pending, $pdfBytes, $extra);
+    } finally {
+        fullmakt_s3_drop_unused($token, 's3_signed', $s3);
+    }
     fullmakt_evidence_signed($signed);
 
     return $signed;
@@ -1014,7 +1059,7 @@ function fullmakt_mark_signed_store(string $token, array $pending, string $pdfBy
             false
         );
 
-        $pdfPath = fullmakt_signed_pdf_path($token);
+        $pdfPath = fullmakt_signed_pdf_slot($token);
         $pdfTmp = $pdfPath . '.tmp.' . bin2hex(random_bytes(4));
         if (file_put_contents($pdfTmp, $pdfBytes, LOCK_EX) === false) {
             throw new RuntimeException('Kunde inte spara PDF');
@@ -1181,7 +1226,8 @@ function fullmakt_mark_signed_sql(string $token, array $pending, string $pdfByte
         return $winner;
     }
     if (is_array($done)) {
-        if (($done['status'] ?? '') === 'signed' && !is_file(fullmakt_signed_pdf_path($token))) {
+        // Finns en S3-kopia är den facit även när S3 är nere: en ny PDF på disk skulle skymma den och inte stämma med signed_sha256.
+        if (($done['status'] ?? '') === 'signed' && empty($done['s3_signed']) && !is_file(fullmakt_signed_pdf_slot($token))) {
             try {
                 fullmakt_write_signed_pdf($token, $pdfBytes);
             } catch (Throwable $pdfError) {
@@ -1268,7 +1314,7 @@ function fullmakt_signed_pdf_with_lock(string $token, callable $fn): mixed
             $GLOBALS['_FLOW_FULLMAKT_PDF_LOCK_DEPTH'][$key] = $depth;
         }
     }
-    $pdfPath = fullmakt_signed_pdf_path($key);
+    $pdfPath = fullmakt_signed_pdf_slot($key);
     $dir = dirname($pdfPath);
     if (!is_dir($dir) && !@mkdir($dir, 0700, true) && !is_dir($dir)) {
         throw new RuntimeException('Kunde inte spara PDF');
@@ -1314,7 +1360,7 @@ function fullmakt_write_signed_pdf(string $token, string $pdfBytes): void
 /** Tmp-fil i samma katalog som slut-PDF:en. Returnerar sökvägen. */
 function fullmakt_stage_signed_pdf(string $token, string $pdfBytes): string
 {
-    $pdfPath = fullmakt_signed_pdf_path($token);
+    $pdfPath = fullmakt_signed_pdf_slot($token);
     $dir = dirname($pdfPath);
     if (!is_dir($dir) && !@mkdir($dir, 0700, true) && !is_dir($dir)) {
         throw new RuntimeException('Kunde inte spara PDF');
@@ -1330,7 +1376,7 @@ function fullmakt_stage_signed_pdf(string $token, string $pdfBytes): string
 
 function fullmakt_publish_signed_pdf(string $tmp, string $token, bool $onlyIfMissing): void
 {
-    $pdfPath = fullmakt_signed_pdf_path($token);
+    $pdfPath = fullmakt_signed_pdf_slot($token);
     if ($onlyIfMissing && is_file($pdfPath)) {
         fullmakt_discard_signed_pdf_tmp($tmp);
 

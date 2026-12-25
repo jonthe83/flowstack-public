@@ -122,10 +122,15 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 $installing = !empty($_SESSION['fs_install_active']);
 $nonceFile = $privDir . '/.installing';
 $sessionNonce = is_string($_SESSION['fs_install_nonce'] ?? null) ? $_SESSION['fs_install_nonce'] : '';
-if (fs_install_refuses($privDir . '/config.php', $installing, $lockFile, $nonceFile, $sessionNonce)) {
+$justFinished = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET'
+    && !empty($_SESSION['fs_install_just_finished'])
+    && (($_SESSION['step'] ?? '') === 'klar');
+if (!$justFinished && fs_install_refuses($privDir . '/config.php', $installing, $lockFile, $nonceFile, $sessionNonce)) {
     fs_install_forbid();
 }
-if (!$installing) {
+if ($justFinished) {
+    unset($_SESSION['fs_install_just_finished']);
+} elseif (!$installing) {
     $_SESSION['fs_install_active'] = 1;
 }
 /* ---------- (g) Låst efter lyckad installation ---------- */
@@ -218,11 +223,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!fs_write_htaccess($dataDir)) { throw new RuntimeException('Kunde inte skriva data/.htaccess.'); }
             $_SESSION['step'] = 'mysql';
         } elseif ($action === 'mysql') {
-            $m = fs_install_domain_mysql_config($_POST, extension_loaded('pdo_mysql'));
-            try { fs_install_repository_ping(fs_mysql_pdo($m)); }
-            catch (Throwable $e) { throw new RuntimeException('Kunde inte ansluta till databasen. Kontrollera värd, namn, användare och lösenord.'); }
-            $_SESSION['db'] = ['driver' => 'mysql', 'mysql' => $m];
-            $_SESSION['seed'] = !empty($_POST['seed']);
+            $chosen = strtolower(trim((string) ($_POST['driver'] ?? 'mysql')));
+            if ($chosen === 'sqlite') {
+                if (!extension_loaded('pdo_sqlite')) {
+                    throw new RuntimeException('pdo_sqlite saknas på servern.');
+                }
+                $sqlitePath = $privDir . '/flowstack.sqlite';
+                try { fs_install_repository_ping(fs_sqlite_pdo($sqlitePath)); }
+                catch (Throwable $e) { throw new RuntimeException('Kunde inte öppna eller skriva SQLite-filen i data/.private/. Kontrollera skrivrättigheter.'); }
+                $_SESSION['db'] = ['driver' => 'sqlite', 'sqlite_path' => $sqlitePath];
+            } else {
+                $m = fs_install_domain_mysql_config($_POST, extension_loaded('pdo_mysql'));
+                try { fs_install_repository_ping(fs_mysql_pdo($m)); }
+                catch (Throwable $e) { throw new RuntimeException('Kunde inte ansluta till databasen. Kontrollera värd, namn, användare och lösenord.'); }
+                $_SESSION['db'] = ['driver' => 'mysql', 'mysql' => $m];
+            }
+            $_SESSION['seed'] = is_file($root . '/tools/demo_seed.php') && !empty($_POST['seed']);
             $_SESSION['step'] = 'skapa';
         } elseif ($action === 'skapa') {
             $db = $_SESSION['db'] ?? null;
@@ -242,7 +258,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!is_array($db)) { $_SESSION['step'] = 'krav'; throw new RuntimeException('Börja om från första steget.'); }
             if (!fs_save_secret($privDir)) { throw new RuntimeException('Kunde inte spara kakhemligheten.'); }
             fs_install_require_bootstrap($root);
-            fs_install_repository_admin(fs_mysql_pdo($db['mysql']), $admin['email'], $admin['password']);
+            $adminPdo = (($db['driver'] ?? 'mysql') === 'sqlite')
+                ? fs_sqlite_pdo((string) ($db['sqlite_path'] ?? ($privDir . '/flowstack.sqlite')))
+                : fs_mysql_pdo($db['mysql']);
+            fs_install_repository_admin($adminPdo, $admin['email'], $admin['password']);
             $_SESSION['step'] = 'skydd';
         } elseif ($action === 'skydd') {
             fs_write_htaccess($dataDir);
@@ -254,6 +273,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 throw new RuntimeException('Kunde inte skapa data/.installed.');
             }
             $_SESSION['prot'] = $prot;
+            $_SESSION['fs_install_just_finished'] = 1;
             $_SESSION['step'] = 'klar';
         } elseif ($action === 'omstart') {
             $_SESSION['step'] = 'krav';
@@ -271,16 +291,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $labels = ['krav' => '1. Krav', 'mysql' => '2. Databas', 'skapa' => '3. Tabeller', 'admin' => '4. Admin', 'skydd' => '5. Skydd', 'klar' => '6. Klart'];
 $head = '<h1>Installera Flowstack</h1><p class="sub">Steg ' . h($labels[$step] ?? '') . '</p>';
 $errBox = $err !== '' ? '<div class="box e">' . h($err) . '</div>' : '';
-$seedBox = '<label style="font-weight:400"><input type="checkbox" name="seed" value="1"> Läs in exempeldata (påhittade kunder och bokningar)</label>';
+$seedBox = is_file($root . '/tools/demo_seed.php') ? '<label style="font-weight:400"><input type="checkbox" name="seed" value="1"> Läs in exempeldata (påhittade kunder och bokningar)</label>' : '';
 
 switch ($step) {
     case 'mysql':
-        page('Databas', $head . $errBox . '<div class="box i">Flowstack använder MySQL/MariaDB. SQL Express/MS SQL stöds inte och får aldrig användas. Ange uppgifterna till databasen. Du skapar den i webbhotellets kontrollpanel. Lösenordet visas aldrig och skrivs bara till den skyddade konfigurationsfilen.</div>'
+        $hasMysql = extension_loaded('pdo_mysql');
+        $hasSqlite = extension_loaded('pdo_sqlite');
+        $defDriver = $hasSqlite && !$hasMysql ? 'sqlite' : 'mysql';
+        page('Databas', $head . $errBox . '<div class="box i">Välj <b>SQLite</b> (enklast att komma igång — lokal fil i <code>data/.private/flowstack.sqlite</code>, ingen databasserver behövs) eller <b>MySQL / MariaDB</b> (rekommenderas för produktion och större team). Ange port som <code>värd:port</code> vid avvikande port.</div>'
             . '<form method="post" autocomplete="off">' . $csrfField . '<input type="hidden" name="action" value="mysql">'
-            . '<label>Värd (host)</label><input type="text" name="host" value="localhost">'
+            . '<div style="margin:12px 0">'
+            . ($hasSqlite ? '<label style="font-weight:500;display:block;margin:6px 0"><input type="radio" name="driver" value="sqlite"' . ($defDriver === 'sqlite' ? ' checked' : '') . ' onclick="document.getElementById(\'fs-mysql-fields\').style.display=\'none\'"> SQLite (enkel lokal fil, ingen databasserver krävs)</label>' : '')
+            . ($hasMysql ? '<label style="font-weight:500;display:block;margin:6px 0"><input type="radio" name="driver" value="mysql"' . ($defDriver === 'mysql' ? ' checked' : '') . ' onclick="document.getElementById(\'fs-mysql-fields\').style.display=\'block\'"> MySQL / MariaDB (rekommenderas för produktion)</label>' : '')
+            . '</div>'
+            . '<div id="fs-mysql-fields" style="display:' . ($defDriver === 'mysql' ? 'block' : 'none') . '">'
+            . '<label>Värd (host, eller värd:port)</label><input type="text" name="host" value="localhost">'
             . '<label>Databasnamn</label><input type="text" name="name">'
             . '<label>Användare</label><input type="text" name="user">'
             . '<label>Lösenord</label><input type="password" name="pass" autocomplete="new-password">'
+            . '</div>'
             . $seedBox . '<button>Testa anslutningen och fortsätt</button></form>');
     case 'skapa':
         $d = $_SESSION['db']['driver'] ?? '?';
@@ -302,7 +331,7 @@ switch ($step) {
     case 'klar':
         $prot = $_SESSION['prot'] ?? null;
         $pmsg = $prot === true ? '<span class="ok">data/ är spärrad från webben.</span>' : '<span class="warn">Skyddet kunde inte testas automatiskt. Öppna <code>/data/.htaccess</code> i webbläsaren: du ska få 403 eller 404.</span>';
-        unset($_SESSION['fs_install_active'], $_SESSION['fs_install_nonce']);
+        unset($_SESSION['fs_install_active'], $_SESSION['fs_install_nonce'], $_SESSION['fs_install_just_finished']);
         session_destroy();
         page('Klart', '<h1>Flowstack är installerat</h1><div class="box s">Allt klart. Installationsguiden är nu låst (<code>data/.installed</code>).</div><p>' . $pmsg . '</p>'
             . '<p><a href="./">Gå till Flowstack och logga in med din e-postadress och ditt lösenord</a></p><p class="steps">Ta gärna bort <code>install.php</code> från servern. För att köra guiden igen: ta bort <code>data/.installed</code>.</p>');

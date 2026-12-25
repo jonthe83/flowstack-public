@@ -149,9 +149,7 @@ function flow_pdo_schema_on_request(): bool
 /** Endast testharnessen/CI, aldrig produktion. */
 function flow_pdo_connect_sqlite(): PDO
 {
-    if (!flow_sqlite_harness()) {
-        throw new RuntimeException('sqlite stöds inte i produktion. Bara MySQL/MariaDB.');
-    }
+
     $path = (string) flow_config()['db']['sqlite_path'];
     $key = 'sqlite:' . $path;
     $cached = flow_pdo_pool_get($key);

@@ -244,7 +244,7 @@ function flow_fullmakt_signed_rows(): array
     $sqlDocs = flow_fullmakt_signed_sql_docs();
     foreach (flow_fullmakt_signed_tokens() as $token) {
         $pdfPath = flow_fullmakt_signed_resolve($token, 'pdf');
-        if ($pdfPath === null) {
+        if ($pdfPath === null && empty($sqlDocs[$token]['s3_signed'])) {
             continue;
         }
         $doc = is_array($sqlDocs) && isset($sqlDocs[$token]) && is_array($sqlDocs[$token]) ? $sqlDocs[$token] : null;
@@ -472,7 +472,8 @@ function flow_fullmakt_signed_find_pdf(string $publicId): ?string
         if (flow_fullmakt_signed_token_is_test($token, $testFlags)) {
             continue;
         }
-        $pdf = flow_fullmakt_signed_resolve($token, 'pdf');
+        $pdf = flow_fullmakt_signed_resolve($token, 'pdf')
+            ?? (function_exists('fullmakt_signed_pdf_path') ? fullmakt_signed_pdf_path($token) : null);
         if ($pdf !== null && is_file($pdf) && is_readable($pdf)) {
             $found = $pdf;
             break;

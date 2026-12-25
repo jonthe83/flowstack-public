@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/shield.php';
-require_once __DIR__ . '/bugg_github.php';
+if (is_file(__DIR__ . '/bugg_github.php')) { require_once __DIR__ . '/bugg_github.php'; }
 require_once __DIR__ . '/rate_file.php';
 require_once __DIR__ . '/logg/LogDomain.php';
 require_once __DIR__ . '/logg/severity.php';

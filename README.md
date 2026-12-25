@@ -9,11 +9,15 @@ Detta är den **öppna singel-tenant-versionen** av Flowstack. Den körs som en 
 ## Krav
 
 - **PHP 8.0 eller senare** (8.2+ rekommenderas).
-- **Obligatoriska PHP-tillägg:** `mbstring`, `pdo`, `json`.
-- **Rekommenderade tillägg:** `pdo_mysql` (för produktion), `pdo_sqlite` (för lokal testning), `curl`, `intl`, `gd`, `zip`, `openssl`.
-- **Databas:** MySQL eller MariaDB (`pdo_mysql`) för produktion. SQLite (`pdo_sqlite`) stöds för lokal testning.
+- **Obligatoriska PHP-tillägg:** `mbstring`, `pdo`, `json`, samt minst en av `pdo_sqlite` (SQLite) eller `pdo_mysql` (MySQL/MariaDB).
+- **Rekommenderade tillägg:** `curl`, `intl`, `gd`, `zip`, `openssl`.
+- **Databas:**
+  - **SQLite** (`pdo_sqlite`) — enklast att komma igång; lagras lokalt i `data/.private/flowstack.sqlite` utan separat databasserver.
+  - **MySQL eller MariaDB** (`pdo_mysql`) — rekommenderas för produktion, större team och hög belastning.
 - **HTTPS** och egen domän eller underdomän, t.ex. `app.example.com`.
-- Apache med `.htaccess` eller motsvarande nginx-regler som blockerar publik webbåtkomst till `data/`, `private/`, `src/` och `config/`.
+- **Webbserver:** Apache med `.htaccess` eller Nginx med reglerna i `nginx.example.conf` som blockerar publik webbåtkomst till `data/`, `private/`, `src/` och `config/`.
+
+> **Varning om `php -S`:** PHP:s inbyggda utvecklingsserver (`php -S`) läser **inte** `.htaccess`, vilket gör att känsliga filer i `data/.private/` (t.ex. `config.php`, `passwords.json` och `flowstack.sqlite`) blir publika. Använd aldrig `php -S` i produktion eller på en exponerad värd — använd Apache med `.htaccess` eller Nginx med `nginx.example.conf`.
 
 ## Installation steg för steg
 
@@ -21,14 +25,15 @@ Detta är den **öppna singel-tenant-versionen** av Flowstack. Den körs som en 
 2. Kontrollera att webbservern har skrivrättigheter till mappen `data/`.
 3. Öppna `https://din-doman/install.php` i webbläsaren och följ stegen:
    - Kontrollera PHP-version och tillägg.
-   - Ange databasuppgifter (MySQL/MariaDB).
-   - Skapa ditt första administratörskonto (e-postadress + lösenord).
-   - Verifiera att `data/.htaccess` ger HTTP 403/404 utifrån.
+   - Välj **SQLite** (ingen databasserver behövs) eller **MySQL / MariaDB** (ange värd, databasnamn, användare och lösenord; använder du en annan port än standard anger du `värd:port` i värdfältet).
+   - Skapa `data/.private/config.php` och databasens tabeller automatiskt.
+   - Skapa ditt första administratörskonto (e-postadress + lösenord, minst 12 tecken).
+   - Verifiera att `data/.htaccess` ger HTTP 403/404 utifrån och lås guiden (`data/.installed`).
 4. Ta bort `install.php` när installationen är klar (guiden låser sig även automatiskt med `data/.installed`).
 
 ## Konfiguration (Entra ID, SMS, lagring m.m.)
 
-Alla känsliga uppgifter (databaslösenord, API-nycklar, OAuth-hemligheter) lagras utanför källkoden i `data/.private/` eller `config.php` (som ignoreras av `.gitignore`). Se `config.example.php` för tillgängliga nycklar.
+Alla känsliga uppgifter (databasuppgifter, API-nycklar, OAuth-hemligheter) lagras utanför källkoden i `data/.private/config.php` (som `install.php` skapar med rättigheter `0600`) och andra filer under `data/.private/` (ignoreras av `.gitignore`). Se `config.example.php` för tillgängliga nycklar.
 
 ### Microsoft 365 / Entra ID
 
@@ -48,7 +53,12 @@ SMS-transporten konfigureras via `data/.private/suresms/suresms.json` (eller via
 
 ### Bakgrundsjobb (cron)
 
-Schemalägg `tick.php` (och `sms-cron.php` om SMS används) via webbhotellets cron, t.ex. var 5:e minut.
+Schemalägg `tick.php` (och `sms-cron.php` om SMS används) via serverns eller webbhotellets cron, t.ex. var 5:e minut:
+
+```bash
+*/5 * * * * /usr/bin/php /sokvag/till/flowstack/tick.php >/dev/null 2>&1
+*/5 * * * * /usr/bin/php /sokvag/till/flowstack/sms-cron.php >/dev/null 2>&1
+```
 
 ## Köra tester
 

@@ -22,8 +22,11 @@ function flow_customer_catalog(string $key): mixed
 function flow_default_companies(): array
 {
     $rows = flow_customer_catalog('companies');
+    if (is_array($rows) && $rows !== []) {
+        return $rows;
+    }
 
-    return is_array($rows) ? $rows : [];
+    return ['hq' => ['label' => 'Huvudkontor']];
 }
 
 /** Kunden har config som källa (tenant 1). Andra kunder har bara sina egna rader i SQL, aldrig config eller standardvärden. */

@@ -10,7 +10,7 @@ require_once __DIR__ . '/S3Client.php';
 
 /**
  * Objektlagring för en kund i en bucket. Kunden är låst när objektet skapas och varje metod kräver att nyckeln börjar med
- * exakt tenants/<kund>/. En annan kunds nyckel eller en ogiltig nyckel kastar innan något anrop görs.
+ * exakt tenants/<kund>/ (eller det äldre prefixet, se ownsKey). En annan kunds nyckel eller en ogiltig nyckel kastar innan något anrop görs.
  * Anroparen gör inloggnings- och behörighetskontrollen. Se docs/hetzner-s3.md.
  */
 final class FlowObjectStorage
@@ -35,9 +35,15 @@ final class FlowObjectStorage
         return $key;
     }
 
+    /** Kundens eget prefix: tenants/<kund>/, eller t<kund>/esign/ och t<kund>/fullmakt/ som äldre PDF:er ligger under (inga nya skrivs där). */
+    public static function ownsKey(int $tenant, string $key): bool
+    {
+        return preg_match('#^(?:tenants/' . $tenant . '|t' . $tenant . '/(?:esign|fullmakt))/#', $key) === 1;
+    }
+
     public function keyOk(string $key): bool
     {
-        return str_starts_with($key, 'tenants/' . $this->tenant . '/') && !str_contains($key, "\n") && flow_flow_storage_key_ok($key);
+        return self::ownsKey($this->tenant, $key) && !str_contains($key, "\n") && flow_flow_storage_key_ok($key);
     }
 
     private function check(string $key): void

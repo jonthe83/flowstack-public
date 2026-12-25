@@ -17,6 +17,17 @@ if (PHP_SAPI !== 'cli' && realpath((string) ($_SERVER['SCRIPT_FILENAME'] ?? ''))
  * Den här filen öppnar anslutningen och räknar tabellerna. Pinnen i src/db.php rörs inte.
  */
 
+function fs_sqlite_pdo(string $path): PDO
+{
+    $dir = dirname($path);
+    if (!is_dir($dir) && !@mkdir($dir, 0750, true) && !is_dir($dir)) {
+        throw new RuntimeException('Kan inte skapa mappen för SQLite-databasen.');
+    }
+    $pdo = new PDO('sqlite:' . $path, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+    $pdo->exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON;');
+    return $pdo;
+}
+
 function fs_install_repository_ping(PDO $pdo): void
 {
     $pdo->query('SELECT 1');
@@ -39,15 +50,24 @@ function fs_migrate(string $root, array $db): void
         throw new RuntimeException('Hittar inte src/bootstrap.php. Ligger install.php i appens rot?');
     }
     fs_install_require_bootstrap($root);
-    if ($db['driver'] !== 'mysql') {
-        throw new RuntimeException('Bara MySQL/MariaDB stöds.');
+    $driver = (string) ($db['driver'] ?? 'mysql');
+    if ($driver === 'sqlite') {
+        $pdo = fs_sqlite_pdo((string) ($db['sqlite_path'] ?? ($root . '/data/.private/flowstack.sqlite')));
+        if (!function_exists('flow_migrate_sqlite')) {
+            throw new RuntimeException('Saknar flow_migrate_sqlite i src/db.php');
+        }
+        flow_migrate_sqlite($pdo);
+        $n = fs_install_repository_table_count($pdo, 'sqlite');
+    } elseif ($driver === 'mysql') {
+        $pdo = fs_mysql_pdo($db['mysql']);
+        if (!function_exists('flow_migrate_mysql')) {
+            throw new RuntimeException('Saknar flow_migrate_mysql i src/db.php');
+        }
+        flow_migrate_mysql($pdo);
+        $n = fs_install_repository_table_count($pdo, 'mysql');
+    } else {
+        throw new RuntimeException('Okänd databasdrivrutin.');
     }
-    $pdo = fs_mysql_pdo($db['mysql']);
-    if (!function_exists('flow_migrate_mysql')) {
-        throw new RuntimeException('Saknar flow_migrate_mysql i src/db.php');
-    }
-    flow_migrate_mysql($pdo);
-    $n = fs_install_repository_table_count($pdo, 'mysql');
     if ($n < 1) {
         throw new RuntimeException('Inga tabeller skapades.');
     }
@@ -61,9 +81,10 @@ function fs_migrate(string $root, array $db): void
 function fs_install_repository_admin(PDO $pdo, string $email, string $password): void
 {
     require_once dirname(__DIR__) . '/tenant_config/TenantConfigRepository.php';
-    flow_ensure_users($pdo, 'mysql');
-    flow_ensure_auth_password_login($pdo, 'mysql');
-    flow_ensure_tenant_config($pdo, 'mysql');
+    $driver = ((string) $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite') ? 'sqlite' : 'mysql';
+    flow_ensure_users($pdo, $driver);
+    flow_ensure_auth_password_login($pdo, $driver);
+    flow_ensure_tenant_config($pdo, $driver);
     $hash = password_hash($password, PASSWORD_DEFAULT);
     $now = date('Y-m-d H:i:s');
     $pdo->beginTransaction();

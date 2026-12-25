@@ -880,16 +880,19 @@ function flow_tick_retention(PDO $pdo, ?int $now = null, ?callable $timeUp = nul
     }
     if ($data instanceof PDO) {
         $step('platform_status_events', static function () use ($data): int {
+            if (!is_file(__DIR__ . '/platform_status/PlatformStatusRepository.php')) { return 0; }
             require_once __DIR__ . '/platform_status/PlatformStatusRepository.php';
 
             return FlowPlatformStatusRepository::on($data)->pruneKeepLatest(500); // senaste 500 per kind
         });
         $step('klicktest_runs', static function () use ($data): int {
+            if (!is_file(__DIR__ . '/klicktest/KlicktestRepository.php')) { return 0; }
             require_once __DIR__ . '/klicktest/KlicktestRepository.php';
 
             return FlowKlicktestRepository::on($data)->pruneKeepLatest(500); // runs + info + steg för borttagna körningar
         });
         $step('klicktest_mail', static function () use ($data): int {
+            if (!is_file(__DIR__ . '/klicktest/KlicktestRepository.php')) { return 0; }
             require_once __DIR__ . '/klicktest/KlicktestRepository.php';
 
             return FlowKlicktestRepository::on($data)->pruneMailKeepLatest(500);
@@ -3323,6 +3326,7 @@ function flow_tick_kundkrok_onboard(array &$jobs, float $deadline): void
         if (!$pdo instanceof PDO) {
             return;
         }
+        if (!is_file(__DIR__ . '/tenants/kundkrok_onboard.php')) { return; }
         require_once __DIR__ . '/tenants/kundkrok_onboard.php';
         $driver = flow_tick_lease_driver($pdo);
         if (flow_settings_value($pdo, $driver, flow_tenant_settings_key(FLOW_kundkrok_BYT_KLAR)) !== '1') {
@@ -3364,6 +3368,7 @@ function flow_tick_kundkrok_onboard(array &$jobs, float $deadline): void
 function flow_tick_flowstack_admin_invite(array &$jobs, float $deadline, ?string $mode = null): void
 {
     try {
+        if (!is_file(__DIR__ . '/tenants/flowstack_admin_invite.php')) { return; }
         require_once __DIR__ . '/tenants/flowstack_admin_invite.php';
         $mode ??= FLOW_FSA_INVITE_MODE;
         if ($mode === 'av') {
@@ -3449,6 +3454,7 @@ function flow_tick_tenant_jobs(array &$jobs, float $deadline): void
         try {
             $swapPdo = flow_tick_pdo();
             if ($swapPdo instanceof PDO) {
+                if (!is_file(__DIR__ . '/tenants/kundkrok_byt_kund.php')) { return; }
                 require_once __DIR__ . '/tenants/kundkrok_byt_kund.php';
                 $jobs['kundkrok_byt_kund'] = flow_tick_one('kundkrok_byt_kund', $deadline, static function (float $jobDeadline) use ($swapPdo): array {
                     $r = flow_kundkrok_byt_kund_once($swapPdo, flow_tick_lease_driver($swapPdo), null, $jobDeadline);

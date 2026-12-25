@@ -27,7 +27,11 @@ function fs_requirements(): array
     foreach (['mbstring', 'curl', 'intl', 'gd', 'zip', 'pdo', 'json', 'openssl'] as $ext) {
         $r[] = ['Tillägget ' . $ext, extension_loaded($ext), in_array($ext, ['mbstring', 'pdo', 'json'], true)];
     }
-    $r[] = ['pdo_mysql (MySQL/MariaDB)', extension_loaded('pdo_mysql'), true];
+    $hasMysql = extension_loaded('pdo_mysql');
+    $hasSqlite = extension_loaded('pdo_sqlite');
+    $r[] = ['Databasdrivrutin: pdo_mysql (MySQL/MariaDB) eller pdo_sqlite (SQLite)', $hasMysql || $hasSqlite, true];
+    $r[] = ['pdo_mysql (MySQL/MariaDB — rekommenderas för produktion)', $hasMysql, false];
+    $r[] = ['pdo_sqlite (SQLite — enkel lokal fil utan databasserver)', $hasSqlite, false];
     return $r;
 }
 
@@ -113,6 +117,35 @@ function fs_install_domain_seed_result(int $code, string $out): string
 
 function fs_config_php(array $db, string $tz): string
 {
+    if (($db['driver'] ?? 'mysql') === 'sqlite') {
+        return "<?php
+
+declare(strict_types=1);
+
+"
+            . "if (PHP_SAPI !== 'cli' && realpath((string) (\$_SERVER['SCRIPT_FILENAME'] ?? '')) === realpath(__FILE__)) {
+    http_response_code(403);
+    exit;
+}
+
+"
+            . "// Skapad av install.php " . date('Y-m-d H:i') . "
+return [
+"
+            . "    'timezone' => " . var_export($tz, true) . ",
+"
+            . "    'db' => [
+"
+            . "        'driver' => 'sqlite',
+"
+            . "        'sqlite_path' => __DIR__ . '/flowstack.sqlite',
+"
+            . "        'json_path' => __DIR__ . '/store.json',
+"
+            . "    ],
+];
+";
+    }
     $mysql = $db['mysql'] ?? ['host' => 'localhost', 'name' => '', 'user' => '', 'pass' => ''];
     $out = "<?php\n\ndeclare(strict_types=1);\n\n"
         . "if (PHP_SAPI !== 'cli' && realpath((string) (\$_SERVER['SCRIPT_FILENAME'] ?? '')) === realpath(__FILE__)) {\n    http_response_code(403);\n    exit;\n}\n\n"

@@ -78,9 +78,7 @@ function flow_pdo_has(string $driver): bool
 function flow_driver(): string
 {
     $wanted = strtolower((string) (flow_config()['db']['driver'] ?? (flow_sqlite_harness() ? 'sqlite' : 'mysql')));
-    if ($wanted === 'sqlite' && !flow_sqlite_harness()) {
-        throw new RuntimeException('db.driver sqlite stöds inte i produktion. Sätt driver mysql i config.php (bara MySQL/MariaDB).');
-    }
+
     $mysql = flow_config()['db']['mysql'] ?? [];
     $mysqlReady = $wanted === 'mysql'
         && flow_pdo_has('mysql')

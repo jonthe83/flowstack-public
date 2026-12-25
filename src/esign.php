@@ -2341,13 +2341,13 @@ function flow_esign_redirect(string $code, array $extra = []): never
  */
 function flow_esign_pdf_path(string $token, array $doc): ?string
 {
-    if (strtolower(trim((string) ($doc['status'] ?? ''))) === 'signed' && function_exists('flow_fullmakt_signed_resolve')) {
-        $signed = flow_fullmakt_signed_resolve($token, 'pdf');
-        if ($signed !== null) {
-            return $signed;
-        }
-    }
     flow_esign_boot_store();
+    if (strtolower(trim((string) ($doc['status'] ?? ''))) === 'signed') {
+        $signed = function_exists('flow_fullmakt_signed_resolve') ? flow_fullmakt_signed_resolve($token, 'pdf') : null;
+        $signed ??= fullmakt_signed_pdf_path($token); // borta på disk: hämtas ur S3 om den finns där
+
+        return is_file($signed) ? $signed : null; // visa aldrig det osignerade originalet som signerat
+    }
     $orig = fullmakt_original_pdf_path($token);
 
     return is_file($orig) ? $orig : null;
@@ -3167,17 +3167,16 @@ function flow_esign_signed_original_embedded(array $doc): bool
     if (!function_exists('fullmakt_original_pdf_path') || !function_exists('fullmakt_signed_pdf_path')) {
         return false;
     }
-    $src = fullmakt_original_pdf_path($token);
+    // Originalet hämtas aldrig tillbaka för att gallras: saknas det på disk gäller S3-kopians sparade summa.
+    $src = fullmakt_original_pdf_slot($token);
+    $srcHash = is_file($src) ? (is_readable($src) ? hash_file('sha256', $src) : false) : ($doc['s3_original']['sha256'] ?? false);
+    if (!is_string($srcHash) || !hash_equals($wantSrc, $srcHash)) {
+        return false;
+    }
+    // Den signerade PDF:en måste däremot finnas på riktigt och hämtas ur S3 om disken saknar den.
     $signed = fullmakt_signed_pdf_path($token);
-    if (!is_file($src) || !is_file($signed) || !is_readable($src) || !is_readable($signed)) {
-        return false;
-    }
-    $srcHash = hash_file('sha256', $src);
-    $signedHash = hash_file('sha256', $signed);
-    if (!is_string($srcHash) || !is_string($signedHash)) {
-        return false;
-    }
-    if (!hash_equals($wantSrc, $srcHash) || !hash_equals($wantSigned, $signedHash)) {
+    $signedHash = is_file($signed) && is_readable($signed) ? hash_file('sha256', $signed) : false;
+    if (!is_string($signedHash) || !hash_equals($wantSigned, $signedHash)) {
         return false;
     }
     $head = file_get_contents($signed, false, null, 0, 5);
@@ -3198,11 +3197,8 @@ function flow_esign_original_drop_reason(array $doc, ?DateTimeImmutable $now = n
     }
     $now = $now ?? flow_esign_clock();
     if ($status === 'signed') {
-        if (!flow_esign_signed_original_embedded($doc)) {
-            return '';
-        }
-
-        return flow_esign_original_retention_reached($doc, 'signed_at', $now) ? 'signed' : '';
+        // Tiden först: kontrollen av filerna kan hämta den signerade PDF:en ur S3.
+        return flow_esign_original_retention_reached($doc, 'signed_at', $now) && flow_esign_signed_original_embedded($doc) ? 'signed' : '';
     }
     if (!in_array($status, ['revoked', 'expired', 'pending', 'opened'], true)) {
         return '';
@@ -3234,6 +3230,7 @@ function flow_esign_original_drop_reason(array $doc, ?DateTimeImmutable $now = n
 
 /**
  * Tar bort högst $limit uppladdade original i originals/. Signerad PDF och JSON under signed/ rörs inte.
+ * Varje körning läser 40 dokument och fortsätter där förra slutade; efter det sista fortsätter den från början.
  * Utkast, väntande och giltiga skickade länkar rörs inte, oavsett ålder.
  *
  * @return list<string> publika id för det som raderades
@@ -3242,11 +3239,22 @@ function flow_esign_purge_originals(int $limit = 3): array
 {
     $limit = max(1, min(5, $limit));
     flow_esign_boot_store();
+    fullmakt_s3_sweep_strays();
     $docs = [];
+    $driver = $cursorKey = $cursor = $next = '';
     $pdo = function_exists('flow_data_pdo') ? flow_data_pdo() : null;
     if ($pdo instanceof PDO && function_exists('flow_migrate_ident')) {
         try {
-            foreach (flow_fullmakt_purge_rows($pdo) as $row) {
+            $driver = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? 'mysql' : 'sqlite';
+            $cursorKey = flow_tenant_settings_key('esign_purge_cursor');
+            $cursor = (string) flow_settings_value($pdo, $driver, $cursorKey);
+            $rows = flow_fullmakt_purge_rows($pdo, $cursor);
+            if (count($rows) < 40 && $cursor !== '') {
+                // Slutet nått: fyll på från början, till och med markören.
+                $rows = array_slice(array_merge($rows, array_filter(flow_fullmakt_purge_rows($pdo), static fn (array $row): bool => strcmp((string) $row['token'], $cursor) <= 0)), 0, 40);
+            }
+            $next = count($rows) === 40 ? (string) $rows[39]['token'] : '';
+            foreach ($rows as $row) {
                 if (!is_array($row)) {
                     continue;
                 }
@@ -3260,6 +3268,7 @@ function flow_esign_purge_originals(int $limit = 3): array
             }
         } catch (Throwable) {
             $docs = [];
+            $next = $cursor;
         }
     }
     // Reservvägen bara när SQL saknas. Med SQL och noll rader listas katalogen i onödan (fynd 21).
@@ -3278,10 +3287,13 @@ function flow_esign_purge_originals(int $limit = 3): array
         }
     }
     $deleted = [];
+    $last = $cursor;
     foreach ($docs as $doc) {
         if (count($deleted) >= $limit) {
+            $next = $last;
             break;
         }
+        $last = (string) ($doc['token'] ?? '');
         $reason = flow_esign_original_drop_reason($doc);
         if ($reason === '') {
             continue;
@@ -3290,14 +3302,20 @@ function flow_esign_purge_originals(int $limit = 3): array
         if ($token === '' || !function_exists('fullmakt_original_pdf_path')) {
             continue;
         }
-        $path = fullmakt_original_pdf_path($token);
+        $path = fullmakt_original_pdf_slot($token);
         $root = defined('FULLMAKT_ORIGINALS') ? realpath(FULLMAKT_ORIGINALS) : false;
         $file = is_file($path) ? realpath($path) : false;
-        if (!is_string($root) || !is_string($file) || !str_starts_with($file, $root . DIRECTORY_SEPARATOR)) {
+        $inS3 = is_array($doc['s3_original'] ?? null);
+        if (is_string($file) ? !is_string($root) || !str_starts_with($file, $root . DIRECTORY_SEPARATOR) : !$inS3) {
             continue;
         }
-        if (!@unlink($file)) {
-            continue;
+        if (!fullmakt_s3_delete($doc, 's3_original') || (is_string($file) && !@unlink($file))) {
+            continue; // S3 svarar inte: allt ligger kvar till nästa körning
+        }
+        if ($inS3 && fullmakt_sql_active()) {
+            // Går referensen inte att ta bort görs ett nytt försök nästa körning. Att radera ett borttaget objekt lyckas alltid.
+            FullmaktRepository::on(flow_data_pdo())->forgetS3Original($token, (string) ($doc['s3_original']['key'] ?? ''));
+            fullmakt_sql_cache_forget($token);
         }
         $public = function_exists('flow_fullmakt_signed_public_id')
             ? flow_fullmakt_signed_public_id($token)
@@ -3306,6 +3324,9 @@ function flow_esign_purge_originals(int $limit = 3): array
         if (function_exists('fullmakt_log')) {
             fullmakt_log('esign-purge.log', 'original raderad id=' . $public . ' orsak=' . $reason);
         }
+    }
+    if ($pdo instanceof PDO && $next !== $cursor) {
+        flow_settings_put($pdo, $driver, $cursorKey, $next);
     }
 
     return $deleted;

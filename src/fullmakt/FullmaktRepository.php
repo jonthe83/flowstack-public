@@ -470,6 +470,36 @@ SQL;
         }
     }
 
+    /** Tar bort s3_original ur payloaden när objektet är gallrat. Compare-and-set: en samtidig ändring skrivs aldrig över. */
+    public function forgetS3Original(string $token, string $key): bool
+    {
+        try {
+            $table = $this->table();
+            $tenantSql = 'SELECT payload FROM ' . $table . ' WHERE tenant_id = ? AND token = ?';
+            $sel = $this->pdo->prepare($tenantSql);
+            $sel->execute([flow_tenant_param(), $token]);
+            $old = $sel->fetchColumn();
+            $doc = is_string($old) ? json_decode($old, true) : null;
+            if (!is_array($doc) || ($doc['s3_original']['key'] ?? null) !== $key) {
+                return false;
+            }
+            unset($doc['s3_original']);
+            $new = json_encode($doc, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            if (!is_string($new)) {
+                return false;
+            }
+            $tenantSql = 'UPDATE ' . $table . ' SET payload = ? WHERE tenant_id = ? AND token = ? AND payload = ?';
+            $upd = $this->pdo->prepare($tenantSql);
+            $upd->execute([$new, flow_tenant_param(), $token, $old]);
+
+            return $upd->rowCount() === 1;
+        } catch (Throwable $e) {
+            error_log('fullmakt: S3-referensen kunde inte tas bort (' . get_class($e) . ')');
+
+            return false;
+        }
+    }
+
     private function table(): string
     {
         return $this->ident('fullmakt_docs');
@@ -592,15 +622,19 @@ function flow_fullmakt_claim_send(PDO $pdo, string $token, string $stamp, string
     return $seen->fetchColumn() !== false ? 'busy' : 'missing';
 }
 
-/** @return list<array<string, mixed>> */
-function flow_fullmakt_purge_rows(PDO $pdo): array
+/**
+ * Högst 40 rader efter $after i tokenordning, så att gallringen kan bläddra förbi rader som inte har något kvar att gallra.
+ *
+ * @return list<array<string, mixed>>
+ */
+function flow_fullmakt_purge_rows(PDO $pdo, string $after = ''): array
 {
     $stmt = $pdo->prepare(
         'SELECT token, status, payload FROM ' . flow_migrate_ident($pdo, 'fullmakt_docs')
-        . ' WHERE tenant_id = ? AND status IN (\'revoked\', \'expired\', \'signed\', \'pending\', \'opened\')'
-        . ' ORDER BY created_at ASC LIMIT 40'
+        . ' WHERE tenant_id = ? AND status IN (\'revoked\', \'expired\', \'signed\', \'pending\', \'opened\') AND token > ?'
+        . ' ORDER BY token LIMIT 40'
     );
-    $stmt->execute([flow_tenant_param()]);
+    $stmt->execute([flow_tenant_param(), $after]);
     $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     return is_array($rows) ? $rows : [];
