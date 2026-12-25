@@ -1,0 +1,79 @@
+.esign-sign {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.esign-sign .esign-doc-pages {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.esign-sign .esign-sheet {
+    overflow: auto;
+    max-width: 100%;
+    background: #fff;
+    border: 1px solid #d7d2c8;
+    border-radius: 8px;
+    touch-action: pan-x pan-y pinch-zoom;
+}
+
+.esign-sign .esign-sheet canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.esign-sign .preview-pdf iframe {
+    width: 100%;
+    min-height: 70vh;
+    border: 0;
+}
+
+.esign-sign .primary,
+.esign-sign button,
+.esign-sign .esign-download,
+.esign-sign input[type="text"],
+.esign-sign input[type="email"] {
+    min-height: 44px;
+    font-size: 16px;
+}
+
+.esign-sign button,
+.esign-sign .primary,
+.esign-sign .esign-download {
+    min-width: 44px;
+}
+
+.esign-sign .esign-download {
+    display: inline-flex;
+    align-items: center;
+}
+
+.esign-sign label {
+    display: block;
+    margin: 12px 0;
+}
+
+.esign-sign .esign-consent,
+.esign-sign .esign-check {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.esign-sign .esign-consent input,
+.esign-sign .esign-check input {
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    flex: 0 0 auto;
+}
+
+.esign-sign .esign-auto {
+    margin: 8px 0;
+}
+
+.esign-sign .esign-decline button {
+    background: transparent;
+}

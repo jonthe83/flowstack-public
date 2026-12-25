@@ -1,0 +1,1937 @@
+/* Del 2 av inkorg.css (filuppdelning, KOM-124). Laddas direkt efter inkorg.css, i den här ordningen. */
+body.page-inkorg-vyer .vy-count {
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+body.page-inkorg-vyer .vy-desc {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+body.page-inkorg-vyer .vy-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-left: auto;
+}
+
+body.page-inkorg-vyer .vy-actions form {
+    margin: 0;
+}
+
+body.page-inkorg-vyer .vy-link,
+body.page-inkorg-vyer .vy-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+body.page-inkorg-vyer .vy-link {
+    padding: 0 8px;
+    color: var(--brand);
+    background: transparent;
+}
+
+body.page-inkorg-vyer .vy-ghost {
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+}
+
+body.page-inkorg-vyer .vy-del {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-left: 8px;
+    padding: 0 8px;
+    border: 0;
+    background: transparent;
+    color: var(--danger);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+body.page-inkorg-vyer .vy-form {
+    width: 100%;
+}
+
+body.page-inkorg-vyer .vy-form .plate {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+    padding: 0;
+    background: transparent;
+}
+
+body.page-inkorg-vyer .vy-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+body.page-inkorg-vyer .vy-form input[type="text"],
+body.page-inkorg-vyer .vy-form select,
+body.page-inkorg-vyer .vy-field {
+    min-height: 44px;
+    border-radius: 8px;
+    background: var(--bg-field);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    padding: 0 12px;
+    font: inherit;
+    font-size: 14px;
+}
+
+body.page-inkorg-vyer .vy-form .full {
+    grid-column: 1 / -1;
+}
+
+body.page-inkorg-vyer .vy-choice {
+    margin: 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-raised);
+}
+
+body.page-inkorg-vyer .vy-choice legend {
+    padding: 0 4px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+body.page-inkorg-vyer .vy-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+body.page-inkorg-vyer .vy-form label.vy-check {
+    flex-direction: row;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+body.page-inkorg-vyer .vy-row .vy-field {
+    flex: 1;
+    min-width: 160px;
+}
+
+body.page-inkorg-vyer .vy-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+body.page-inkorg-vyer .vy-check:has(input:checked) {
+    border-color: var(--border-strong);
+    background: var(--bg-raised);
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+body.page-inkorg-vyer .vy-check input {
+    width: 18px;
+    height: 18px;
+}
+
+body.page-inkorg-vyer .vy-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+body.page-inkorg-vyer a.vy-save {
+    text-decoration: none;
+}
+
+body.page-inkorg-vyer .vy-save {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    height: 44px;
+    width: auto;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--brand);
+    color: var(--text-inverse);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+body.page-inkorg-vyer .vy-note {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+    body.page-inkorg-vyer .vy-form .plate {
+        grid-template-columns: 1fr;
+    }
+
+    body.page-inkorg-vyer .vy-actions {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+body.page-inkorg .ix-items .item.ix-it {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    padding: 0;
+    touch-action: pan-y;
+}
+
+body.page-inkorg .ix-under {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+body.page-inkorg .ix-under-read,
+body.page-inkorg .ix-under-close {
+    opacity: 0;
+}
+
+body.page-inkorg .ix-it.is-swipe-left .ix-under {
+    background: #c23b30;
+}
+
+body.page-inkorg .ix-it.is-swipe-left .ix-under-close {
+    opacity: 1;
+    margin-left: auto;
+}
+
+body.page-inkorg .ix-it.is-swipe-right .ix-under {
+    background: #2563eb;
+}
+
+body.page-inkorg .ix-it.is-swipe-right .ix-under-read {
+    opacity: 1;
+}
+
+body.page-inkorg .ix-face {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    background: var(--bg-subtle);
+}
+
+body.page-inkorg .ix-it.is-on .ix-face {
+    background: var(--bg-raised);
+}
+
+body.page-inkorg .ix-it.is-loading .ix-face {
+    box-shadow: inset 3px 0 0 var(--accent, #1f8a70);
+}
+
+body.page-inkorg .ix-face.is-swiping {
+    transition: none;
+}
+
+body.page-inkorg .ix-face.is-snap {
+    transition: transform 160ms ease;
+}
+
+body.page-inkorg .ix-acts {
+    display: none !important;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 2;
+    gap: 6px;
+}
+
+body.page-inkorg .ix-act {
+    min-height: 44px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--bg-control);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+body.page-inkorg .ix-act-close {
+    background: #c23b30;
+    color: #fff;
+}
+
+body.page-inkorg .ix-l1 {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+body.page-inkorg .ix-l1 .ix-nm {
+    flex: 0 1 auto;
+    min-width: 0;
+    font-weight: 700;
+}
+
+body.page-inkorg .ix-l1 .ix-dt {
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+
+body.page-inkorg .ix-l2 {
+    display: block;
+    min-width: 0;
+    margin-top: 2px;
+}
+
+body.page-inkorg .ix-l2 .ix-sub {
+    display: block;
+    margin-top: 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.page-inkorg .ix-it.is-unread .ix-nm {
+    font-weight: 700;
+}
+
+body.page-inkorg .ix-prod {
+    flex: 0 1 auto;
+    max-width: 9rem;
+    padding: 0 6px;
+    border-radius: 9px;
+    background: var(--bg-control);
+    color: var(--text-secondary);
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.6;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.page-inkorg .ix-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+body.page-inkorg .ix-it.is-ix-current {
+    box-shadow: inset 0 0 0 2px var(--brand);
+}
+
+body.page-inkorg .ix-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 40;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 8px 8px 16px;
+    border-radius: 999px;
+    background: var(--bg-raised);
+    color: var(--text-primary);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Vykort under 640px. En rad som scrollar, namnet hålls ihop. */
+@media (max-width: 640px) {
+    body.page-inkorg .crm-stats.smart-grid {
+        display: flex;
+        flex: 0 0 auto;
+        flex-wrap: nowrap;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-width: 0;
+        min-height: min-content;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    body.page-inkorg .crm-stats .smart-tile {
+        flex: 0 0 auto;
+        min-width: max-content;
+        max-width: none;
+        min-height: 64px;
+        padding: 8px 12px;
+    }
+
+    body.page-inkorg .crm-stats .smart-tile b {
+        font-size: 1.25rem;
+    }
+
+    body.page-inkorg .crm-stats .smart-tile span {
+        white-space: nowrap;
+        overflow: visible;
+        line-height: 1.25;
+        font-size: 12px;
+        display: block;
+    }
+
+    body.page-inkorg .crm-stats .smart-tile.is-on {
+        background: var(--bg-raised);
+        color: var(--text-primary);
+        box-shadow: inset 0 0 0 2px var(--brand);
+    }
+}
+
+/* Trådvyn, skiss v2. Mått från skissen. Statusfärgerna är --status-open/park/closed
+   (mint, gul, grå). Ytor och primärfärg följer befintliga tema-variabler. */
+body.page-inkorg .ix-conv:has(.ix-v2) {
+    display: block;
+}
+
+body.page-inkorg .ix.is-open .ix-v2 .ix-back {
+    display: inline-flex;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+html.theme-light body.page-inkorg .ix-v2 {
+    --ix-note: #fff6d6;
+    --ix-noteBd: #f0d77a;
+}
+
+html.theme-dark body.page-inkorg .ix-v2 {
+    --ix-note: #2e2814;
+    --ix-noteBd: #6b5a1e;
+}
+
+body.page-inkorg .ix-v2 .ix-casehead {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+body.page-inkorg .ix-v2 .ix-casehead .ix-flash {
+    flex: 1 1 100%;
+}
+
+body.page-inkorg .ix-v2 .ix-h1 {
+    flex: 1 1 160px;
+    margin: 0;
+    min-width: 0;
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: 0;
+    color: var(--text-primary);
+}
+
+body.page-inkorg .ix-v2 .ix-grok {
+    margin: 8px 0 0;
+    padding: 0;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--text-secondary);
+}
+
+body.page-inkorg .ix-v2 .ix-grok b {
+    color: var(--brand);
+    font-weight: 600;
+}
+
+body.page-inkorg .ix-v2 .ix-grokstrip .ix-grok {
+    margin: 0;
+}
+
+body.page-inkorg .ix-v2 .ix-quoteline {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+
+body.page-inkorg .ix-v2 .ix-quoteline.is-queued,
+body.page-inkorg .ix-offerstat.is-queued {
+    color: var(--brand, #0b57d0);
+}
+
+body.page-inkorg .ix-v2 .ix-quoteline.is-fail,
+body.page-inkorg .ix-offerstat.is-fail {
+    color: #b42318;
+    font-weight: 600;
+}
+
+body.page-inkorg .ix-panel-quote {
+    margin: 8px 0 6px;
+}
+
+body.page-inkorg .ix-offerstat {
+    margin-top: 2px;
+    font-size: 11.5px;
+    line-height: 1.35;
+    color: var(--text-secondary);
+}
+
+body.page-inkorg .ix-offerstat.is-sent {
+    color: var(--text-secondary);
+}
+
+body.page-inkorg .ix-v2 .ix-sentmail {
+    margin: 2px 0 0;
+}
+
+body.page-inkorg .ix-v2 .ix-sentmail summary {
+    display: inline;
+    cursor: pointer;
+    color: var(--brand);
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+body.page-inkorg .ix-v2 .ix-sentmail .ix-sec {
+    margin-top: 6px;
+}
+
+body.page-inkorg .ix-v2 .ix-sentmail .ix-body {
+    white-space: pre-wrap;
+    margin-top: 4px;
+    max-height: 240px;
+    overflow: auto;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+body.page-inkorg .ix-v2 .ix-field {
+    margin: 8px 0 0;
+}
+
+body.page-inkorg .ix-v2 .ix-field > span,
+body.page-inkorg .ix-v2 .ix-field > select {
+    display: block;
+}
+
+body.page-inkorg .ix-v2 .ix-field > span {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+body.page-inkorg .ix-v2 .ix-field select {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 2px;
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 13px;
+}
+
+body.page-inkorg .ix-v2 .ix-hint {
+    margin: 6px 0 10px;
+    font-size: 11.5px;
+    color: var(--text-secondary);
+}
+
+@media (min-width: 761px) {
+    body.page-inkorg .ix-kund-toggle {
+        display: none;
+    }
+
+    body.page-inkorg .ix-kund-body,
+    body.page-inkorg .ix-kund-body[hidden] {
+        display: block !important;
+    }
+
+    body.page-inkorg .ix-v2 .ix-side {
+        min-width: 200px;
+    }
+}
+
+body.page-inkorg .ix-v2 .ix-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+body.page-inkorg .ix-v2 form.ix-headform {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+}
+
+body.page-inkorg .ix-v2 .ix-chip {
+    height: auto;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    font: 500 14px/1 var(--font);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+body.page-inkorg .ix-v2 .ix-pill {
+    border: none;
+    height: auto;
+    min-height: 44px;
+    white-space: nowrap;
+}
+
+body.page-inkorg .ix-s-open,
+body.page-inkorg .ix-v2 .ix-s-open {
+    background: var(--status-open);
+    color: var(--status-open-ink);
+    -webkit-text-fill-color: var(--status-open-ink);
+}
+
+body.page-inkorg .ix-s-park,
+body.page-inkorg .ix-v2 .ix-s-park {
+    background: var(--status-park);
+    color: var(--status-park-ink);
+    -webkit-text-fill-color: var(--status-park-ink);
+}
+
+body.page-inkorg .ix-s-closed,
+body.page-inkorg .ix-v2 .ix-s-closed {
+    background: var(--status-closed);
+    color: var(--status-closed-ink);
+    -webkit-text-fill-color: var(--status-closed-ink);
+}
+
+body.page-inkorg .ix-status {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+body.page-inkorg .ix-v2 .ix-av {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: var(--text-inverse);
+    -webkit-text-fill-color: var(--text-inverse);
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+}
+
+body.page-inkorg .ix-v2 .ix-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    flex: 0 0 auto;
+}
+
+body.page-inkorg .ix-v2 .ix-dd,
+body.page-inkorg .ix-v2 .ix-split {
+    position: relative;
+}
+
+body.page-inkorg .ix-v2 .ix-menu {
+    position: absolute;
+    top: 42px;
+    left: 0;
+    z-index: 20;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    padding: 6px;
+    min-width: 210px;
+}
+
+body.page-inkorg .ix-v2 .ix-menu.ix-up {
+    top: auto;
+    bottom: 50px;
+    right: 0;
+    left: auto;
+}
+
+body.page-inkorg .ix-v2 .ix-mi {
+    width: 100%;
+    margin: 0;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-primary);
+    -webkit-text-fill-color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font: 400 16px/1.3 var(--font);
+    text-align: left;
+    position: relative;
+    min-height: 44px;
+}
+
+body.page-inkorg .ix-v2 .ix-mi:hover,
+body.page-inkorg .ix-v2 .ix-mi:has(input:checked) {
+    background: var(--bg-raised);
+}
+
+body.page-inkorg .ix-v2 .ix-mi:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+body.page-inkorg .ix-v2 .ix-mi input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+body.page-inkorg .ix-v2 .ix-menu form {
+    display: block;
+    width: auto;
+}
+
+body.page-inkorg .ix-v2 .ix-cls {
+    margin-top: 10px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+}
+
+body.page-inkorg .ix-v2 .ix-cls b {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+body.page-inkorg .ix-v2 .ix-card,
+body.page-inkorg .ix-v2 .ix-msg,
+body.page-inkorg .ix-v2 .ix-side {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 12px 16px;
+}
+
+body.page-inkorg .ix-v2 .ix-panel {
+    margin-top: 10px;
+}
+
+body.page-inkorg .ix-v2 .ix-pgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+body.page-inkorg .ix-v2 .ix-panel h2,
+body.page-inkorg .ix-v2 .ix-side h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: left;
+    color: var(--text-primary);
+}
+
+body.page-inkorg .ix-v2 .ix-opt {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+body.page-inkorg .ix-v2 .ix-opt:hover {
+    background: var(--bg-raised);
+}
+
+body.page-inkorg .ix-v2 .ix-t16,
+body.page-inkorg .ix-v2 .ix-mh .ix-t16 {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+body.page-inkorg .ix-v2 .ix-meta,
+body.page-inkorg .ix-v2 .ix-mh .ix-meta {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+body.page-inkorg .ix-v2 .ix-sec {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+body.page-inkorg .ix-v2 .ix-body {
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+body.page-inkorg .ix-v2 .ix-body.ix-clip {
+    max-height: 90px;
+    overflow: hidden;
+    -webkit-mask: linear-gradient(#000 60%, transparent);
+    mask: linear-gradient(#000 60%, transparent);
+}
+
+body.page-inkorg .ix-v2 .ix-msg.is-expanded .ix-body.ix-clip {
+    max-height: none;
+    -webkit-mask: none;
+    mask: none;
+}
+
+body.page-inkorg .ix-v2 .ix-morelink,
+body.page-inkorg .ix-v2 .ix-cc {
+    background: none;
+    border: 0;
+    padding: 0 8px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    color: var(--brand);
+    -webkit-text-fill-color: var(--brand);
+    font: 500 14px var(--font);
+    cursor: pointer;
+}
+
+body.page-inkorg .ix-mh .ix-t16 {
+    margin-right: auto;
+}
+
+body.page-inkorg .ix-view {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: stretch;
+    max-width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--bg-page);
+}
+
+body.page-inkorg .ix-view [data-orig-toggle] {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 14px;
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    font: 500 14px/1 var(--font);
+    cursor: pointer;
+}
+
+body.page-inkorg .ix-view [data-orig-toggle] + [data-orig-toggle] {
+    border-left: 1px solid var(--border);
+}
+
+body.page-inkorg .ix-view [data-orig-toggle].is-on {
+    background: var(--bg-raised);
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+body.page-inkorg .ix-view [data-orig-toggle]:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: -2px;
+}
+
+body.page-inkorg .ix-msg.is-original .ix-morelink {
+    display: none;
+}
+
+@media (max-width: 760px) {
+    body.page-inkorg .ix-view {
+        flex: 1 1 100%;
+        display: flex;
+    }
+
+    body.page-inkorg .ix-view [data-orig-toggle] {
+        flex: 1 1 50%;
+    }
+}
+
+body.page-inkorg .ix-v2 .ix-vgrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 300px);
+    gap: 16px;
+    margin-top: 16px;
+    align-items: start;
+}
+
+body.page-inkorg .ix-v2 .ix-side {
+    max-height: none;
+    height: auto;
+    overflow: visible;
+}
+
+body.page-inkorg .ix-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+body.page-inkorg .ix-panel .ix-btn {
+    width: 100%;
+}
+
+body.page-inkorg .ix-panel-mobile {
+    display: none;
+}
+
+body.page-inkorg .ix-v2 .ix-kv {
+    margin: 8px 0;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+body.page-inkorg .ix-v2 .ix-kv span {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text-secondary);
+}
+
+body.page-inkorg .ix-v2 .ix-custacts {
+    margin-top: 12px;
+}
+
+body.page-inkorg .ix-v2 .ix-k {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+body.page-inkorg .ix-v2 .ix-mcust {
+    display: none;
+    margin-top: 12px;
+}
+
+body.page-inkorg .ix-v2 .ix-mhead-contact {
+    display: none;
+}
+
+body.page-inkorg .ix-v2 .ix-mcust-btn {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 10px 12px;
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.25;
+    cursor: pointer;
+    text-align: left;
+}
+
+body.page-inkorg .ix-v2 .ix-side a.ix-t16,
+body.page-inkorg .ix-v2 .ix-side .ix-t16 a {
+    color: var(--text-primary);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+body.page-inkorg .ix-v2 .ix-quote-preview {
+    white-space: pre-wrap;
+    margin: 8px 0;
+    padding: 12px;
+    border-radius: 14px;
+    background: var(--bg-field);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+}
+
+body.page-inkorg .ix-v2 .ix-parkdate,
+body.page-inkorg .ix-v2 .ix-sendpark {
+    display: none;
+    gap: 8px;
+    align-items: center;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text-secondary);
+}
+
+body.page-inkorg .ix-v2 .ix-headform:has(input[name="status"][value="parked"]:checked) .ix-parkdate,
+body.page-inkorg .ix-v2 .ix-composer:has(input[name="status_after"][value="parked"]:checked) .ix-sendpark {
+    display: flex;
+}
+
+body.page-inkorg .ix-v2 .ix-parkdate input,
+body.page-inkorg .ix-v2 .ix-sendpark input {
+    height: 36px;
+    min-height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-page);
+    color: var(--text-primary);
+    padding: 0 8px;
+    font: 16px var(--font);
+}
+
+body.page-inkorg .ix-v2 .ix-composer {
+    gap: 8px;
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 18px;
+}
+
+@media (min-width: 761px) {
+    body.page-inkorg .ix-v2 .ix-readreply > .ix-composer.ix-attached {
+        position: static;
+        margin-top: -16px;
+        border-top: 0;
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+    }
+
+    body.page-inkorg .ix-v2 .ix-readreply > .ix-msg:has(+ .ix-composer) {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+}
+
+body.page-inkorg .ix-v2 .ix-ctabs .ix-tab {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 18px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+body.page-inkorg .ix-v2 .ix-ctabs label:has(input:checked) {
+    background: var(--bg-raised);
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+body.page-inkorg .ix-v2 .ix-composer textarea {
+    min-height: 110px;
+    border-radius: 14px;
+    resize: vertical;
+    field-sizing: fixed;
+    font-size: 16px;
+    background: var(--bg-page);
+}
+
+body.page-inkorg .ix-v2 .ix-composer.is-note textarea {
+    background: var(--ix-note);
+    border-color: var(--ix-noteBd);
+}
+
+body.page-inkorg .ix-v2 .ix-msg.is-note {
+    background: var(--ix-note);
+    border-color: var(--ix-noteBd);
+}
+
+body.page-inkorg .ix-v2 .ix-cfoot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+body.page-inkorg .ix-v2 .ix-split {
+    display: inline-flex;
+    gap: 0;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 22px;
+    background: var(--brand);
+    overflow: hidden;
+}
+
+body.page-inkorg .ix-v2 .ix-pri {
+    height: 44px;
+    min-height: 44px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 22px;
+    background: var(--brand);
+    color: var(--text-inverse);
+    -webkit-text-fill-color: var(--text-inverse);
+    font: 500 14px var(--font);
+}
+
+body.page-inkorg .ix-v2 .ix-split .ix-pri:first-child {
+    border-radius: 22px 0 0 22px;
+    border: 0;
+    margin: 0;
+}
+
+body.page-inkorg .ix-v2 .ix-split .ix-car {
+    border-radius: 0 22px 22px 0;
+    padding: 0 14px;
+    margin: 0;
+    border: 0;
+    border-left: 0;
+    box-shadow: none;
+}
+
+body.page-inkorg .ix-v2 .ix-composer.is-note [data-savebtn] {
+    border-radius: 22px;
+}
+
+body.page-inkorg .ix-v2 .ix-cc-field {
+    min-height: 44px;
+    min-width: 140px;
+    flex: 1 1 160px;
+    border-radius: 10px;
+}
+
+body.page-inkorg .ix-v2 .ix-saved[data-saved] {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+body.page-inkorg .ix-composer.is-note .ix-draftsave {
+    display: none;
+}
+
+body.page-inkorg .ix-v2 .ix-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+body.page-inkorg .ix-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    z-index: 50;
+    background: #16191f;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 22px;
+    font-size: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+}
+
+html.theme-light body.page-inkorg .ix-toast {
+    background: #16191f;
+    color: #fff;
+}
+
+html.theme-dark body.page-inkorg .ix-toast {
+    background: #e9ecf1;
+    color: #16191f;
+}
+
+body.page-inkorg .ix-toast[hidden] {
+    display: none !important;
+}
+
+body.page-inkorg .ix-sent-toast {
+    bottom: 96px;
+    z-index: 60;
+    white-space: normal;
+    max-width: min(92vw, 36rem);
+    text-align: center;
+}
+
+@media (max-width: 760px) {
+    body.page-inkorg .ix-v2 .ix-vgrid {
+        grid-template-columns: 1fr;
+    }
+
+    body.page-inkorg .ix-v2 .ix-side {
+        display: block;
+        order: -1;
+        min-width: 0;
+        border: 0;
+        background: transparent;
+        padding: 0;
+    }
+
+    body.page-inkorg .ix-v2 .ix-vgrid {
+        display: flex;
+        flex-direction: column;
+    }
+
+    body.page-inkorg .ix-kund-toggle {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-height: 44px;
+        margin: 0 0 8px;
+        padding: 0 12px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--bg-subtle);
+        color: var(--text-primary);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    body.page-inkorg .ix-kund-body[hidden] {
+        display: none !important;
+    }
+
+    body.page-inkorg .ix-panel-mobile {
+        display: block;
+    }
+
+    body.page-inkorg .ix-v2 .ix-mcust {
+        display: block;
+    }
+
+    body.page-inkorg .ix-v2 .ix-mhead-contact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: stretch;
+        margin-top: 8px;
+    }
+
+    body.page-inkorg .ix-v2 .ix-mhead-contact a {
+        display: inline-flex;
+        align-items: center;
+        box-sizing: border-box;
+        flex: 1 1 140px;
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--bg-subtle);
+        color: var(--text-primary);
+        font-size: 16px;
+        line-height: 1.25;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+    }
+
+    body.page-inkorg .ix-v2 .ix-composer {
+        position: sticky;
+        bottom: 0;
+        z-index: 8;
+        border-radius: 18px 18px 0 0;
+    }
+
+    body.page-inkorg .ix.is-open .ix-v2 .ix-msgs {
+        padding-bottom: calc(12px + 30vh);
+    }
+
+    body.page-inkorg .ix.is-open .ix-cmain,
+    body.page-inkorg .ix.is-open .ix-vcol {
+        overflow: visible;
+    }
+
+    body.page-inkorg .ix-v2 .ix-pgrid {
+        grid-template-columns: 1fr;
+    }
+
+    body.page-inkorg .ix-v2 .ix-composer textarea {
+        min-height: 80px;
+    }
+
+    body.page-inkorg .ix-v2 .ix-cfoot {
+        display: flex;
+        grid-template-columns: none;
+    }
+
+    body.page-inkorg .ix-v2 .ix-cfoot .ix-split,
+    body.page-inkorg .ix-v2 .ix-cfoot .ix-pri {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 430px) {
+    body.page-inkorg .ix.is-open .ix-cmain,
+    body.page-inkorg .ix.is-open .ix-v2,
+    body.page-inkorg .ix.is-open .ix-vgrid,
+    body.page-inkorg .ix.is-open .ix-vcol,
+    body.page-inkorg .ix.is-open .ix-thread {
+        overflow: visible;
+    }
+
+    body.page-inkorg .ix.is-open .ix-v2 .ix-composer {
+        position: sticky;
+        bottom: 0;
+        z-index: 8;
+    }
+
+    body.page-inkorg .ix.is-open .ix-v2 .ix-msgs {
+        padding-bottom: calc(12px + 30vh);
+    }
+
+    body.page-inkorg .ix-v2 .ix-cfoot {
+        flex-wrap: wrap;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    body.page-inkorg .ix-v2 .ix-split {
+        flex-wrap: nowrap;
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    body.page-inkorg .ix-v2 .ix-cfoot .ix-btn,
+    body.page-inkorg .ix-v2 .ix-cfoot .ix-pri,
+    body.page-inkorg .ix-v2 .ix-cfoot .ix-cc {
+        min-height: 44px;
+        height: auto;
+        max-width: 100%;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-compose.is-grown .ix-cfoot > .ix-cc,
+    body.page-inkorg #ix.ix-nd .ix-nd-compose.is-grown .ix-cfoot > .ix-attach,
+    body.page-inkorg #ix.ix-nd .ix-nd-compose.is-grown .ix-cfoot > .ix-draftsave,
+    body.page-inkorg #ix.ix-nd .ix-nd-compose.is-grown .ix-ctabs .ix-tab,
+    body.page-inkorg #ix.ix-nd .ix-filechip-x {
+        min-height: 44px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-filechips,
+    body.page-inkorg #ix.ix-nd .ix-filechip {
+        max-width: 100%;
+    }
+}
+
+/* Skrivbord: två rutor som Help Scout. Listan och tråden rullar var för sig.
+   Under 1024px gäller reglerna ovan, oförändrade. */
+@media (min-width: 1024px) {
+    html:has(body.page-inkorg #ix) {
+        overflow: hidden;
+        height: 100%;
+    }
+
+    body.page-inkorg:has(#ix) {
+        --ix-desk-head: var(--nav-height, 56px);
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+    }
+
+    body.page-inkorg:has(#ix) > .main {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    body.page-inkorg:has(#ix) .apple-app.ix {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    body.page-inkorg:has(#ix) .apple-app.ix > .ix-split {
+        flex: 1 1 auto;
+        min-height: 0;
+        align-items: stretch;
+        overflow: hidden;
+        grid-template-rows: minmax(0, 1fr);
+    }
+
+    body.page-inkorg:has(#ix) .crm-stats.smart-grid {
+        flex: 0 0 auto;
+        height: auto;
+        min-height: min-content;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    body.page-inkorg:has(#ix) #ix-list {
+        align-self: stretch;
+        min-height: 0;
+        min-width: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        height: auto;
+        max-height: none;
+    }
+
+    body.page-inkorg:has(#ix) #ix-conv {
+        position: sticky;
+        top: var(--ix-desk-head);
+        align-self: start;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        height: calc(100vh - var(--ix-desk-head));
+        max-height: calc(100vh - var(--ix-desk-head));
+        max-height: 100%;
+    }
+}
+
+/* Tre rutor som skissen. Köflikarna är primära. Kategorierna (Inkorg, Service, …) är en tunnare rad. */
+body.page-inkorg .ix-queues {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 2px;
+    margin: 0 0 8px;
+    padding: 0 0 6px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+}
+
+body.page-inkorg .ix-qtab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 550;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+body.page-inkorg .ix-qtab.is-on {
+    background: color-mix(in srgb, var(--brand) 18%, var(--bg-subtle));
+    color: var(--text-primary);
+    font-weight: 650;
+}
+
+body.page-inkorg .ix-qcount {
+    font-variant-numeric: tabular-nums;
+    font-weight: 650;
+    color: var(--text-secondary);
+}
+
+body.page-inkorg .ix-qtab.is-on .ix-qcount {
+    color: var(--brand);
+}
+
+body.page-inkorg .crm-stats.ix-folders .smart-tile {
+    flex-direction: row;
+    gap: 6px;
+    min-height: 32px;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+body.page-inkorg .crm-stats.ix-folders .smart-tile b {
+    font-size: 13px;
+    order: 1;
+}
+
+body.page-inkorg .crm-stats.ix-folders .smart-tile span {
+    font-size: 13px;
+}
+
+body.page-inkorg .ix-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+body.page-inkorg .ix-filters label {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+}
+
+body.page-inkorg .ix-filters select {
+    min-height: 44px;
+    max-width: 100%;
+    padding: 0 28px 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 14px;
+}
+
+body.page-inkorg .ix-items {
+    gap: 2px;
+}
+
+body.page-inkorg .ix-items .item.ix-it {
+    border: 0;
+    border-radius: 10px;
+    padding: 0;
+    background: transparent;
+}
+
+body.page-inkorg .ix-items .item.is-on {
+    border: 0;
+    background: transparent;
+}
+
+body.page-inkorg .ix-it.is-on .ix-face,
+body.page-inkorg .ix-items a.ix-face.is-on {
+    background: color-mix(in srgb, var(--brand) 16%, var(--bg-subtle));
+    border-radius: 10px;
+}
+
+body.page-inkorg .ix-l1 .ix-nm {
+    font-weight: 600;
+}
+
+body.page-inkorg .ix-it.is-unread .ix-l1 .ix-nm {
+    font-weight: 700;
+}
+
+body.page-inkorg .ix-l2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+body.page-inkorg .ix-l2 .ix-sub {
+    flex: 1 1 auto;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+body.page-inkorg .ix-card-copy .ix-addr,
+body.page-inkorg .ix-card-copy .ix-pre {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.35;
+}
+
+body.page-inkorg .ix-card-copy .ix-addr {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.page-inkorg .ix-card-copy .ix-pre {
+    display: -webkit-box;
+    min-width: 0;
+    overflow: hidden;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+@media (max-width: 375px) {
+    body.page-inkorg .ix-items a.ix-face.item-main {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    body.page-inkorg .ix-card-copy,
+    body.page-inkorg .ix-l1,
+    body.page-inkorg .ix-addr,
+    body.page-inkorg .ix-l2,
+    body.page-inkorg .ix-pre {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    body.page-inkorg .ix-l1 .ix-nm,
+    body.page-inkorg .ix-card-copy .ix-addr,
+    body.page-inkorg .ix-l2 .ix-sub {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    body.page-inkorg .ix-card-copy .ix-pre {
+        display: -webkit-box;
+        overflow: hidden;
+        white-space: normal;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+
+    body.page-inkorg .ix-atts,
+    body.page-inkorg a.ix-att,
+    body.page-inkorg p.ix-att,
+    body.page-inkorg p.ix-att.ix-att-wait,
+    body.page-inkorg .ix-att-img {
+        max-width: 100%;
+    }
+}
+
+body.page-inkorg .ix-prod {
+    background: color-mix(in srgb, var(--brand) 14%, var(--bg-subtle));
+    color: var(--text-primary);
+}
+
+body.page-inkorg .is-unread .ix-dot {
+    background: var(--brand);
+}
+
+body.page-inkorg .ix-v2 .ix-grokstrip:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 8px 0 0;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-subtle);
+}
+
+body.page-inkorg #ix.ix-nd .ix-v2 .ix-grokstrip .ix-nd-grok {
+    flex: none;
+    order: 0;
+    display: block;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+    cursor: pointer;
+}
+
+body.page-inkorg .ix-v2 .ix-quotehead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+body.page-inkorg .ix-v2 .ix-quotehead .ix-quoteline {
+    margin: 0;
+}
+
+body.page-inkorg .ix-v2 .ix-quoteact {
+    margin: 0;
+}
+
+body.page-inkorg .ix-v2 .ix-grokstrip .ix-btn {
+    background: var(--bg-page);
+}
+
+body.page-inkorg .ix-v2 .ix-grokstrip .ix-sentmail > summary {
+    display: none;
+}
+
+body.page-inkorg .ix-v2 .ix-msg.is-note .ix-notewho {
+    font-weight: 650;
+    color: var(--text-primary);
+}
+
+body.page-inkorg .ix-v2 .ix-kund-label {
+    margin: 0 0 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+body.page-inkorg .ix-v2 .ix-ctabs label:has(input:checked) {
+    background: color-mix(in srgb, var(--brand) 18%, var(--bg-subtle));
+    color: var(--brand);
+}
+
+body.page-inkorg .ix-v2 .ix-custacts .ix-chip {
+    border-radius: 10px;
+    background: var(--bg-page);
+}
+
+@media (min-width: 1024px) {
+    body.page-inkorg #ix.ix-nd .ix-headform,
+    body.page-inkorg #ix.ix-nd .ix-casehead .ix-row > .ix-dd {
+        min-width: max-content;
+    }
+
+    body.page-inkorg .ix.is-open > .ix-split {
+        gap: 0;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--bg-subtle);
+    }
+
+    body.page-inkorg .ix.is-open #ix-list {
+        padding: 10px 10px 16px;
+        border-right: 1px solid var(--border);
+        background: var(--bg-page);
+    }
+
+    /* Trådrutan fyller kolumnen. Mejlen rullar, svaret sitter kvar underst. */
+    body.page-inkorg:has(#ix) #ix-conv {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        top: auto;
+        height: auto;
+        max-height: none;
+        min-height: 0;
+        align-self: stretch;
+        overflow: hidden;
+    }
+
+    body.page-inkorg .ix.is-open .ix-cmain.ix-v2 {
+        display: grid;
+        flex: 1 1 auto;
+        grid-template-columns: minmax(0, 1fr) minmax(200px, 300px);
+        grid-template-rows: auto auto minmax(0, 1fr);
+        height: auto;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    body.page-inkorg .ix.is-open .ix-v2 .ix-casehead {
+        grid-column: 1;
+        grid-row: 1;
+        min-width: 0;
+    }
+
+    body.page-inkorg .ix.is-open .ix-v2 .ix-grokstrip {
+        grid-column: 1;
+        grid-row: 2;
+        min-width: 0;
+    }
+
+    body.page-inkorg .ix.is-open .ix-v2 .ix-vgrid {
+        display: contents;
+    }
+
+    body.page-inkorg .ix.is-open .ix-v2 .ix-vcol {
+        display: flex;
+        flex-direction: column;
+        grid-column: 1;
+        grid-row: 3;
+        min-height: 0;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    body.page-inkorg .ix.is-open .ix-v2 .ix-thread {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    body.page-inkorg .ix.is-open .ix-v2 .ix-msgs {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: auto;
+    }
+
+    body.page-inkorg .ix.is-open .ix-v2 .ix-composer {
+        flex: 0 0 auto;
+    }
+
+    body.page-inkorg .ix.is-open .ix-v2 .ix-side {
+        grid-column: 2;
+        grid-row: 1 / -1;
+        align-self: stretch;
+        border: 0;
+        border-left: 1px solid var(--border);
+        border-radius: 0;
+        background: var(--bg-subtle);
+        min-height: 0;
+        overflow: auto;
+    }
+
+    body.page-inkorg .ix.is-open .ix-v2 .ix-back {
+        display: none;
+    }
+}
+
+@media (max-width: 760px) {
+    body.page-inkorg .ix.is-open .ix-filters {
+        display: none;
+    }
+
+    body.page-inkorg .ix-v2 .ix-composer {
+        width: 100%;
+    }
+}
+
+/* ——— Inkorg på dator i Påminnelsers stil (egna ix-klasser; paminnelser.css rörs inte) ———
+   Tre kort: lista | tråd | Kund. Tråden är störst och krymper sist. Varje kort rullar
+   för sig, men sidan i sig låses inte (ingen overflow:hidden på html/body).
+   Smalare fönster: Kund fälls in först (pil), sedan döljs listan. Toppmenyn rörs inte. */
+body.page-inkorg .ix-sidefold {
+    display: none;
+}
+
+@media (min-width: 761px) {
+    body.page-inkorg .ix-v2 .ix-sidefold {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        width: 32px;
+        height: 32px;
+        margin: 0 0 8px auto;
+        padding: 0;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--bg-raised);
+        color: var(--text-secondary);
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    body.page-inkorg .ix-v2 .ix-sidefold:hover {
+        color: var(--text-primary);
+        border-color: var(--border-strong);
+    }
+
+    body.page-inkorg .ix-v2 .ix-cust {
+        display: flex;
+        flex-direction: column;
+    }
+
+    body.page-inkorg .ix-sidefold-arrow {
+        display: inline-block;
+        transition: transform 0.15s ease;
+    }
+
+    /* Infälld kundruta: bara en smal list med pilen kvar. */
+    body.page-inkorg .ix.ix-side-off .ix-v2 .ix-cust > :not(.ix-sidefold) {
+        display: none !important;
+    }
+
+    body.page-inkorg .ix.ix-side-off .ix-v2 .ix-cust {
+        padding: 8px 6px !important;
+        min-width: 0 !important;
+        align-items: center;
+    }
+
+    body.page-inkorg .ix.ix-side-off .ix-v2 .ix-sidefold {
+        margin: 0;
+    }
+
+    body.page-inkorg .ix.ix-side-off .ix-sidefold-arrow {
+        transform: rotate(180deg);
+    }
+
+    body.page-inkorg .ix.ix-side-off .ix-v2 .ix-vgrid {
+        grid-template-columns: minmax(0, 1fr) 46px;
+    }
+}
+

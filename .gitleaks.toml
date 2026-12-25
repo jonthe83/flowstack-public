@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Upstream third-party minified GrapesJS bundle false positives only"
+paths = [
+  '''(?:^|/)assets/vendor/grapesjs/grapes.min.js$''',
+  '''(?:^|/)assets/vendor/grapesjs/preset-newsletter.js$''',
+]

@@ -1,0 +1,365 @@
+/* Övrigt. Bara .ovrigt-layout, så logg, fel och fullmakter behåller sina listor. */
+
+.ovrigt-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    max-width: 1080px;
+    margin-right: auto;
+    margin-left: auto;
+    padding-top: 8px;
+}
+
+.ovrigt-layout .ovrigt-kicker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    padding: 0 2px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.ovrigt-layout .ovrigt-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: var(--text-inverse);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.ovrigt-layout .ovrigt-app-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.ovrigt-layout .ovrigt-app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+    min-width: 0;
+    min-height: 156px;
+    padding: 22px 12px 18px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--bg-subtle);
+    box-shadow: 0 1px 2px rgba(16, 19, 25, 0.04);
+    color: var(--text-primary);
+    text-align: center;
+    text-decoration: none;
+}
+
+.ovrigt-layout .ovrigt-app:hover,
+.ovrigt-layout .ovrigt-row:hover {
+    background: var(--bg-field);
+}
+
+.ovrigt-layout .ovrigt-app:focus-visible,
+.ovrigt-layout .ovrigt-row:focus-visible,
+.ovrigt-layout .ovrigt-logout:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}
+
+.ovrigt-layout .ovrigt-app-ico {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 8px;
+    border-radius: 16px;
+}
+
+.ovrigt-layout .ovrigt-app-ico svg,
+.ovrigt-layout .ovrigt-row-ico svg {
+    display: block;
+    width: 26px;
+    height: 26px;
+}
+
+.ovrigt-layout .ovrigt-app-ico.is-mail { background: #e5f6ee; color: #1c8c4e; }
+.ovrigt-layout .ovrigt-app-ico.is-people { background: #e7f0ff; color: #2563eb; }
+.ovrigt-layout .ovrigt-app-ico.is-pen { background: #f3e8ff; color: #7c3aed; }
+.ovrigt-layout .ovrigt-app-ico.is-note { background: #fff4e5; color: #c2410c; }
+.ovrigt-layout .ovrigt-app-ico.is-dot { background: var(--bg-field); color: var(--text-secondary); }
+
+html.theme-dark .ovrigt-layout .ovrigt-app-ico.is-mail { background: rgba(125, 204, 154, 0.16); color: #8fd0a8; }
+html.theme-dark .ovrigt-layout .ovrigt-app-ico.is-people { background: rgba(110, 168, 255, 0.16); color: #8eb6ff; }
+html.theme-dark .ovrigt-layout .ovrigt-app-ico.is-pen { background: rgba(176, 140, 230, 0.18); color: #c4b0f0; }
+html.theme-dark .ovrigt-layout .ovrigt-app-ico.is-note { background: rgba(224, 161, 90, 0.16); color: #e7c08a; }
+
+.ovrigt-layout .ovrigt-app-name {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.ovrigt-layout .ovrigt-app-sub {
+    max-width: 16rem;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.ovrigt-layout .ovrigt-groups {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    align-items: stretch;
+}
+
+.ovrigt-layout .ovrigt-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 16px 8px 8px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--bg-subtle);
+    box-shadow: 0 1px 2px rgba(16, 19, 25, 0.04);
+}
+
+.ovrigt-layout .ovrigt-card .ovrigt-kicker {
+    padding: 0 12px;
+}
+
+.ovrigt-layout .ovrigt-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ovrigt-layout .ovrigt-rows li {
+    margin: 0;
+    padding: 0;
+}
+
+.ovrigt-layout .ovrigt-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 8px 12px;
+    border-top: 1px solid var(--border);
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.ovrigt-layout .ovrigt-rows li:first-child .ovrigt-row {
+    border-top: 0;
+}
+
+.ovrigt-layout .ovrigt-row-ico {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--bg-field);
+    color: var(--text-secondary);
+}
+
+.ovrigt-layout .ovrigt-row-ico.is-clipboard { background: #eef1f6; color: #5c6b82; }
+.ovrigt-layout .ovrigt-row-ico.is-bolt { background: #fff6d8; color: #c49208; }
+.ovrigt-layout .ovrigt-row-ico.is-sun { background: #fff1d6; color: #e09a12; }
+.ovrigt-layout .ovrigt-row-ico.is-sack { background: #eef1f4; color: #6b7686; }
+.ovrigt-layout .ovrigt-row-ico.is-tag { background: #fff0e4; color: #e07a2f; }
+.ovrigt-layout .ovrigt-row-ico.is-user { background: #e7f0ff; color: #3b6fd8; }
+.ovrigt-layout .ovrigt-row-ico.is-bug { background: #e7f8ee; color: #2f9d5a; }
+.ovrigt-layout .ovrigt-row-ico.is-dot { background: var(--bg-field); color: var(--text-secondary); }
+
+html.theme-dark .ovrigt-layout .ovrigt-row-ico.is-clipboard { background: rgba(154, 163, 178, 0.16); color: #c5ceda; }
+html.theme-dark .ovrigt-layout .ovrigt-row-ico.is-bolt { background: rgba(215, 196, 138, 0.16); color: #e6c15a; }
+html.theme-dark .ovrigt-layout .ovrigt-row-ico.is-sun { background: rgba(224, 161, 90, 0.16); color: #e7c08a; }
+html.theme-dark .ovrigt-layout .ovrigt-row-ico.is-sack { background: rgba(154, 163, 178, 0.14); color: #c5ceda; }
+html.theme-dark .ovrigt-layout .ovrigt-row-ico.is-tag { background: rgba(224, 122, 47, 0.16); color: #f0b48a; }
+html.theme-dark .ovrigt-layout .ovrigt-row-ico.is-user { background: rgba(110, 168, 255, 0.16); color: #8eb6ff; }
+html.theme-dark .ovrigt-layout .ovrigt-row-ico.is-bug { background: rgba(125, 204, 154, 0.16); color: #8fd0a8; }
+
+.ovrigt-layout .ovrigt-row-ico svg {
+    width: 18px;
+    height: 18px;
+}
+
+.ovrigt-layout .ovrigt-row-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+.ovrigt-layout .ovrigt-chev {
+    flex: 0 0 auto;
+    color: var(--text-subtle);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.ovrigt-layout .ovrigt-logout-form {
+    display: flex;
+    justify-content: flex-end;
+    margin: 4px 0 8px;
+}
+
+.ovrigt-layout .ovrigt-logout {
+    width: auto;
+    min-width: 0;
+    min-height: 40px;
+    margin: 0;
+    padding: 8px 14px;
+    border: 1px solid color-mix(in srgb, var(--danger) 45%, var(--border));
+    border-radius: 12px;
+    background: var(--bg-subtle);
+    color: var(--danger);
+    -webkit-text-fill-color: var(--danger);
+    box-shadow: none;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.ovrigt-layout .ovrigt-logout:hover {
+    background: color-mix(in srgb, var(--danger) 8%, var(--bg-subtle));
+}
+
+@media (min-width: 860px) {
+    .ovrigt-layout .ovrigt-app-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 800px) {
+    .ovrigt-layout .ovrigt-groups {
+        grid-template-columns: minmax(0, 1.35fr) minmax(240px, 1fr);
+    }
+}
+
+@media (max-width: 420px) {
+    .ovrigt-layout {
+        gap: 14px;
+    }
+    .ovrigt-layout .ovrigt-app {
+        min-height: 0;
+        padding: 16px 8px 14px;
+    }
+    .ovrigt-layout .ovrigt-app-ico {
+        width: 48px;
+        height: 48px;
+        margin-bottom: 4px;
+        border-radius: 14px;
+    }
+    .ovrigt-layout .ovrigt-app-name {
+        font-size: 15px;
+    }
+    .ovrigt-layout .ovrigt-app-sub {
+        font-size: 12px;
+    }
+    .ovrigt-layout .ovrigt-logout-form {
+        justify-content: flex-end;
+    }
+    .ovrigt-layout .ovrigt-logout {
+        min-height: 44px;
+    }
+}
+
+/* ═══ Design 4/4: Övrigt (ovr-02.png, m-10-ovrigt.png) ═══
+   Raka hörn, tunna linjer, tokens för färg. Sidopanelens Övrigt-meny (.ovs) ligger i app.css. */
+.ovrigt-layout .ovrigt-app,
+.ovrigt-layout .ovrigt-card,
+.ovrigt-layout .ovrigt-app-ico,
+.ovrigt-layout .ovrigt-row-ico,
+.ovrigt-layout .ovrigt-logout {
+    border-radius: 0;
+    box-shadow: none;
+}
+.ovrigt-layout .ovrigt-app,
+.ovrigt-layout .ovrigt-card {
+    border-color: var(--col-line);
+    background: transparent;
+}
+.ovrigt-layout .ovrigt-app-ico[class*="is-"],
+.ovrigt-layout .ovrigt-row-ico[class*="is-"],
+html.theme-dark .ovrigt-layout .ovrigt-app-ico[class*="is-"],
+html.theme-dark .ovrigt-layout .ovrigt-row-ico[class*="is-"] {
+    background: var(--side-bg);
+    color: var(--ice);
+}
+.ovrigt-layout .ovrigt-count {
+    border-radius: 9px;
+    background: var(--ice);
+    color: var(--ice-ink);
+}
+.ovrigt-layout .ovrigt-row {
+    border-top-color: var(--row-line);
+}
+
+/* Mobil (Mer): Appar som en lista med rader, som Verktyg och Admin. */
+@media (max-width: 919px) {
+    .ovrigt-layout .ovrigt-app-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+        border: 1px solid var(--col-line);
+    }
+    .ovrigt-layout .ovrigt-app {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        min-height: 52px;
+        padding: 8px 12px;
+        border: 0;
+        border-top: 1px solid var(--row-line);
+        text-align: left;
+    }
+    .ovrigt-layout .ovrigt-app:first-child {
+        border-top: 0;
+    }
+    .ovrigt-layout .ovrigt-app-ico {
+        width: 32px;
+        height: 32px;
+        margin: 0;
+    }
+    .ovrigt-layout .ovrigt-app-name {
+        flex: 1 1 auto;
+        font-size: 15px;
+    }
+    .ovrigt-layout .ovrigt-app-sub {
+        display: none;
+    }
+    .ovrigt-layout .ovrigt-app::after {
+        content: "›";
+        color: var(--text-subtle);
+        font-size: 20px;
+        line-height: 1;
+    }
+    .ovrigt-layout .ovrigt-card {
+        padding: 12px 0 0;
+    }
+    .ovrigt-layout .ovrigt-card .ovrigt-kicker {
+        padding: 0 12px;
+    }
+    .ovrigt-layout {
+        padding-bottom: calc(var(--tabbar-clear) + 8px);
+    }
+}

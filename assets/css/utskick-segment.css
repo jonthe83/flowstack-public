@@ -1,0 +1,112 @@
+/* Utskick för kunder (tenant ≥ 2): segment, mallval, uppföljning. Bara tokens, så ljust och mörkt tema följer med. */
+body.page-notiser .utsk-seg,
+body.page-notiser .utsk-seg form { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+/* Bara de nya vyerna: shell.js laddar filen även för Flow. */
+body.page-notiser .utsk-seg ~ .utsk-panel,
+body.page-notiser .utsk-panel + .utsk-panel[data-view="jamforelse"],
+body.page-notiser .utsk-panel + .utsk-panel[data-view="rapport-kontakter"],
+body.page-notiser .utsk-panel + .utsk-panel[data-view="uppfoljning"],
+body.page-notiser .utsk-panel + .utsk-panel[data-view="skicka-igen"] { margin-top: 12px; }
+body.page-notiser .utsk-seg-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+body.page-notiser .utsk-seg-head h2 { margin: 0 0 4px; }
+body.page-notiser .utsk-seg-head .notis-lead { margin: 0; }
+body.page-notiser .utsk-seg-count { margin: 0; flex: none; text-align: right; color: var(--text-secondary); font-size: 13px; }
+body.page-notiser .utsk-seg-count b { display: block; color: var(--text-primary); font-size: 40px; font-weight: 560; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+body.page-notiser .utsk-seg-count [aria-busy="true"] { opacity: 0.4; }
+
+body.page-notiser .utsk-seg-rel,
+body.page-notiser .utsk-tpl,
+body.page-notiser .utsk-tpl-own { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+body.page-notiser .utsk-seg legend,
+body.page-notiser .utsk-create legend { padding: 0; margin: 0 0 8px; color: var(--text-secondary); font-size: 14px; }
+
+body.page-notiser .utsk-seg-chip,
+body.page-notiser .utsk-create label.utsk-seg-chip { position: relative; display: inline-flex; flex-direction: row; cursor: pointer; }
+body.page-notiser .utsk-seg-chip input,
+body.page-notiser .utsk-create .utsk-seg-chip input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+body.page-notiser .utsk-seg-chip span { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid var(--border-strong); background: var(--bg-field); color: var(--text-primary); font-size: 14px; }
+body.page-notiser .utsk-seg-chip:hover span { background: var(--row-hover); }
+body.page-notiser .utsk-seg-chip input:checked + span { border-color: var(--ice); background: var(--ice-soft); color: var(--ice); font-weight: 600; }
+body.page-notiser .utsk-seg-chip input:focus-visible + span,
+body.page-notiser .utsk-tpl-card input:focus-visible ~ .utsk-tpl-shot { outline: 2px solid var(--ice); outline-offset: 2px; }
+
+body.page-notiser .utsk-seg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+body.page-notiser .utsk-seg label:not(.utsk-seg-chip),
+body.page-notiser .utsk-seg-actions label:not(.utsk-check) { display: flex; flex-direction: column; gap: 6px; min-width: 0; color: var(--text-secondary); font-size: 14px; }
+body.page-notiser .utsk-seg-grid input,
+body.page-notiser .utsk-seg-grid select,
+body.page-notiser .utsk-seg-actions input:not([type="checkbox"]) { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius-btn); background: var(--bg-field); color: var(--text-primary); font: inherit; font-size: 16px; }
+body.page-notiser .utsk-seg .btn,
+body.page-notiser .utsk-seg-actions .btn,
+body.page-notiser .utsk-seg-saved .btn { width: auto; min-height: 44px; align-self: flex-start; }
+
+body.page-notiser .utsk-seg-result { display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px solid var(--border); }
+body.page-notiser .utsk-seg-result[hidden] { display: none; }
+body.page-notiser .utsk-seg-result h3 { margin: 0; font-size: 16px; font-weight: 600; color: var(--text-primary); overflow-wrap: anywhere; }
+body.page-notiser .utsk-seg-actions,
+body.page-notiser .utsk-seg .utsk-seg-actions form { display: flex; flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: 0; }
+body.page-notiser .utsk-seg-actions .btn { align-self: flex-end; }
+
+body.page-notiser .utsk-seg-people summary { min-height: 44px; display: flex; align-items: center; color: var(--ice); font-weight: 560; cursor: pointer; }
+body.page-notiser .utsk-seg-people summary::before { content: '+'; width: 20px; }
+body.page-notiser .utsk-seg-people[open] summary::before { content: '–'; }
+body.page-notiser .utsk-seg-people ul,
+body.page-notiser .utsk-seg-saved { list-style: none; margin: 0; padding: 0; }
+body.page-notiser .utsk-seg-people li,
+body.page-notiser .utsk-seg-saved li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--row-line); }
+body.page-notiser .utsk-seg-people a { color: var(--text-primary); text-decoration: none; }
+body.page-notiser .utsk-seg-people li span,
+body.page-notiser .utsk-seg-saved li span { color: var(--text-secondary); font-size: 13px; overflow-wrap: anywhere; }
+body.page-notiser .utsk-seg-saved li > a,
+body.page-notiser .utsk-seg-saved li > p { display: flex; flex-direction: column; justify-content: center; gap: 2px; flex: 1; min-width: 0; min-height: 44px; margin: 0; color: var(--text-primary); text-decoration: none; }
+body.page-notiser .utsk-seg-saved li > a:hover strong,
+body.page-notiser .utsk-seg-people a:hover { color: var(--ice); }
+body.page-notiser .utsk-seg-saved form { margin: 0; flex: none; }
+
+/* Mallkorten: brevet i 600 px, nedskalat till kortets bredd. */
+body.page-notiser .utsk-tpl { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 14px; }
+body.page-notiser .utsk-tpl legend { grid-column: 1 / -1; }
+body.page-notiser .utsk-create label.utsk-tpl-card { position: relative; gap: 10px; min-width: 0; cursor: pointer; }
+body.page-notiser .utsk-create .utsk-tpl-card input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+body.page-notiser .utsk-tpl-shot { display: block; position: relative; height: 200px; overflow: hidden; border: 1px solid var(--border); background: var(--bg-raised); }
+body.page-notiser .utsk-tpl-shot iframe { position: absolute; top: 0; left: 0; width: 250%; height: 250%; border: 0; transform: scale(0.4); transform-origin: top left; pointer-events: none; }
+body.page-notiser .utsk-tpl-card:hover .utsk-tpl-shot { border-color: var(--border-strong); }
+body.page-notiser .utsk-tpl-card input:checked ~ .utsk-tpl-shot { border-color: var(--ice); box-shadow: 0 0 0 1px var(--ice); }
+body.page-notiser .utsk-tpl-text { display: flex; flex-direction: column; gap: 2px; }
+body.page-notiser .utsk-tpl-text b { color: var(--text-primary); font-size: 14px; font-weight: 600; }
+body.page-notiser .utsk-tpl-card input:checked ~ .utsk-tpl-text b { color: var(--ice); }
+body.page-notiser .utsk-tpl-text small { color: var(--text-secondary); font-size: 13px; line-height: 1.35; }
+
+/* Rapporten: jämförelsen och de som öppnat eller klickat. */
+body.page-notiser .utsk-rep-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+body.page-notiser .utsk-rep-card { min-width: 0; padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--bg-panel); }
+body.page-notiser .utsk-rep-card h3 { margin: 0; color: var(--text-secondary); font-size: 14px; font-weight: 500; }
+body.page-notiser .utsk-rep-now { margin: 6px 0 14px; color: var(--text-primary); font-size: 36px; font-weight: 560; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+body.page-notiser .utsk-rep-card dl { margin: 0; }
+body.page-notiser .utsk-rep-card dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; padding: 8px 0; border-top: 1px solid var(--row-line); font-size: 14px; }
+body.page-notiser .utsk-rep-card dt { color: var(--text-secondary); }
+body.page-notiser .utsk-rep-card dd { margin: 0; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+body.page-notiser [data-view="rapport-kontakter"] .utsk-seg-saved strong { overflow-wrap: anywhere; }
+body.page-notiser .utsk-rep-diff { margin-left: 8px; color: var(--text-secondary); }
+body.page-notiser .utsk-rep-link { color: var(--ice); overflow-wrap: anywhere; }
+body.page-notiser .utsk-rep-filter,
+body.page-notiser .utsk-rep-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+body.page-notiser .utsk-rep-filter .chip,
+body.page-notiser .utsk-rep-pages .chip { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; }
+body.page-notiser .utsk-rep-did { display: flex; flex-direction: column; align-items: flex-end; flex: none; gap: 2px; text-align: right; font-variant-numeric: tabular-nums; }
+body.page-notiser .utsk-seg-saved .utsk-rep-did b { color: var(--text-primary); font-size: 14px; font-weight: 560; }
+
+@media (max-width: 700px) {
+    body.page-notiser .utsk-rep-cards { grid-template-columns: minmax(0, 1fr); }
+    body.page-notiser [data-view="rapport-kontakter"] .utsk-seg-saved li { flex-direction: column; align-items: stretch; gap: 2px; }
+    body.page-notiser .utsk-rep-did { flex-direction: row; align-items: baseline; gap: 8px; text-align: left; }
+    body.page-notiser .utsk-seg-grid { grid-template-columns: minmax(0, 1fr); }
+    body.page-notiser .utsk-seg-head { gap: 12px; }
+    body.page-notiser .utsk-seg-count b { font-size: 32px; }
+    body.page-notiser .utsk-tpl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    body.page-notiser .utsk-seg-people li { flex-direction: column; align-items: flex-start; gap: 2px; }
+    body.page-notiser .utsk-seg-actions,
+    body.page-notiser .utsk-seg .utsk-seg-actions form { width: 100%; }
+    body.page-notiser .utsk-seg-actions .btn,
+    body.page-notiser .utsk-seg form > .btn { width: 100%; }
+}

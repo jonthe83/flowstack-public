@@ -1,0 +1,17 @@
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Samma HTTPS-hopp som i roten. Den här katalogen har eget RewriteEngine.
+    RewriteCond %{HTTP_HOST} ^www\.flow\.eu(?::[0-9]+)?$ [NC]
+    RewriteCond %{REQUEST_URI} !^/\.well-known(?:/|$)
+    RewriteRule ^ https://app.example.com%{REQUEST_URI} [R=301,L]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteCond %{HTTP_HOST} ^[A-Za-z0-9.-]+(?::[0-9]+)?$
+    RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,QSA]
+    # Appen bor i mappen ovanför (%1 = appens mapp). /bokning/... ska dit.
+    RewriteCond %{REQUEST_URI} ^(.*/)bokning(?:/|$)
+    RewriteRule ^(.*)$ %1$1 [R=302,L,QSA]
+</IfModule>

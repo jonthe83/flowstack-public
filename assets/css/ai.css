@@ -1,0 +1,93 @@
+/* AI-medarbetaren (steg 1). Bara de klasser som src/ai/AiView.php och AiUsersRow.php använder; resten återanvänds
+   (u-card, u-input, login-badge, login-rows, btn-prim, btn-quiet). Färger via tokens där de finns, annars neutrala. */
+
+.ai-page { max-width: 1180px; }
+.ai-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin: 4px 0 14px; }
+.ai-top h1 { margin: 2px 0 4px; }
+.ai-top-r { display: flex; align-items: center; gap: 12px; flex: none; margin-top: 6px; }
+.ai-pause-form { margin: 0; }
+.ai-status { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; padding: 5px 10px; color: var(--v3-muted); background: var(--v3-panel2); }
+.ai-status i { width: 8px; height: 8px; border-radius: 50%; background: var(--v3-dim); display: inline-block; }
+.ai-status--ok { color: #1f7a3a; }
+.ai-status--ok i { background: #2e9d50; }
+.ai-status--paus { color: #c0392b; }
+.ai-status--paus i { background: #c0392b; }
+.ai-pause { border: 1px solid #d9534f; color: #c0392b; background: transparent; }
+.ai-tabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid var(--v3-border); margin: 0 0 18px; }
+.ai-tabs a { padding: 10px 14px; font-size: 14px; color: var(--v3-muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.ai-tabs a.is-on { color: var(--v3-text); font-weight: 600; border-bottom-color: #2f7fbf; }
+.ai-card-hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin-bottom: 12px; }
+.ai-card-hd h2, .ai-card > h2 { margin-top: 0; }
+.ai-master { display: flex; align-items: center; gap: 10px; font-size: 14px; white-space: nowrap; padding-top: 4px; }
+.ai-foot-note { font-size: 12.5px; color: var(--v3-muted); margin: 12px 2px; }
+.ai-notice--fel { color: #c0392b; }
+
+/* Stoppkortet på fliken Logg */
+.ai-stop { display: flex; justify-content: space-between; align-items: center; gap: 20px; border: 1px solid #f0c2bf; padding: 18px 22px; margin-bottom: 16px; }
+.ai-stop strong { font-size: 17px; }
+.ai-stop p { margin: 4px 0 0; font-size: 13px; color: var(--v3-muted); max-width: 720px; line-height: 1.45; }
+.ai-stop-btn { background: #c0392b; color: #fff; border: 0; font: inherit; font-size: 16px; font-weight: 650; padding: 12px 22px; cursor: pointer; flex: none; }
+
+/* Banners vid 80 % och 100 % */
+.ai-banner { padding: 12px 16px; margin-bottom: 12px; border-left: 3px solid #e0a100; }
+.ai-banner--tak { border-left-color: #c0392b; }
+
+/* Påslag per app */
+.ai-table-wrap { overflow-x: auto; }
+.ai-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ai-table th { font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--v3-muted); text-align: left; font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--v3-border); }
+.ai-table td { padding: 11px 10px; border-bottom: 1px solid var(--v3-border); vertical-align: middle; }
+.ai-apps tr.is-off td { color: var(--v3-dim); }
+.ai-cap { display: inline-flex; align-items: center; gap: 6px; }
+.ai-cap input { width: 72px; text-align: right; }
+.ai-cap span { font-size: 12.5px; color: var(--v3-muted); }
+.ai-meter { display: flex; align-items: center; gap: 10px; min-width: 230px; }
+.ai-meter-bar { flex: 1; height: 8px; max-width: 180px; background: var(--v3-panel3); }
+.ai-meter-bar i { display: block; height: 100%; background: #2f7fbf; }
+.ai-meter.is-warn .ai-meter-bar i { background: #e0a100; }
+.ai-meter.is-full .ai-meter-bar i { background: #c0392b; }
+.ai-meter span { font-size: 12.5px; color: var(--v3-muted); white-space: nowrap; }
+.ai-meter.is-off span { color: var(--v3-dim); }
+.ai-tag { display: inline-block; font-size: 12px; padding: 2px 8px; color: var(--v3-muted); background: var(--v3-panel2); white-space: nowrap; }
+.ai-tag--ok { color: #1f7a3a; }
+.ai-tag--warn { color: #8a6400; }
+.ai-tag--stop { color: #c0392b; }
+.ai-rights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 6px; }
+.ai-rights h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--v3-muted); margin: 0 0 8px; }
+.ai-chk { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; border-bottom: 1px solid var(--v3-border); font-size: 14px; }
+.ai-chk input { margin-top: 3px; width: 16px; height: 16px; accent-color: #2f7fbf; }
+.ai-chk b { font-weight: 500; display: block; }
+.ai-chk small { display: block; color: var(--v3-muted); font-size: 12.5px; }
+.ai-chk.is-dis, .ai-chk.is-dis small { color: var(--v3-dim); }
+.ai-locked { opacity: .6; }
+.ai-revoke { border: 1px solid #d9534f; color: #c0392b; }
+
+/* Logg */
+.ai-filter { display: flex; gap: 6px; align-items: center; margin: 0 0 14px; flex-wrap: wrap; font-size: 13px; color: var(--v3-muted); }
+.ai-chip { font-size: 13px; padding: 5px 11px; border: 1px solid var(--v3-border2); color: var(--v3-text); }
+.ai-chip[aria-current="true"] { background: var(--v3-text); border-color: var(--v3-text); color: var(--v3-panel); }
+.ai-time { white-space: nowrap; color: var(--v3-muted); }
+.ai-paging { display: flex; gap: 8px; margin: 12px 0 0; }
+
+/* Kö: antal på fliken, filtrets högerhint, utkastkort (AiQueueView.php). Typ-klasserna är ai-kind-<mail|sms|quote>. */
+.ai-badge { display: inline-block; min-width: 18px; text-align: center; font-size: 11px; line-height: 1.6; padding: 1px 5px; margin-left: 6px; border-radius: 9px; background: #2f7fbf; color: #fff; }
+.ai-filter-r { margin-left: auto; font-size: 12.5px; color: var(--v3-muted); }
+.ai-drafts { display: flex; flex-direction: column; gap: 12px; }
+.ai-draft { background: var(--v3-panel); border: 1px solid var(--v3-border); }
+.ai-draft header { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--v3-border); }
+.ai-draft header strong { display: block; font-size: 15px; }
+.ai-draft header small { color: var(--v3-muted); font-size: 12.5px; }
+.ai-draft-meta { margin-left: auto; font-size: 12.5px; color: var(--v3-muted); white-space: nowrap; }
+.ai-kind { font-size: 12px; font-weight: 600; min-width: 48px; text-align: center; padding: 3px 9px; background: var(--v3-panel2); color: var(--v3-text); }
+.ai-kind-mail { background: #eaf2fb; color: #2f7fbf; }
+.ai-kind-sms { background: #e8f5ec; color: #1f7a3a; }
+.ai-kind-quote { background: #fff4d6; color: #8a6400; }
+.ai-draft-body { padding: 14px 16px; font-size: 14px; line-height: 1.55; color: var(--v3-text); background: var(--v3-panel2); }
+.ai-draft footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--v3-border); }
+.ai-why { font-size: 12.5px; color: var(--v3-muted); }
+.ai-draft-btns { display: flex; gap: 8px; }
+.ai-draft-btns .btn-prim, .ai-draft-btns .btn-quiet { white-space: nowrap; }
+.ai-draft-form { margin: 0; }
+
+/* Användare-sidans AI-rad */
+.ai-user-sub { display: block; color: var(--v3-muted); font-size: 12px; font-weight: 400; }

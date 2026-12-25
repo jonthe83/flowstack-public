@@ -1,0 +1,355 @@
+/* inkorg-vision.css — styles for the vision-plan features (Step 1 + 3). */
+
+/* --- Keyboard shortcut help overlay --- */
+.ix-keys-help {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 900;
+  background: var(--bg, #fff);
+  border: 1px solid var(--col-line, #ECECF0);
+  padding: 16px 20px;
+  min-width: 240px;
+  font-size: 13px;
+  color: var(--text, #1A1F27);
+}
+.ix-keys-help h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.ix-keys-help dl {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.ix-keys-help dl > div {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+.ix-keys-help dt {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  min-width: 40px;
+  padding: 2px 6px;
+  background: var(--bg-side, #EEF0F3);
+  text-align: center;
+}
+.ix-keys-help dd {
+  margin: 0;
+  color: var(--text-secondary, #737B86);
+}
+.ix-keys-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--text-secondary, #737B86);
+  padding: 4px;
+  line-height: 1;
+}
+
+/* --- Account filter chips (design bars row) --- */
+.ix-nd-accounts {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 4px 12px;
+}
+.ix-acct-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 4px 0;
+}
+.ix-acct-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  font-size: 12px;
+  border: 1px solid var(--col-line, #ECECF0);
+  background: var(--bg, #fff);
+  color: var(--text-secondary, #737B86);
+  cursor: pointer;
+  transition: background .1s;
+}
+.ix-acct-chip.is-on {
+  background: var(--accent-light, #E6F0F8);
+  border-color: var(--accent, #2F7FBF);
+  color: var(--accent, #2F7FBF);
+}
+.ix-acct-chip .ix-acct-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* --- Account badge on thread row (multi-account) --- */
+.ix-acct-badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 1px 5px;
+  border: 1px solid var(--col-line, #ECECF0);
+  color: var(--text-secondary, #737B86);
+  white-space: nowrap;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+/* --- Presence / collision warning --- */
+.ix-presence {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: var(--warning-text, #9A5C0C);
+  background: var(--warning-bg, rgba(232,160,60,.14));
+}
+.ix-presence-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--warning-text, #9A5C0C);
+  animation: ix-presence-pulse 1.5s ease-in-out infinite;
+}
+@keyframes ix-presence-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .4; }
+}
+
+/* --- New incoming mail warning in thread --- */
+.ix-new-mail-warn {
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--accent, #2F7FBF);
+  background: var(--accent-light, #E6F0F8);
+  border-bottom: 1px solid var(--col-line, #ECECF0);
+  cursor: pointer;
+}
+
+/* --- Search operator hints --- */
+.ix-search-ops {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 800;
+  background: var(--bg, #fff);
+  border: 1px solid var(--col-line, #ECECF0);
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--text-secondary, #737B86);
+  display: none;
+}
+.ix-nd-search:focus-within .ix-search-ops {
+  display: block;
+}
+.ix-search-ops kbd {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  padding: 1px 4px;
+  background: var(--bg-side, #EEF0F3);
+}
+
+/* --- Mention chip in internal notes --- */
+.ix-mention {
+  color: var(--accent, #2F7FBF);
+  font-weight: 500;
+  cursor: default;
+}
+
+/* --- Mention autocomplete dropdown --- */
+.ix-mention-ac {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  z-index: 810;
+  background: var(--bg, #fff);
+  border: 1px solid var(--col-line, #ECECF0);
+  max-height: 180px;
+  overflow-y: auto;
+}
+.ix-mention-opt {
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text, #1A1F27);
+}
+.ix-mention-opt.is-sel {
+  background: var(--accent-light, #E6F0F8);
+  color: var(--accent, #2F7FBF);
+}
+
+/* --- Calendar suggest button --- */
+.ix-cal-suggest {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  font-size: 12px;
+  border: 1px solid var(--col-line, #ECECF0);
+  background: var(--bg, #fff);
+  color: var(--text-secondary, #737B86);
+  cursor: pointer;
+}
+.ix-cal-suggest:hover {
+  background: var(--accent-light, #E6F0F8);
+  color: var(--accent, #2F7FBF);
+}
+
+/* --- Dark theme --- */
+:root[data-theme="dark"] .ix-keys-help,
+.theme-dark .ix-keys-help {
+  background: var(--bg, #1a1a1a);
+  border-color: var(--col-line, #333);
+  color: var(--text, #e0e0e0);
+}
+:root[data-theme="dark"] .ix-keys-help dt,
+.theme-dark .ix-keys-help dt {
+  background: var(--bg-side, #2a2a2a);
+}
+:root[data-theme="dark"] .ix-acct-chip,
+.theme-dark .ix-acct-chip {
+  background: var(--bg, #1a1a1a);
+  border-color: var(--col-line, #333);
+}
+:root[data-theme="dark"] .ix-acct-chip.is-on,
+.theme-dark .ix-acct-chip.is-on {
+  background: color-mix(in srgb, var(--accent, #2F7FBF) 15%, var(--bg, #1a1a1a));
+}
+:root[data-theme="dark"] .ix-acct-badge,
+.theme-dark .ix-acct-badge {
+  border-color: var(--col-line, #333);
+}
+:root[data-theme="dark"] .ix-presence,
+.theme-dark .ix-presence {
+  background: rgba(232,160,60,.1);
+}
+:root[data-theme="dark"] .ix-new-mail-warn,
+.theme-dark .ix-new-mail-warn {
+  background: color-mix(in srgb, var(--accent, #2F7FBF) 10%, var(--bg, #1a1a1a));
+}
+:root[data-theme="dark"] .ix-search-ops,
+.theme-dark .ix-search-ops {
+  background: var(--bg, #1a1a1a);
+  border-color: var(--col-line, #333);
+}
+:root[data-theme="dark"] .ix-cal-suggest,
+.theme-dark .ix-cal-suggest {
+  background: var(--bg, #1a1a1a);
+  border-color: var(--col-line, #333);
+}
+:root[data-theme="dark"] .ix-mention-ac,
+.theme-dark .ix-mention-ac {
+  background: var(--bg, #1a1a1a);
+  border-color: var(--col-line, #333);
+}
+:root[data-theme="dark"] .ix-mention-opt.is-sel,
+.theme-dark .ix-mention-opt.is-sel {
+  background: color-mix(in srgb, var(--accent, #2F7FBF) 15%, var(--bg, #1a1a1a));
+}
+
+/* --- Mobile: hide keyboard-only features --- */
+@media (max-width: 920px) {
+  .ix-keys-help { display: none; }
+}
+
+/* --- Skräppost: läsvyn (src/inkorg/skrappost.php) --- */
+body.page-inkorg .ix.is-open .ix-cmain.ix-junk {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  overflow-y: auto;
+}
+.ix-junk-warn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--warning) 45%, var(--border));
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--warning) 14%, var(--bg-panel));
+  color: var(--text-primary);
+}
+.ix-junk-ico {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  color: var(--warning);
+}
+.ix-junk-warnt {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.ix-junk-warnt p {
+  margin: var(--space-1) 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+.ix-junk-form {
+  margin: 0;
+}
+.ix-junk-btn {
+  min-height: var(--tap);
+  white-space: normal;
+}
+.ix-junk-h {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.ix-junk-msg {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg-panel);
+}
+.ix-junk-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+.ix-junk-who {
+  display: grid;
+  min-width: 0;
+  color: var(--text-primary);
+}
+.ix-junk-addr,
+.ix-junk-time,
+.ix-junk-none {
+  font-size: 13px;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+.ix-junk-body {
+  padding: var(--space-4);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 920px) {
+  body.page-inkorg .ix.is-open .ix-cmain.ix-junk { padding: var(--space-4); }
+  .ix-junk-form, .ix-junk-btn { width: 100%; }
+}

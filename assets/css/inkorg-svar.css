@@ -1,0 +1,304 @@
+/* Inkorg, färdiga svar: popup i svarsrutan, menybrickan och sidans stilar (ljust tema, ärver variablerna från inkorg.css). */
+
+.ix-nytt {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: #e8f0ff;
+    color: #1d4ed8;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    vertical-align: middle;
+}
+
+.ix-svar-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ix-svar[hidden] {
+    display: none;
+}
+
+.ix-svar {
+    position: fixed;
+    z-index: 1000;
+    display: flex;
+    max-width: calc(100vw - 16px);
+    max-height: 60vh;
+    background: var(--bg-page, #fff);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: 14px;
+    box-shadow: 0 12px 36px rgba(15, 23, 42, 0.16);
+    overflow: hidden;
+}
+
+.ix-svar-list {
+    display: flex;
+    flex: 0 0 300px;
+    flex-direction: column;
+    min-width: 0;
+    padding: 12px;
+    border-right: 1px solid var(--border, #e5e7eb);
+}
+
+.ix-svar-q {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+}
+
+.ix-svar-items {
+    flex: 1 1 auto;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    overflow-y: auto;
+}
+
+.ix-svar-item {
+    display: block;
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+}
+
+.ix-svar-item.is-on,
+.ix-svar-item:hover {
+    background: #eef4ff;
+}
+
+.ix-svar-item-name {
+    display: block;
+    color: #1d4ed8;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ix-svar-item-sub {
+    display: block;
+    overflow: hidden;
+    color: var(--text-secondary, #6b7280);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ix-svar-none {
+    margin: 8px 0 0;
+    color: var(--text-secondary, #6b7280);
+    font-size: 13px;
+}
+
+.ix-svar-none[hidden] {
+    display: none;
+}
+
+.ix-svar-manage {
+    margin-top: 8px;
+    color: #1d4ed8;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.ix-svar-pv {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    padding: 14px 18px;
+    overflow-y: auto;
+}
+
+.ix-svar-lbl {
+    margin: 0 0 6px;
+    color: var(--text-secondary, #6b7280);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.ix-svar-name {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.ix-svar-text {
+    flex: 1 1 auto;
+    color: var(--text-primary, #111827);
+    font-size: 14px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+}
+
+.ix-svar-auto {
+    margin: 10px 0 12px;
+    color: var(--text-secondary, #6b7280);
+    font-size: 12px;
+}
+
+.ix-fv {
+    display: inline-block;
+    padding: 0 5px;
+    border-radius: 6px;
+    background: #e8f0ff;
+    color: #1d4ed8;
+}
+
+.ix-svar-ins {
+    align-self: flex-start;
+}
+
+@media (max-width: 640px) {
+    .ix-svar {
+        flex-direction: column;
+    }
+
+    .ix-svar-list {
+        flex: 0 0 auto;
+        max-height: 34vh;
+        border-right: 0;
+        border-bottom: 1px solid var(--border, #e5e7eb);
+    }
+}
+
+/* Sidan Färdiga svar: textrutan i formuläret */
+.vy-form textarea {
+    width: 100%;
+    font: inherit;
+}
+
+/* Påminn mig om inget svar (4a): panelen i svarsrutan, märket under det skickade svaret, Ändra */
+.ix-pamin {
+    min-width: 0;
+    margin: 8px 0 0;
+    padding: 8px 10px;
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: 8px;
+    display: grid;
+    gap: 6px;
+}
+
+.ix-pamin[hidden],
+.ix-pamin-date[hidden],
+.ix-pamin-text[hidden] {
+    display: none;
+}
+
+.ix-pamin-lbl {
+    padding: 0 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ix-pamin-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.ix-pamin-chip {
+    position: relative;
+    cursor: pointer;
+}
+
+.ix-pamin-chip input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.ix-pamin-chip span {
+    display: inline-block;
+    padding: 4px 10px;
+    border: 1px solid #c7d2fe;
+    border-radius: 999px;
+    background: #fff;
+    color: #1d4ed8;
+    font-size: 13px;
+}
+
+.ix-pamin-chip input:checked + span {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #fff;
+}
+
+.ix-pamin-chip input:focus-visible + span {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 2px;
+}
+
+.ix-pamin-date {
+    padding: 3px 6px;
+    font: inherit;
+}
+
+.ix-pamin-text {
+    margin: 0;
+    color: var(--muted, #4b5563);
+    font-size: 12.5px;
+}
+
+.ix-pamin-badge {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.ix-pamin-mark {
+    display: inline-block;
+    padding: 2px 8px;
+    border: 1px dashed #d97706;
+    border-radius: 6px;
+    background: #fff7e6;
+    color: #92400e;
+    font-size: 12.5px;
+}
+
+.ix-pamin-edit summary {
+    cursor: pointer;
+    color: #1d4ed8;
+    font-size: 13px;
+}
+
+.ix-pamin-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 6px 0;
+}
+
+/* Färdiga svar: Avbryt bredvid Infoga i svaret, och markerade värden i förhandsvisningen */
+.ix-svar-acts {
+    display: flex;
+    align-self: flex-start;
+    gap: 8px;
+}
+
+.ix-svar-pv mark.ix-fv {
+    background: #e8f0ff;
+    color: #1d4ed8;
+}
+
+.ix-svar-cancel {
+    min-width: 72px;
+}

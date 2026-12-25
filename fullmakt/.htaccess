@@ -1,0 +1,31 @@
+# Apache-motsvarighet till router.php. Alla mål är relativa till den här
+# mappen, så det fungerar både i domänroten och under en undermapp (/flowstack).
+# Egen RewriteEngine ersätter rotens regler: spärren och HTTPS-hoppet upprepas här.
+DirectoryIndex index.php
+Options -Indexes
+
+<FilesMatch "(?i)\.(?:json|sqlite|sqlite-wal|sqlite-shm|log)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:lib|data|vendor)(?:/|$) - [F,L]
+    RewriteCond %{HTTP_HOST} ^www\.flow\.eu(?::[0-9]+)?$ [NC]
+    RewriteCond %{REQUEST_URI} !^/\.well-known(?:/|$)
+    RewriteRule ^ https://app.example.com%{REQUEST_URI} [R=301,L]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteCond %{HTTP_HOST} ^[A-Za-z0-9.-]+(?::[0-9]+)?$
+    RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,QSA]
+    RewriteRule ^s/([A-Za-z0-9_-]+)/?$ sign.php?token=$1 [L,QSA]
+    RewriteRule ^tack$ tack.php [L,QSA]
+    RewriteRule ^preview$ preview.php [L,QSA]
+    RewriteRule ^api/(create|invite)$ api/$1.php [L,QSA]
+</IfModule>

@@ -1,0 +1,1593 @@
+/* Del 4 av paminnelser.css (filuppdelning, KOM-124). Laddas direkt efter paminnelser-del3.css, i den här ordningen. */
+html body.page-reminders:not(.page-kontakter) .item-tap-t,
+html body.page-reminders:not(.page-kontakter) .due-clock-t {
+    display: none !important;
+}
+
+@media (min-width: 920px), (max-width: 919px) {
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-tap-t,
+    html body.page-reminders:not(.page-kontakter) .pam-mid .due-clock-t {
+        display: inline !important;
+    }
+}
+
+/* Design 2/4, finjustering mot äldre regler med högre specificitet */
+html body.page-reminders:not(.page-kontakter) .crm-group[hidden] {
+    display: none !important;
+}
+
+@media (min-width: 920px) {
+    html body header.chrome .side-slot .crm-tags .tag-chips-mode {
+        align-items: stretch !important;
+    }
+
+    html body header.chrome .side-slot .crm-tags .tag-chips-mode > a.tag-chip {
+        align-self: stretch !important;
+        text-align: left !important;
+        justify-content: flex-start !important;
+        padding: 5px 9px !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        border: 0 !important;
+    }
+
+    html body header.chrome .side-slot .crm-tags .tag-chips-mode > a.tag-chip.is-on {
+        background: var(--side-on) !important;
+    }
+
+    html body header.chrome .side-slot .crm-who .cal-filter-main {
+        flex-wrap: wrap !important;
+    }
+
+    html body header.chrome .side-slot .crm-who .who-scope-note {
+        flex: 0 0 100% !important;
+        margin: 3px -3px -3px !important;
+        padding: 6px 9px !important;
+        background: var(--side-bg) !important;
+        white-space: normal !important;
+        /* Allmänna regeln har line-height 36px (och nowrap); här ska texten radbrytas normalt. */
+        line-height: 1.4 !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .apple-list .item.is-open .item-extra {
+        display: flex !important;
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+        align-items: stretch !important;
+        gap: 0 !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .apple-list .item.is-open .item-taps,
+    html body.page-reminders:not(.page-kontakter) .pam-mid .apple-list .item.is-open .snooze {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        order: 0 !important;
+        gap: 8px !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .apple-list .item.is-open .item-taps {
+        margin: 0 0 20px !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .apple-list .item.is-open .item-tap,
+    html body.page-reminders:not(.page-kontakter) .pam-mid .apple-list .item.is-open .snooze button,
+    html body.page-reminders:not(.page-kontakter) .pam-mid .apple-list .item.is-open .snooze .item-due button {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        flex: 0 0 auto !important;
+        height: 34px !important;
+        min-height: 0 !important;
+        padding: 0 12px !important;
+        border: 1px solid var(--col-line) !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        color: var(--text-primary) !important;
+        font-size: 13px !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .apple-list .item.is-open .snooze .item-due {
+        display: block !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        flex: 0 0 auto !important;
+        height: auto !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .apple-list .item.is-open .item-tap-t,
+    html body.page-reminders:not(.page-kontakter) .pam-mid .apple-list .item.is-open .due-clock-t {
+        display: inline !important;
+    }
+}
+
+@media (max-width: 919px) {
+    html body.page-reminders:not(.page-kontakter) .apple-list .item,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open {
+        border-radius: 0 !important;
+        border-width: 0 0 1px !important;
+        border-style: solid !important;
+        border-color: var(--row-line) !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .box-field {
+        border: 1px solid var(--col-line) !important;
+        border-radius: 0 !important;
+        background: var(--bg-page) !important;
+        box-shadow: none !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item-link-row a,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item-inkorg-row a {
+        color: var(--ice) !important;
+        font-weight: 500;
+        text-decoration: none !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .item-due-chip {
+        color: var(--late) !important;
+        font-weight: 600;
+    }
+}
+
+/* Design 2/4 rättning 1: 900–919 px. Påminnelsernas skrivbordsstruktur (låst, från 900 px) möter flikraden i botten, för sidopanelen
+   kommer först vid 920 px. Mobilens Design 2-regler gäller redan här; öppna kortet får samma utseende som från 920 px
+   (kopia av «Öppen påminnelse» i 920-blocket) och innehållet lyfts över flikraden. */
+@media (min-width: 900px) and (max-width: 919px) {
+    html body.page-reminders:not(.page-kontakter) > .main {
+        padding-bottom: calc(var(--tabbar-clear) + 8px);
+    }
+
+    /* Öppen påminnelse */
+    html body.page-reminders:not(.page-kontakter) .pam-mid {
+        position: relative !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        padding: 26px 32px 24px !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: var(--bg-page) !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item.is-open {
+        display: flex !important;
+        align-items: flex-start !important;
+        gap: 14px !important;
+        max-width: 760px !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item.is-open > .check-form .check {
+        width: 26px !important;
+        height: 26px !important;
+        margin-top: 4px !important;
+        border: 1.5px solid var(--check-line) !important;
+        border-radius: 50% !important;
+        background: transparent !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-stack {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-inline {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0 !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-addr-row {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: baseline !important;
+        gap: 2px 10px !important;
+        order: 1 !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-addr-row textarea.item-title {
+        flex: 1 1 100% !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        font-size: 23px !important;
+        font-weight: 600 !important;
+        letter-spacing: -0.02em !important;
+        line-height: 1.25 !important;
+        color: var(--text-primary) !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-due-chip {
+        padding: 0 !important;
+        border: 0 !important;
+        background: none !important;
+        color: var(--late) !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-name-row {
+        order: 2 !important;
+        margin-top: 18px !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-name-row::before,
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-inline::after,
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-taps::before,
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-extra .snooze::before {
+        display: block !important;
+        margin: 0 0 6px !important;
+        color: var(--text-secondary) !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.07em !important;
+        text-transform: uppercase !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-name-row::before {
+        content: "Kund" !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-inline::after {
+        content: "Notering" !important;
+        order: 3 !important;
+        margin-top: 14px !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-note.box-field {
+        order: 4 !important;
+        min-height: 110px !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .box-field {
+        border: 1px solid var(--col-line) !important;
+        border-radius: 0 !important;
+        background: var(--bg-page) !important;
+        color: var(--text-primary) !important;
+        font-size: 14px !important;
+        padding: 10px 14px !important;
+        box-shadow: none !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-link-row {
+        display: flex !important;
+        gap: 18px !important;
+        margin: 14px 0 0 !important;
+        font-size: 13px !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-link-row a,
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-inkorg-row a {
+        color: var(--ice) !important;
+        font-weight: 500 !important;
+        text-decoration: none !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-inkorg-row {
+        display: inline !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .contact-line {
+        margin: 16px 0 0 !important;
+        padding-top: 16px !important;
+        border-top: 1px solid var(--col-line) !important;
+        font-size: 14px !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .contact-digits,
+    html body.page-reminders:not(.page-kontakter) .pam-mid .contact-mail {
+        color: var(--text-primary) !important;
+        text-decoration: none !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-extra {
+        margin-top: 18px !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-taps {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        margin: 0 0 18px !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-taps::before {
+        content: "Logga kontakt" !important;
+        flex: 0 0 100% !important;
+        margin-bottom: 0 !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-extra .snooze {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 8px !important;
+        margin: 0 !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-extra .snooze::before {
+        content: "Skjut upp" !important;
+        flex: 0 0 100% !important;
+        margin-bottom: 0 !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-tap-form,
+    html body.page-reminders:not(.page-kontakter) .pam-mid .snooze form {
+        margin: 0 !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-tap,
+    html body.page-reminders:not(.page-kontakter) .pam-mid .snooze button,
+    html body.page-reminders:not(.page-kontakter) .pam-mid .snooze button.due-clock {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        width: auto !important;
+        min-width: 0 !important;
+        height: 34px !important;
+        padding: 0 12px !important;
+        border: 1px solid var(--col-line) !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        color: var(--text-primary) !important;
+        font: inherit !important;
+        font-size: 13px !important;
+        font-weight: 450 !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-tap:hover,
+    html body.page-reminders:not(.page-kontakter) .pam-mid .snooze button:hover {
+        background: var(--row-hover-3) !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-tap-ico {
+        display: none !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-tap > svg,
+    html body.page-reminders:not(.page-kontakter) .pam-mid .snooze .due-clock svg {
+        display: block !important;
+        width: 15px !important;
+        height: 15px !important;
+        color: var(--ice) !important;
+        opacity: 1 !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-tap-t,
+    html body.page-reminders:not(.page-kontakter) .pam-mid .due-clock-t {
+        display: inline !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .item-tap .item-tap-n {
+        min-width: 16px !important;
+        height: 16px !important;
+        padding: 0 4px !important;
+        border-radius: 0 !important;
+        background: var(--ice) !important;
+        color: var(--ice-ink) !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        line-height: 16px !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid .snooze .item-due .due {
+        display: none !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .pam-mid-empty {
+        margin: 120px 0 0 !important;
+        color: var(--text-secondary) !important;
+        font-size: 14px !important;
+    }
+}
+
+/* Design 2/4 rättning 1: Påminnelser på mobil (docs/design/m-05-paminnelser.png). Stängda rader: avbockningscirkel till vänster, adress,
+   «Namn · ● Produkt», anteckning och datum (rött när försenat). Markup är oförändrad: kortets och skrivbordsradens delar läggs ut som
+   rader med display: contents, och telefon och märken ligger kvar uppe till höger. Mobilens låsta regler rörs inte. */
+@media (max-width: 899px) {
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) {
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 16px !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) > .check-form {
+        display: block !important;
+        flex: 0 0 24px;
+        width: 24px;
+        min-width: 0;
+        margin: 2px 0 0;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .check {
+        display: grid;
+        place-items: center;
+        width: 24px;
+        min-width: 24px;
+        height: 24px;
+        min-height: 24px;
+        padding: 0;
+        border: 1.5px solid var(--check-line);
+        border-radius: 50%;
+        background: transparent;
+        color: var(--ice);
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open):not(.is-done) .check .check-mark {
+        opacity: 0;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-stack {
+        display: flex;
+        flex: 1 1 auto;
+        flex-flow: row wrap !important;
+        align-items: baseline;
+        column-gap: 6px;
+        width: calc(100% - 36px);
+        min-width: 0;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-head-shut,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-head-shut > a.item-main,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-top,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-copy,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .pam-ix,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .pam-ix-l1,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .pam-ix-l2 {
+        display: contents !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-addr {
+        order: 1;
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-name {
+        order: 2;
+        flex: 0 1 auto;
+        width: auto;
+        color: var(--text-secondary);
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .pam-ix-prod {
+        order: 3;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--text-secondary);
+        font-size: 15px;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .pam-ix-prod::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--dot-sol);
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .pam-ix-nm,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .pam-ix-addr,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .pam-ix-sub,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .pam-ix-pre {
+        display: none;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-note {
+        order: 4;
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin-top: 4px;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .pam-ix-dt {
+        order: 5;
+        flex: 0 0 auto;
+        width: 100%;
+        margin: 4px 0 0;
+        color: var(--text-secondary);
+        font-size: 14px;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .pam-ix-dt[data-over] {
+        color: var(--late);
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-link-row {
+        order: 6;
+        flex: 0 0 auto;
+        width: 100%;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-meta {
+        position: absolute;
+        top: 12px;
+        right: 16px;
+    }
+}
+
+/* Design 2/4 rättning: kontaktsiffra på mobil (m-05: 22 CSS-px ruta, --ice, längst till höger på raden). Äldre regler gav ett 44/28-märke,
+   och rättning 1 lade meta med position: absolute men tappade mot :has(.item-call) i specificitet, så märket hamnade först i flödet
+   (till vänster). Samma väljare som de äldre reglerna, senare i filen. Gäller bara mobil; skrivbordets låsta block rörs inte. */
+@media (max-width: 899px) {
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-meta,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-meta:has(.item-call) {
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: 2;
+        display: flex;
+        width: auto;
+        min-width: 0;
+        padding: 0;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-meta:not(:has(.item-tap-total)) {
+        display: none !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-meta .item-tap-total,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-meta:has(.item-call) .item-tap-total {
+        position: static;
+        transform: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: auto;
+        min-width: 22px;
+        height: 22px;
+        margin: 0;
+        padding: 0 4px;
+        border: 0;
+        border-radius: 5px;
+        background: var(--ice);
+        color: var(--ice-ink);
+        font-size: 13px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+        letter-spacing: 0;
+        pointer-events: none;
+    }
+
+    /* Adressen slutar med ellips före märket (22 px + 8 px luft). */
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-addr {
+        box-sizing: border-box;
+        padding-right: 30px;
+    }
+}
+
+/* Välj tid i SKJUT UPP-raden (Jonathan t293u). Formuläret blir ingen låda med egen höjd, ram och
+   radlinjering, så klockknappen får samma höjd, ram och vertikala centrering som «2 tim», «2 dagar»
+   och «1 vecka». .due visas inte. Datumfältet ligger kvar fokuserbart och renderat (showPicker i
+   app.js), men 1 px och osynligt, så det inte tar plats. Ligger sist så det vinner över äldre block. */
+html body.page-reminders:not(.page-kontakter) .pam-mid .apple-list .item.is-open .snooze form.item-due,
+html body.page-reminders .apple-list .item.is-open .snooze form.item-due,
+html body.page-reminders .snooze form.item-due {
+    display: contents !important;
+}
+
+html body.page-reminders:not(.page-kontakter) .pam-mid .apple-list .item.is-open .snooze form.item-due .due,
+html body.page-reminders .apple-list .item.is-open .snooze form.item-due .due,
+html body.page-reminders .snooze form.item-due .due {
+    display: none !important;
+}
+
+/* Spannet runt klockknappen är positioneringskontexten för datumfältet. Fältet ligger över knappen
+   (inset 0), osynligt, så att klick och showPicker() öppnar väljaren vid Välj tid. */
+html body.page-reminders:not(.page-kontakter) .pam-mid .apple-list .item.is-open .snooze form.item-due .due-pick,
+html body.page-reminders .apple-list .item.is-open .snooze form.item-due .due-pick,
+html body.page-reminders .snooze form.item-due .due-pick {
+    position: relative !important;
+    display: inline-grid !important;
+    width: auto !important;
+    height: auto !important;
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+html body.page-reminders:not(.page-kontakter) .pam-mid .apple-list .item.is-open .snooze form.item-due .due-input,
+html body.page-reminders .apple-list .item.is-open .snooze form.item-due .due-input,
+html body.page-reminders .snooze form.item-due .due-input {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+html body.page-reminders:not(.page-kontakter) .pam-mid .snooze button.due-clock,
+html body.page-reminders:not(.page-kontakter) .pam-mid .apple-list .item.is-open .snooze form.item-due button.due-clock {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 34px !important;
+    min-height: 0 !important;
+    padding: 0 12px !important;
+    border: 1px solid var(--col-line) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--text-primary) !important;
+    font-size: 13px !important;
+    font-weight: 450 !important;
+}
+
+/* Välj tid, smal skärm: .due-clock-regeln (ingen ram, transparent) vinner över syskonknapparnas ram.
+   Här får klockknappen samma ram, hörn och bakgrund som «2 tim» m.fl. Skrivbordet ovan vinner. */
+html body.page-reminders .snooze button.due-clock {
+    border: 1px solid var(--orchid-border) !important;
+    border-radius: 12px !important;
+    background: var(--orchid-raised) !important;
+    background-color: var(--orchid-raised) !important;
+    color: var(--orchid-muted) !important;
+}
+
+/* ==========================================================================
+   Påminnelsekort på mobil, förslag A (KOM-128). Gäller bara ≤ 600 px.
+   Dator (≥ 920 px) rörs inte: de nya elementen är dolda utanför mobilblocket.
+   ========================================================================== */
+html body.page-reminders .item-note-lbl,
+html body.page-reminders .item-klar,
+html body.page-reminders .item-kk-link,
+html body.page-reminders .item-trash-ico {
+    display: none !important;
+}
+
+html body.page-reminders .item-link-row.item-link-row--klar-only {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    /* ---- Lista: stängda rader, ren vit rad, adress liten grå, namn under ---- */
+    html body.page-reminders:not(.page-kontakter) .apple-list {
+        gap: 0;
+        background: #fff;
+        border-top: 1px solid #D8DEE8;
+        border-bottom: 1px solid #D8DEE8;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open),
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open {
+        display: block;
+        position: relative;
+        padding: 12px 16px !important;
+        margin: 0;
+        border: 0 !important;
+        border-bottom: 1px solid #E6EAF1 !important;
+        border-radius: 0 !important;
+        background: #fff !important;
+        box-shadow: none;
+        color: #1B2433;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:last-child:not(.is-open) {
+        border-bottom-color: transparent !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) > .check-form {
+        display: none !important;
+    }
+
+    /* Bara adress och namn på raden. Produkt, förhandsvisning och anteckning hör till det öppna kortet. */
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) [class~="pam-ix-l2"],
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) [class~="pam-ix-pre"],
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-stack > .item-note {
+        display: none !important;
+    }
+
+    /* Datum uppe till höger (före ringknappen), ring och antal vertikalt mitt i raden. */
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) [class~="pam-ix-dt"] {
+        position: absolute !important;
+        inset: 12px 64px auto auto !important;
+        width: auto !important;
+        margin: 0 !important;
+        display: block;
+        font-size: 12px;
+        line-height: 18px;
+        font-weight: 500;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-meta:has(.item-call),
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-meta {
+        position: absolute !important;
+        top: 50%;
+        right: 16px;
+        transform: translateY(-50%);
+        display: flex !important;
+        flex-direction: row-reverse;
+        align-items: center;
+        gap: 8px;
+        width: auto;
+        padding: 0;
+        min-height: 0;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-meta .item-due-chip {
+        display: none !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-meta .item-call {
+        width: 36px;
+        height: 36px;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-meta .item-tap-total {
+        position: static;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-addr,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-addr .item-shut-city {
+        font-size: 13px !important;
+        font-weight: 400 !important;
+        line-height: 18px !important;
+        color: #6B7686 !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-name {
+        font-size: 15px !important;
+        font-weight: 500 !important;
+        line-height: 22px !important;
+        margin: 1px 0 0 !important;
+        color: #1B2433 !important;
+    }
+
+    /* ---- Öppet kort ---- */
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open {
+        z-index: 2;
+        padding: 12px 16px 8px !important;
+        box-shadow: 0 0 0 1px #D8DEE8, 0 6px 18px rgba(20, 30, 60, .10);
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: #2563EB;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open > .check-form {
+        display: none !important;
+    }
+
+    /* Adress och namn: samma storlek, höjd och plats som stängd rad, utan ram. */
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-inline {
+        display: grid !important;
+        grid-template-columns: 1fr;
+        gap: 0;
+        margin: 0;
+        padding: 0;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-addr-row,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-name-row {
+        display: flex !important;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        min-height: 0;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-inline textarea.item-title,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-inline input.item-title {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        outline: 0;
+        resize: none;
+        appearance: none;
+        font-family: inherit;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-inline textarea[name="address"] {
+        height: 18px !important;
+        overflow: hidden !important;
+        font-size: 13px !important;
+        font-weight: 400 !important;
+        line-height: 18px !important;
+        color: #6B7686 !important;
+        -webkit-text-fill-color: #6B7686 !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-inline input[name="customer"] {
+        height: 22px !important;
+        margin-top: 1px !important;
+        font-size: 15px !important;
+        font-weight: 500 !important;
+        line-height: 22px !important;
+        color: #1B2433 !important;
+        -webkit-text-fill-color: #1B2433 !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-addr-row .item-due-chip {
+        position: absolute !important;
+        inset: 12px 16px auto auto !important;
+        flex: none;
+        width: auto !important;
+        min-height: 0;
+        height: 18px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        font-size: 12px;
+        line-height: 18px;
+        color: #E8741A;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-addr-row .item-due-label,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-name-row .item-tap-total,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-name-row .pam-test-chip {
+        display: none !important;
+    }
+
+    /* Anteckning: ruta med ram och etikett i rutan. Etiketten ligger över textarean (samma rutnätscell). */
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-note-lbl {
+        display: block !important;
+        grid-row: 3;
+        grid-column: 1;
+        z-index: 1;
+        align-self: start;
+        margin: 14px 14px 0;
+        font-size: 11.5px;
+        font-weight: 500;
+        line-height: 14px;
+        color: #6B7686;
+        pointer-events: none;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-inline textarea.item-note {
+        grid-row: 3;
+        grid-column: 1;
+        display: block;
+        width: 100%;
+        min-height: 76px !important;
+        margin: 8px 0 0 !important;
+        padding: 26px 14px 10px !important;
+        border: 1.5px solid #D8DEE8 !important;
+        border-radius: 12px !important;
+        background: #fff !important;
+        box-shadow: none !important;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 1.4;
+        color: #1B2433 !important;
+        resize: none;
+    }
+
+    /* KONTAKT-rad: etikett, Öppna ärende och Klarmarkera längst till höger. */
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-link-row {
+        display: flex !important;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 8px;
+        margin: 12px 0 0;
+        min-height: 44px;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-link-row a.item-kontakt {
+        flex: none;
+        min-height: 44px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+        color: #6B7686 !important;
+        -webkit-text-fill-color: #6B7686 !important;
+        text-decoration: none;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-link-row .item-inkorg-row {
+        flex: none;
+        margin: 0;
+        display: block !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-link-row a.item-inkorg {
+        gap: 5px;
+        font-size: 14.5px;
+        font-weight: 600;
+        white-space: nowrap;
+        color: #2563EB !important;
+        -webkit-text-fill-color: #2563EB !important;
+        text-decoration: none;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-link-row a.item-inkorg::after {
+        content: "";
+        width: 16px;
+        height: 16px;
+        background: no-repeat center / 16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563EB' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3C/svg%3E");
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-link-row.item-link-row--klar-only {
+        display: flex !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-klar {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 0 auto;
+        min-height: 44px;
+        padding: 0 2px 0 8px;
+        border: 0;
+        background: transparent;
+        font: inherit;
+        font-size: 14.5px;
+        font-weight: 600;
+        white-space: nowrap;
+        color: #1B2433;
+        cursor: pointer;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-klar-ring {
+        width: 24px;
+        height: 24px;
+        flex: none;
+        box-sizing: border-box;
+        border: 2px solid #9AA6B8;
+        border-radius: 50%;
+        background: #fff;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open.is-done .item-klar-ring {
+        border-color: #2E9E5B;
+        background: #2E9E5B;
+    }
+
+    /* Kontaktrad: ikon + text, 15px, 44px tryckyta, penna till höger. */
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .contact-line {
+        display: block !important;
+        margin: 4px 0 0;
+        padding: 0;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .contact-show {
+        display: grid;
+        grid-template-columns: 1fr 44px;
+        grid-auto-rows: minmax(44px, auto);
+        align-items: center;
+        gap: 0;
+        margin: 0;
+        padding: 0;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .contact-phone {
+        grid-column: 1;
+        grid-row: 1;
+        margin: 0;
+        padding: 0;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .contact-pen {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        width: 44px;
+        height: 44px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #2563EB;
+        display: grid;
+        place-items: center;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .contact-pen svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .contact-epost {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        margin: 0;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .contact-epost[hidden] {
+        display: none;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .contact-epost-label {
+        display: none;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open a.contact-digits,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open a.contact-mail {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        font-size: 15px;
+        font-weight: 400;
+        color: #1B2433 !important;
+        -webkit-text-fill-color: #1B2433 !important;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open a.contact-digits::before,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open a.contact-mail::before {
+        content: "";
+        flex: none;
+        width: 18px;
+        height: 18px;
+        background: no-repeat center / 18px;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open a.contact-digits::before {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7686' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z'/%3E%3C/svg%3E");
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open a.contact-mail::before {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7686' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E");
+    }
+
+    /* ---- Rutnät 4×2: kontaktknappar och knuffar ---- */
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-extra:not([hidden]) {
+        display: flex !important;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 8px;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-taps,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .snooze {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-taps > form,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .snooze > form {
+        margin: 0;
+        padding: 0;
+        min-width: 0;
+        display: block;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-taps .item-tap,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .snooze > form > button,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .snooze .due-clock {
+        position: relative;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100% !important;
+        height: 52px !important;
+        min-height: 52px !important;
+        margin: 0;
+        padding: 0 !important;
+        border: 1.5px solid #CBD3E0 !important;
+        border-radius: 12px !important;
+        background: #fff !important;
+        box-shadow: none !important;
+        color: #1B2433 !important;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        transition: transform .08s ease;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Mörka linjeikoner: annan regel sätter stroke/color med högre prioritet, därför !important. */
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-taps .item-tap-svg {
+        display: block;
+        width: 22px;
+        height: 22px;
+        color: #44536A !important;
+        stroke: currentColor !important;
+        fill: none !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-taps .item-tap-t {
+        display: none !important;
+    }
+
+    /* Rund blå räknare. Äldre regler (.item-tap .item-tap-n i paminnelser.css och app.css) sätter
+       radie 0, ljus bakgrund och förskjutning med !important, därför måste det här vara !important också. */
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-taps .item-tap-n:not([hidden]) {
+        position: absolute !important;
+        top: -6px !important;
+        right: -6px !important;
+        left: auto !important;
+        bottom: auto !important;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: auto !important;
+        min-width: 20px !important;
+        height: 20px !important;
+        margin: 0 !important;
+        padding: 0 4px !important;
+        border: 2px solid #fff !important;
+        border-radius: 10px !important;
+        background: #2563EB !important;
+        background-color: #2563EB !important;
+        color: #fff !important;
+        -webkit-text-fill-color: #fff !important;
+        font-size: 11.5px !important;
+        font-weight: 700 !important;
+        line-height: 1 !important;
+        transform: none !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .snooze .due-form,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .snooze .item-due {
+        display: block;
+        position: relative;
+        margin: 0;
+        padding: 0;
+        min-width: 0;
+        background: transparent;
+        border: 0;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .snooze .due-form > .due {
+        display: none !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .snooze .due-pick {
+        display: block;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .snooze .due-clock {
+        color: #2563EB !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .snooze .due-clock svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .snooze .due-clock-t {
+        display: none !important;
+    }
+
+    /* Tryckt läge */
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-taps .item-tap:active,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .snooze > form > button:active,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .snooze .due-clock:active {
+        background: #EAF1FF !important;
+        border-color: #2563EB !important;
+        color: #1D4ED8 !important;
+        transform: scale(.96);
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-taps .item-tap:active .item-tap-svg {
+        color: #2563EB !important;
+        stroke: currentColor !important;
+    }
+
+    /* ---- Visa mer: panelen, Visa mer/Visa mindre nederst ---- */
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-foot {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-foot .item-tags-head {
+        order: 2;
+        display: flex;
+        justify-content: center;
+        margin: 8px 0 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-foot .item-tags-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 0 12px;
+        border: 0;
+        background: transparent;
+        font-size: 14.5px;
+        font-weight: 600;
+        color: #2563EB;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-foot .item-tags-caret {
+        width: 18px;
+        height: 18px;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-foot .item-tags-toggle[aria-expanded="true"] .item-tags-caret {
+        transform: rotate(180deg);
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-foot .item-more-panel {
+        order: 1;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-foot .item-more-panel:not([hidden]) {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        margin-top: 16px;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-foot .item-more-tools {
+        display: contents !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-more-panel .item-cal-row {
+        order: 1;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-more-panel .item-cal-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        height: 48px;
+        min-height: 48px;
+        border: 0;
+        border-radius: 12px;
+        background: #2563EB;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-more-panel .item-cal-btn::before {
+        content: "";
+        width: 20px;
+        height: 20px;
+        background: no-repeat center / 20px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E");
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-more-panel .item-kk-link {
+        order: 2;
+        display: flex !important;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+        min-height: 44px;
+        margin: 4px 0 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        font: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        color: #2563EB;
+        text-align: left;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-more-panel .item-kk-link svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    /* Kundkortet: dolt tills «Visa kontaktkort» trycks. */
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-foot .item-more-kk {
+        order: 3;
+        display: none !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-foot .item-more-kk.is-kk-open {
+        display: block !important;
+        width: 100%;
+        padding: 4px 0 8px;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-more-panel .tag-chips {
+        order: 4;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 14px 0 0;
+        padding: 0;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-more-panel .tag-chips .tag-chip,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-more-panel .tag-chips button.tag-chip.is-primary {
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 5px 12px !important;
+        border: 1.5px solid transparent !important;
+        border-radius: 999px !important;
+        background: #EAF1FF !important;
+        background-image: none !important;
+        box-shadow: none !important;
+        font-size: 13px !important;
+        font-weight: 500 !important;
+        line-height: 1.3 !important;
+        color: #1D4ED8 !important;
+        -webkit-text-fill-color: currentColor !important;
+        opacity: 1 !important;
+    }
+
+    /* Vald tagg: tydligt på-läge (fylld blå, vit text). */
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-more-panel .tag-chips .tag-chip.is-on,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-more-panel .tag-chips button.tag-chip.is-primary.is-on {
+        border-color: #2563EB !important;
+        background: #2563EB !important;
+        color: #fff !important;
+        -webkit-text-fill-color: currentColor !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-more-panel .item-who-label {
+        order: 5;
+        margin: 16px 0 8px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: #6B7686;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-more-panel .item-who-row {
+        order: 6;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-more-panel .item-who-chip {
+        height: 36px;
+        min-height: 36px;
+        padding: 0 14px;
+        border: 1.5px solid #D8DEE8;
+        border-radius: 999px;
+        background: #fff;
+        font-size: 14px;
+        font-weight: 500;
+        color: #1B2433;
+        -webkit-text-fill-color: currentColor !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-more-panel .item-who-chip.is-on {
+        border-color: #2563EB !important;
+        background: #2563EB !important;
+        color: #fff !important;
+        -webkit-text-fill-color: currentColor !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-more-panel .item-trash {
+        order: 7;
+        margin: 18px 0 0;
+        padding: 0;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-more-panel .item-trash-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        height: 44px;
+        min-height: 44px;
+        border: 1.5px solid #F2C9C9;
+        border-radius: 12px;
+        background: #FFF8F8;
+        font-size: 14.5px;
+        font-weight: 600;
+        color: #C62828;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .item-more-panel .item-trash-ico {
+        display: block !important;
+        width: 18px;
+        height: 18px;
+    }
+}
+
+/* ==========================================================================
+   KOM-128 listrad (mobil ≤ 600 px): datum på adressraden, siffra på namnraden.
+   Ett rutnät 2×2. Ligger efter senare max-width: 899 px-regler så det vinner.
+   Gäller bara stängda rader. Öppet kort och dator (≥ 601 px) rörs inte.
+   ========================================================================== */
+@media (max-width: 600px) {
+    /* KOM-128 listrad */
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) > .item-stack {
+        display: block !important;
+        width: 100%;
+        min-width: 0;
+        flex: none;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-head-shut {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
+        column-gap: 8px;
+        row-gap: 0;
+        align-items: center;
+        width: 100%;
+        min-width: 0;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-head-shut > a.item-main,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-top,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-copy,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .pam-ix,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .pam-ix-l1 {
+        display: contents !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-addr,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-addr .item-shut-city {
+        grid-column: 1;
+        grid-row: 1;
+        min-width: 0;
+        max-width: 100%;
+        margin: 0 !important;
+        padding-right: 0 !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 13px !important;
+        font-weight: 400 !important;
+        line-height: 18px !important;
+        color: #6B7686 !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-name {
+        grid-column: 1;
+        grid-row: 2;
+        min-width: 0;
+        max-width: 100%;
+        margin: 0 !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 15px !important;
+        font-weight: 500 !important;
+        line-height: 22px !important;
+        color: #1B2433 !important;
+    }
+
+    /* Datumet kommer från pam-ix-dt (kort «22/11»). Samma storlek som adressen, högerställt. */
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .pam-ix-dt,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) [class~="pam-ix-dt"] {
+        display: block !important;
+        grid-column: 2;
+        grid-row: 1;
+        position: static !important;
+        inset: auto !important;
+        top: auto !important;
+        right: auto !important;
+        width: auto !important;
+        min-width: 0;
+        margin: 0 !important;
+        padding: 0 !important;
+        justify-self: end;
+        align-self: center;
+        text-align: right;
+        white-space: nowrap;
+        font-size: 13px !important;
+        font-weight: 400 !important;
+        line-height: 18px !important;
+    }
+
+    /* Meta rutan med siffran sitter i kolumn 2, rad 2 (samma rad som namnet).
+       due-chip döljs så datumet inte dubbleras. Öppet kort rörs inte.
+       :has(.item-call) tas med så senare 899 px-regler inte vinner. */
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-meta,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-meta:has(.item-call),
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-meta:has(.item-tap-total) {
+        display: flex !important;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-end;
+        grid-column: 2;
+        grid-row: 2;
+        position: static !important;
+        transform: none !important;
+        top: auto !important;
+        right: auto !important;
+        inset: auto !important;
+        width: auto !important;
+        min-width: 0;
+        min-height: 0;
+        margin: 0 !important;
+        padding: 0 !important;
+        justify-self: end;
+        align-self: center;
+        gap: 0;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-meta .item-due-chip,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-meta .item-call,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-meta .item-due-clock {
+        display: none !important;
+    }
+
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-meta .item-tap-total,
+    html body.page-reminders:not(.page-kontakter) .apple-list .item:not(.is-open) .item-shut-meta:has(.item-call) .item-tap-total {
+        display: inline-flex !important;
+        grid-column: 2;
+        grid-row: 2;
+        position: static !important;
+        transform: none !important;
+        justify-self: end;
+        align-self: center;
+        box-sizing: border-box;
+        width: auto !important;
+        min-width: 22px !important;
+        height: 22px !important;
+        margin: 0 !important;
+        padding: 0 4px !important;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+/* Lågt skrivbordsfönster. Skiss A äger kortet även under 700 px, så det
+   gamla tvåradskortet (Visa mer mellan knappraderna, display:contents)
+   kommer inte tillbaka. Rutorna får rulla. Inget ligger ovanpå noteringen. */
+@media (max-height: 700px) and (min-width: 900px) {
+    html body.page-reminders:not(.page-kontakter) .pam-board-list,
+    html body.page-reminders:not(.page-kontakter) .pam-mid {
+        min-height: 0 !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+    }
+}

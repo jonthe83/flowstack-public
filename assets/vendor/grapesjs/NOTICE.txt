@@ -1,0 +1,10 @@
+GrapesJS 0.23.9 (grapes.min.js, grapes.min.css) - BSD-3-Clause, Copyright (c) 2017-current Artur Arseniev (LICENSE-grapesjs)
+grapesjs-preset-newsletter 1.0.2 (preset-newsletter.js) - BSD-3-Clause, Copyright (c) 2017-current Artur Arseniev (LICENSE-preset-newsletter)
+Källa: npm-paketen grapesjs@0.23.9 (dist/grapes.min.js, dist/css/grapes.min.css) och grapesjs-preset-newsletter@1.0.2 (dist/index.js, omdöpt).
+Filerna är oförändrade, utan källkartor (.map). Kontrollsummor (SHA-256):
+559073c5114f8eb0f8cb788e64b2a204492eb6ecd3b720e3539341f3b2f2d7b9  grapes.min.js
+fb55e939b3349c280d68c0617dc87e56baa3eab55ea56a1855db9f5efcc7268d  grapes.min.css
+3d950fc726f3212434e33d89b3a4c3fbe5aa76a66aee5b9d87a20846a5b27f78  preset-newsletter.js
+Laddas bara på nyhetsbrevseditorn (vy=designa), via assets/js/utskick-design.js.
+Krav vid start (spik KOM-167): cssIcons:'' (ingen FontAwesome från CDN), telemetry:false, storageManager:false,
+assetManager upload:false, preset-blockens placeholder-bilder (via.placeholder.com) ersatta med egna block. Inget hämtas från nätet.

@@ -1,0 +1,1351 @@
+.esign {
+    max-width: 1120px;
+}
+
+.esign.esign-tavla {
+    max-width: none;
+}
+
+.esign h1 {
+    margin: 0 0 4px;
+    font-size: 28px;
+    letter-spacing: -0.03em;
+}
+
+.esign-notice {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--bg-card-tint);
+    color: var(--text-primary);
+}
+
+.esign-drop {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: stretch;
+    margin: 16px 0 20px;
+    padding: 14px;
+    border: 1px dashed var(--border-strong);
+    border-radius: 14px;
+    background: var(--bg-subtle);
+}
+
+.esign-file {
+    flex: 1 1 240px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-height: 72px;
+    cursor: pointer;
+}
+
+.esign-file-title {
+    font-weight: 650;
+}
+
+.esign-file-help {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.esign-file input {
+    margin-top: 6px;
+    max-width: 100%;
+    color: var(--text-secondary);
+}
+
+.esign-drop.is-over {
+    border-color: var(--brand);
+    background: var(--bg-card-tint);
+}
+
+.esign-drop-fields {
+    flex: 2 1 320px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.esign-drop-fields input {
+    flex: 1 1 160px;
+    min-height: 44px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background: var(--bg-field);
+    color: var(--text-primary);
+    padding: 0 12px;
+    font-size: 16px;
+}
+
+.esign-send,
+.esign-ghost,
+.esign-btn,
+.esign-menu summary,
+.esign-menu button {
+    min-height: 44px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.esign-send {
+    border: 0;
+    background: var(--brand);
+    color: var(--text-inverse);
+    padding: 0 16px;
+}
+
+.esign-send:disabled,
+.esign-ghost:disabled,
+.esign-btn:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+.esign-ghost,
+.esign-btn,
+.esign-menu summary,
+.esign-menu button {
+    border: 1px solid var(--border-strong);
+    background: var(--bg-control);
+    color: var(--text-primary);
+    padding: 0 12px;
+}
+
+.esign-board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(220px, 1fr));
+    gap: 12px;
+    align-items: start;
+}
+
+.esign-col {
+    min-width: 0;
+    padding: 10px;
+    border-radius: 14px;
+    background: var(--bg-panel);
+}
+
+.esign-col h2 {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 650;
+    color: var(--text-secondary);
+}
+
+.esign-col h2 span {
+    color: var(--text-subtle);
+}
+
+.esign-empty {
+    margin: 0;
+    color: var(--text-subtle);
+    font-size: 14px;
+}
+
+.esign-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 0 0 8px;
+}
+
+.esign-tools input[type="search"] {
+    flex: 1 1 220px;
+    min-height: 44px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background: var(--bg-field);
+    color: var(--text-primary);
+    padding: 0 12px;
+    font-size: 16px;
+}
+
+.esign-scope {
+    margin: 0 0 12px;
+}
+
+.esign-undo {
+    margin: 8px 0 0;
+}
+
+.esign-card {
+    position: relative;
+    margin: 0 0 8px;
+    border-radius: 12px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+}
+
+.esign-open {
+    display: block;
+    padding: 8px 44px 8px 10px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.esign-open:hover,
+.esign-open:focus-visible {
+    background: var(--bg-card-tint);
+}
+
+.esign-card h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.25;
+}
+
+.esign-badge {
+    flex: 0 0 auto;
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 650;
+    background: var(--bg-control);
+    color: var(--text-secondary);
+}
+
+.esign-badge-signerat { color: var(--success); }
+.esign-badge-utganget { color: var(--danger); }
+.esign-badge-skickat { color: var(--brand); }
+.esign-badge-koad { color: var(--warning, #d29922); }
+.esign-badge-ejskickat { color: var(--danger); }
+
+.esign-addr,
+.esign-doc,
+.esign-when {
+    margin: 2px 0 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.esign-doc {
+    color: var(--text-primary);
+}
+
+.esign-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 4px 0 0;
+}
+
+.esign-status {
+    margin: 8px 0 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.esign-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 4px;
+    border-radius: 10px;
+    color: var(--text-primary);
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.esign-menu {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 2;
+}
+
+.esign-menu > summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    list-style: none;
+}
+
+.esign-menu summary::-webkit-details-marker { display: none; }
+
+.esign-menu > div {
+    position: absolute;
+    right: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 200px;
+    margin-top: 0;
+    padding: 6px;
+    border-radius: 12px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow, 0 8px 24px rgba(0, 0, 0, 0.12));
+}
+
+.esign-menu a,
+.esign-menu button,
+.esign-menu .esign-confirm > summary {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-primary);
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.esign-menu form { margin: 0; }
+
+.esign-menu .esign-danger,
+.esign-menu .esign-confirm > summary.esign-danger,
+.esign-menu button.esign-danger {
+    color: var(--danger);
+}
+
+.esign-confirm p {
+    margin: 0;
+    padding: 0 12px 6px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.esign-edit {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 10px 10px;
+    border-top: 1px solid var(--border);
+}
+
+.esign-edit label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.esign-edit input {
+    min-height: 44px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background: var(--bg-field);
+    color: var(--text-primary);
+    padding: 0 12px;
+    font-size: 16px;
+}
+
+.esign-edit a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    color: var(--text-secondary);
+}
+
+.esign .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* Sökknappen är dold men syns när tangentbordet landar på den. */
+.esign .sr-only.esign-search-btn:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0 14px;
+    min-height: 44px;
+    overflow: visible;
+    clip: auto;
+}
+
+@media (max-width: 640px) {
+    .esign-board {
+        grid-template-columns: 1fr;
+    }
+    .esign-drop-fields input,
+    .esign-send,
+    .esign-ghost,
+    .esign-tools input[type="search"] {
+        flex: 1 1 100%;
+    }
+    .esign-menu > div {
+        min-width: min(240px, calc(100vw - 48px));
+    }
+}
+
+.esign-place-grid {
+    display: grid;
+    grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    margin-top: 12px;
+}
+
+.esign-signer-row,
+.esign-signer-form,
+#esign-fields-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+@media (min-width: 801px) {
+    /* html, body och main är overflow:auto utan egen scroll och skulle annars ta sticky ifrån sidan. */
+    html:has(.esign-place),
+    body:has(.esign-place),
+    main.main:has(.esign-place) {
+        overflow: visible;
+    }
+
+    .esign-place-grid > div:first-child {
+        align-self: stretch;
+    }
+
+    /* Paletten ligger kvar i bild medan man scrollar till sida 3, så att man kan dra dit. */
+    #esign-fields-form {
+        position: sticky;
+        top: 8px;
+        max-height: calc(100vh - 16px);
+        overflow-y: auto;
+    }
+}
+
+.esign-signer-row {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.esign-palette {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.esign-palette button,
+.esign-signer-form button,
+#esign-fields-form button {
+    min-height: 44px;
+}
+
+.esign-palette button {
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.esign-pages {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    overflow-x: auto;
+}
+
+.esign-page {
+    position: relative;
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--border);
+    border-radius: 0;
+    overflow: hidden;
+}
+
+.esign-page.is-drop {
+    box-shadow: 0 0 0 2px var(--brand);
+}
+
+.esign-page {
+    scroll-margin-top: 64px;
+    flex: 0 0 auto;
+}
+
+/* Canvasen fyller sidan. Sidans storlek (bredd och proportion) sätts av placeraren före ritning. */
+.esign-page canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.esign-pdf-frame {
+    width: 100%;
+    height: auto;
+    min-height: 420px;
+    display: block;
+}
+
+.esign-pagebar {
+    position: sticky;
+    top: 8px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding: 6px 8px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+}
+
+.esign-pagebar[hidden] {
+    display: none;
+}
+
+.esign-pagelist {
+    display: flex;
+    gap: 4px;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.esign-pagelist button,
+.esign-zoom button {
+    flex: 0 0 auto;
+    min-height: 32px;
+    padding: 0 10px;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.esign-pagelist button.is-on {
+    outline: 2px solid var(--brand);
+    outline-offset: -2px;
+}
+
+.esign-zoom {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 4px;
+}
+
+.esign-zoom output {
+    min-width: 48px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.esign-place {
+    /* Sex signatärsfärger (docs/design.md): accent, Sol, Batteri, Service, Försenat och en lila rosa. */
+    --esign-c0: var(--brand);
+    --esign-c1: #D9A441;
+    --esign-c2: #4F9D7A;
+    --esign-c3: #9B8BB4;
+    --esign-c4: #C2410C;
+    --esign-c5: #B0517D;
+}
+
+.esign-sig-c0 { --esign-field-color: var(--esign-c0); }
+.esign-sig-c1 { --esign-field-color: var(--esign-c1); }
+.esign-sig-c2 { --esign-field-color: var(--esign-c2); }
+.esign-sig-c3 { --esign-field-color: var(--esign-c3); }
+.esign-sig-c4 { --esign-field-color: var(--esign-c4); }
+.esign-sig-c5 { --esign-field-color: var(--esign-c5); }
+
+.esign-field {
+    position: absolute;
+    box-sizing: border-box;
+    border: 1px dashed var(--esign-field-color, var(--brand));
+    background: color-mix(in srgb, var(--esign-field-color, var(--brand)) 16%, transparent);
+    color: var(--text-primary);
+    font-size: 12px;
+    line-height: 1.2;
+    padding: 2px 4px;
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+    cursor: move;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.esign-field:focus-visible {
+    outline: 2px solid var(--esign-field-color, var(--brand));
+    outline-offset: 1px;
+}
+
+.esign-field.is-selected {
+    outline: 2px solid var(--esign-field-color, var(--brand));
+    /* Ett markerat fält flyttas med fingret. Ett omarkerat låter sidan scrolla. */
+    touch-action: none;
+}
+
+.esign-field.esign-unlinked {
+    --esign-field-color: var(--danger, #C2410C);
+    border-style: dashed;
+    border-width: 2px;
+}
+
+.esign-field-caption {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.esign-dragghost {
+    position: fixed;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.esign-field-del {
+    position: absolute;
+    top: 0;
+    right: 14px;
+    display: none;
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0;
+    border: 0;
+    background: var(--esign-field-color, var(--brand));
+    color: #fff;
+    font-size: 16px;
+    line-height: 24px;
+    cursor: pointer;
+}
+
+.esign-field.is-selected .esign-field-del {
+    display: block;
+}
+
+.esign-grip {
+    position: absolute;
+    display: none;
+    width: 12px;
+    height: 12px;
+    box-sizing: border-box;
+    background: var(--bg-card-tint);
+    border: 2px solid var(--esign-field-color, var(--brand));
+    touch-action: none;
+}
+
+.esign-field.is-selected .esign-grip {
+    display: block;
+}
+
+.esign-grip-nw { top: 0; left: 0; cursor: nwse-resize; }
+.esign-grip-ne { top: 0; right: 0; cursor: nesw-resize; }
+.esign-grip-sw { bottom: 0; left: 0; cursor: nesw-resize; }
+.esign-grip-se { bottom: 0; right: 0; cursor: nwse-resize; }
+
+.esign-signer-pick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.esign-pick-title {
+    flex: 1 0 100%;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.esign-signer-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.esign-signer-btn::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    background: var(--esign-field-color, var(--brand));
+}
+
+.esign-signer-btn.is-on {
+    outline: 2px solid var(--esign-field-color, var(--brand));
+    outline-offset: -2px;
+}
+
+.esign-props {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+}
+
+.esign-props [hidden] {
+    display: none;
+}
+
+.esign-prop-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+@media (pointer: coarse) {
+    .esign-grip {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+.esign-hash dd,
+.esign-link {
+    overflow-wrap: anywhere;
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+}
+
+.esign-log {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.esign-log li {
+    margin: 0 0 6px;
+}
+
+.esign-people {
+    padding-left: 18px;
+}
+
+.esign-consent {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.esign-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.esign-filters .chip,
+.esign-inline button,
+.esign-empty-state .esign-send {
+    min-height: 44px;
+}
+
+/* .chip ar inline-flex, sa mellanrummet mellan etikett och raknare forsvinner. */
+.esign-filters .chip {
+    gap: 6px;
+}
+
+.esign-empty-state {
+    margin: 12px 0;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-subtle);
+}
+
+.esign-empty-state .esign-send {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.esign-progress {
+    margin: 6px 0 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.esign-badge-utkast { color: var(--text-secondary); }
+.esign-badge-test { color: var(--warning, #d29922); }
+.esign-badge-oppet { color: var(--brand); }
+.esign-badge-delvis { color: var(--warning, #d29922); }
+.esign-badge-nekat,
+.esign-badge-aterkallat { color: var(--danger); }
+
+.esign-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 8px 0;
+}
+
+.esign-otp-flag {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
+}
+
+.esign-template-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.esign-template-list form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+@media (max-width: 800px) {
+    .esign-place-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .esign-drop-fields {
+        flex-basis: 100%;
+    }
+}
+
+/* Tavla (E-signering, förslag 3): huvud, drop-yta, statussegment och statuskolumner. */
+.esign-hd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px 16px;
+    margin: 0 0 12px;
+}
+
+.esign-titles .ordrar-help {
+    margin: 2px 0 0;
+    font-size: 13px;
+}
+
+.esign-hd-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-left: auto;
+    min-width: 0;
+}
+
+.esign-hd-tools .esign-tools {
+    margin: 0;
+    flex: 0 1 300px;
+    min-width: 160px;
+}
+
+.esign-hd-tools .esign-tools input[type="search"] {
+    width: 100%;
+    min-height: 36px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--bg-control);
+    font-size: 14px;
+}
+
+.esign-hd-tools .esign-scope,
+.esign-hd-tools .esign-scope.chips {
+    display: inline-flex;
+    flex: none;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    gap: 2px;
+    margin: 0;
+    padding: 3px;
+    border-radius: 8px;
+    background: var(--bg-control);
+}
+
+.esign-scope .chip {
+    min-height: 30px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.esign-scope .chip.is-on {
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    font-weight: 650;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.esign-new {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 8px;
+    background: var(--text-primary);
+    color: var(--bg-page);
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.esign-drop {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin: 0 0 10px;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.esign-file {
+    flex: none;
+    min-height: 0;
+    padding: 14px 16px;
+    border: 1px dashed var(--border-strong);
+    border-radius: 12px;
+    background: var(--bg-subtle);
+}
+
+.esign-file-title {
+    font-size: 15px;
+}
+
+.esign-drop.is-over .esign-file {
+    border-color: var(--brand);
+    background: var(--bg-card-tint);
+}
+
+.esign-drop-fields {
+    flex: none;
+    flex-wrap: wrap;
+}
+
+.esign-drop-fields input {
+    min-height: 40px;
+    font-size: 15px;
+    border-radius: 8px;
+}
+
+.esign-drop-fields label[for="esign-giltighet"] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.esign-drop-fields input[type="number"] {
+    flex: none;
+    width: 64px;
+    text-align: center;
+}
+
+.esign-drop-fields .esign-send,
+.esign-drop-fields .esign-ghost {
+    min-height: 40px;
+    border-radius: 8px;
+}
+
+.esign-drop-fields .esign-send {
+    background: var(--text-primary);
+    color: var(--bg-page);
+}
+
+.esign-filters {
+    gap: 4px;
+    margin: 4px 0 12px;
+}
+
+.esign-filters .chip {
+    min-height: 30px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--bg-control);
+    color: var(--text-primary);
+    font-size: 13px;
+}
+
+.esign-filters .chip span {
+    color: var(--text-subtle);
+    font-weight: 650;
+}
+
+.esign-filters .chip.is-on {
+    background: var(--bg-card-tint);
+    color: var(--brand);
+    font-weight: 650;
+}
+
+.esign-filters .chip.is-on span {
+    color: var(--brand);
+}
+
+.esign-filters .chip.is-zero:not(.is-on) {
+    color: var(--text-subtle);
+}
+
+.esign-board {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(190px, 1fr);
+    grid-template-columns: none;
+    gap: 0;
+    align-items: stretch;
+    overflow-x: auto;
+    border-top: 1px solid var(--border);
+}
+
+.esign-col {
+    padding: 0 10px 10px;
+    border-radius: 0;
+    background: none;
+    border-left: 1px solid var(--border);
+}
+
+.esign-col:first-child {
+    border-left: 0;
+    padding-left: 0;
+}
+
+.esign-col h2 {
+    justify-content: flex-start;
+    gap: 8px;
+    margin: 0 0 10px;
+    padding: 10px 0 8px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.esign-board .esign-card {
+    background: var(--bg-page);
+    border-radius: 8px;
+    margin: 0 0 8px;
+}
+
+.esign-board .esign-card h3 {
+    font-size: 14px;
+}
+
+.esign-board .esign-badge {
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 11px;
+    background: var(--bg-control);
+}
+
+.esign-board .esign-badge-signerat { background: color-mix(in srgb, var(--success) 14%, transparent); }
+.esign-board .esign-badge-oppet { background: color-mix(in srgb, var(--brand) 14%, transparent); }
+.esign-board .esign-badge-aterkallat { background: color-mix(in srgb, var(--warning, #d29922) 18%, transparent); color: var(--warning, #b45309); }
+
+.esign-board .esign-menu[open] {
+    z-index: 20; /* öppen meny över grannkolumnernas ⋮ */
+}
+
+/* esign.js lägger öppen meny med position: fixed utanför tavlans scrollyta. */
+.esign-board .esign-menu > div.is-fixed {
+    position: fixed;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.esign-board .esign-more {
+    justify-content: flex-start;
+    min-height: 36px;
+    color: var(--brand);
+    font-size: 14px;
+}
+
+@media (max-width: 640px) {
+    /* Mobil: kolumnerna ligger under varandra (sidledes scroll skulle klippa ⋮-menyn). */
+    .esign-board {
+        grid-auto-flow: row;
+        grid-auto-columns: auto;
+        grid-template-columns: 1fr;
+        overflow-x: visible;
+    }
+    .esign-col,
+    .esign-col:first-child {
+        padding: 0 0 6px;
+        border-left: 0;
+    }
+    .esign-hd-tools {
+        width: 100%;
+        justify-content: flex-start;
+    }
+    .esign-hd-tools .esign-tools {
+        flex: 1 1 100%;
+    }
+}
+
+/* Vyerna Lista och Tabell, väntan och kontaktväljaren (bara kunder). */
+.esign-wait {
+    color: var(--text-secondary);
+    font-weight: 650;
+}
+
+.esign-wait.is-long { color: var(--warning); }
+
+.esign-wait-who { color: var(--text-subtle); }
+
+.esign-waitline {
+    margin: 4px 0 0;
+    font-size: 12px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.esign-rows,
+.esign-tbl-wrap {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-panel);
+}
+
+.esign-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, auto);
+    align-items: center;
+    gap: 4px 16px;
+    padding-right: 52px;
+}
+
+.esign-row + .esign-row { border-top: 1px solid var(--border); }
+
+.esign-row:hover { background: var(--bg-card-tint); }
+
+.esign-row-main {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+    padding: 12px 0 12px 16px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.esign-row-main:focus-visible,
+.esign-tbl th a:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: -2px;
+    border-radius: 8px;
+}
+
+.esign-row-title {
+    overflow: hidden;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.esign-row-name {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.esign-row-dates {
+    color: var(--text-subtle);
+    font-size: 12px;
+}
+
+.esign-row-state {
+    display: grid;
+    justify-items: end;
+    gap: 4px;
+    font-size: 12px;
+    text-align: right;
+}
+
+.esign-row .esign-menu { top: 8px; }
+
+.esign-row .esign-menu[open],
+.esign-tbl .esign-menu[open] { z-index: 20; }
+
+.esign-row .esign-edit { grid-column: 1 / -1; padding-left: 16px; }
+
+.esign-tbl-wrap { position: relative; overflow-x: auto; }
+
+.esign-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.esign-tbl th,
+.esign-tbl td {
+    padding: 10px 12px;
+    color: var(--text-secondary);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.esign-tbl thead th {
+    color: var(--text-subtle);
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.esign-tbl tbody tr { border-top: 1px solid var(--border); }
+
+.esign-tbl tbody tr:hover { background: var(--bg-card-tint); }
+
+.esign-tbl tbody th { min-width: 180px; font-weight: 650; }
+
+.esign-tbl tbody th a { color: var(--text-primary); text-decoration: none; }
+
+.esign-tbl td small {
+    display: block;
+    color: var(--text-subtle);
+    font-size: 12px;
+}
+
+.esign-tbl .esign-badge { white-space: nowrap; }
+
+.esign-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.esign-tbl td.esign-tbl-menu { width: 44px; padding: 0 4px; }
+
+.esign-tbl .esign-menu { position: relative; }
+
+/* esign.js lägger öppen meny fast i fönstret, tabellen scrollar i sidled. */
+.esign-tbl-wrap .esign-menu > div.is-fixed {
+    position: fixed;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.esign-pick {
+    position: relative;
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+}
+
+.esign-pick [hidden] { display: none; }
+
+.esign-pick-q {
+    display: grid;
+    gap: 4px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.esign-pick-q input {
+    width: 100%;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-field);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 16px;
+}
+
+.esign-pick-q input:focus-visible {
+    border-color: var(--brand);
+    outline: 2px solid var(--brand);
+    outline-offset: 1px;
+}
+
+.esign-hits {
+    margin: 0;
+    padding: 4px;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    background: var(--bg-panel);
+    list-style: none;
+}
+
+.esign-hits:empty { display: none; }
+
+.esign-hits button {
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-primary);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.esign-hits button:hover,
+.esign-hits button:focus-visible { background: var(--bg-control-hover); }
+
+.esign-hits-none {
+    padding: 10px 12px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.esign-pick-on {
+    justify-self: start;
+    color: var(--success);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.esign-from,
+.esign-next {
+    margin: 0 0 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-card-tint);
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.esign-next h2 { margin: 0 0 6px; font-size: 15px; }
+
+.esign-next ul { margin: 0; padding-left: 18px; }
+
+.esign-next a { display: inline-flex; align-items: center; min-height: 36px; }
+
+@media (max-width: 640px) {
+    .esign-hd-tools .esign-scope { flex: 1 1 100%; }
+    .esign-hd-tools .esign-scope .chip { flex: 1; justify-content: center; min-height: 36px; padding: 0 8px; }
+    .esign-row { grid-template-columns: minmax(0, 1fr); padding-bottom: 12px; }
+    .esign-row-main { padding-bottom: 4px; }
+    .esign-row-title { white-space: normal; }
+    .esign-row-state { justify-items: start; padding-left: 16px; text-align: left; }
+}

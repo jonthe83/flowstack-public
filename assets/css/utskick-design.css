@@ -1,0 +1,31 @@
+/* Nyhetsbrev: visuell editor (vy=designa). Laddas bara på editorsidan, efter assets/vendor/grapesjs/grapes.min.css. */
+/* Ingen bilduppladdning: uppladdningsrutan i bildväljaren döljs, bilder anges som https-adress. */
+.gjs-am-file-uploader { display: none !important; }
+.utsk-design { min-width: 0; max-width: 100%; }
+.utsk-design-head .notis-lead { margin: 4px 0; }
+.utsk-design-lock { padding: 8px 12px; border: 1px solid var(--warn-icon); background: var(--warn-bg); color: var(--text-primary); }
+.utsk-design-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0; }
+.utsk-design-devices { display: flex; gap: 6px; }
+.utsk-design-devices .btn, .utsk-design-save .btn { width: auto; min-height: 44px; }
+.utsk-design-devices [aria-pressed="true"] { outline: 2px solid var(--ice); }
+.utsk-design-save { margin: 0 0 0 auto; }
+.utsk-design-colors { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.utsk-design-colors select { min-height: 44px; }
+.utsk-swatch { width: 44px; height: 44px; border: 1px solid var(--border-strong); border-radius: 4px; padding: 0; cursor: pointer; }
+.utsk-design-error { color: var(--danger); font-weight: 600; }
+/* Editorn får scrolla i sidled på smala skärmar; knapparna ovanför ligger utanför och nås alltid. */
+.utsk-design-wrap { overflow-x: auto; max-width: 100%; border: 1px solid var(--border); }
+.utsk-design-canvas { min-width: 760px; }
+.utsk-design.is-readonly .gjs-pn-views, .utsk-design.is-readonly .gjs-pn-views-container, .utsk-design.is-readonly .gjs-pn-options { display: none; }
+.utsk-design.is-readonly .gjs-cv-canvas { width: 100%; }
+/* Skrivskyddat: iframen tar emot pekare så att scroll fungerar; redigering blockeras i JS (lockReadonly). */
+.utsk-design-templates { margin-top: 16px; }
+.utsk-design-tpl-list { list-style: none; margin: 0 0 12px; padding: 0; }
+.utsk-design-tpl-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 6px 0; border-top: 1px solid var(--border); }
+.utsk-design-tpl-list form { display: flex; align-items: center; gap: 8px; margin: 0; }
+.utsk-design-templates .btn { width: auto; }
+
+.utsk-design-narrow { display: none; padding: 8px 12px; border: 1px solid var(--warn-icon); background: var(--warn-bg); color: var(--text-primary); }
+@media (max-width: 900px) { .utsk-design-narrow { display: block; } }
+.utsk-design-status { color: var(--success); font-weight: 600; }
+.utsk-design button:disabled { opacity: .55; cursor: not-allowed; }

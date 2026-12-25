@@ -1,0 +1,210 @@
+/* Sälj & drift: Affärer. Rakt hörn överallt (tests/dashboard_test.php), inga skuggor. Värden ur mockupen ko_salj_affar_v1. */
+/* .apple-app är ett rutnät (280px 1fr) från 920px; affärssidan är en kolumn. */
+body .apple-app.deals-page{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:28px 32px 40px;max-width:1180px}
+.deals-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.deals-head-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.deals-sub{margin:4px 0 0;color:#5b6472;font-size:13.5px}
+.deals-search{display:flex;align-items:center;gap:8px}
+.deals-search input{border:1px solid rgba(26,31,39,.16);background:#f4f6f8;padding:0 12px;height:38px;width:280px;font:inherit;font-size:13.5px;border-radius:0}
+.deals-btn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;background:#111827;color:#fff;font-size:13.5px;font-weight:600;border:0;border-radius:0;cursor:pointer;white-space:nowrap;text-decoration:none}
+.deals-btn-line{background:#fff;color:#1a1f27;border:1px solid rgba(26,31,39,.2);height:34px;padding:0 12px;font-size:13px}
+/* Färgen ärvs så att remsan syns även på den mörka Påminnelser-sidan. */
+.deals-tabs{display:flex;border-bottom:1px solid rgba(128,128,128,.3);margin:20px 0 14px}
+.deals-tab{padding:9px 14px;font-size:14px;color:inherit;opacity:.75;border-bottom:2px solid transparent;margin-bottom:-1px;display:inline-flex;gap:6px;align-items:center;text-decoration:none}
+.deals-tab b{font-weight:600;font-size:12.5px;opacity:.8}
+.deals-tab.is-on{opacity:1;font-weight:650;border-bottom-color:#0a66c2}
+.deals-bar{display:flex;align-items:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.deals-chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border:1px solid rgba(26,31,39,.16);background:#fff;font-size:13px;color:#374151;text-decoration:none;border-radius:0}
+.deals-chip.is-on{background:rgba(10,102,194,.08);border-color:rgba(10,102,194,.4);color:#0a66c2;font-weight:600}
+.deals-bar-sp{flex:1}
+.deals-who{height:30px;border:1px solid rgba(26,31,39,.16);background:#fff;font:inherit;font-size:13px;border-radius:0}
+.deals-split{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+.deals-split.has-panel{grid-template-columns:minmax(0,1fr) 440px}
+table.deals-tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid rgba(26,31,39,.12)}
+.deals-tbl th{text-align:left;font-size:11.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;padding:9px 12px;border-bottom:1px solid rgba(26,31,39,.14);background:#f7f9fb;white-space:nowrap}
+.deals-tbl td{padding:11px 12px;border-bottom:1px solid rgba(26,31,39,.08);font-size:13.5px;vertical-align:middle}
+.deals-tbl tr:last-child td{border-bottom:0}
+.deals-tbl tr.is-on td{background:rgba(10,102,194,.06)}
+.deals-tbl td.deals-name a{display:block;font-weight:600;color:inherit;text-decoration:none}
+.deals-tbl td.deals-name small{display:block;color:#6b7280;font-size:12px;margin-top:1px}
+.deals-tbl .deals-amt,.deals-tbl th.deals-amt{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.deals-tbl td.deals-amt{font-weight:600}
+.deals-tbl td.deals-mut{color:#5b6472;white-space:nowrap}
+.deals-kont{color:#0a66c2}
+.deals-st{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border:1px solid;white-space:nowrap}
+.deals-st-ny{color:#374151;border-color:rgba(26,31,39,.25);background:#f4f6f8}
+.deals-st-offert{color:#0a66c2;border-color:rgba(10,102,194,.35);background:rgba(10,102,194,.06)}
+.deals-st-forhandling{color:#8a5a00;border-color:rgba(180,120,0,.4);background:rgba(220,160,0,.09)}
+.deals-st-vunnen{color:#1d7a3a;border-color:rgba(29,122,58,.35);background:rgba(29,122,58,.07)}
+.deals-st-forlorad{color:#6b7280;border-color:rgba(26,31,39,.18);background:#fff}
+.deals-foot{display:flex;justify-content:space-between;margin-top:10px;font-size:12.5px;color:#6b7280}
+.deals-empty{padding:28px 12px;color:#6b7280}
+.deals-panel{border:1px solid rgba(26,31,39,.14);background:#fff}
+.deals-panel-h{padding:14px 18px 12px;border-bottom:1px solid rgba(26,31,39,.1)}
+.deals-kicker{font-size:11.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:#6b7280}
+.deals-panel-h h2{margin:3px 0 6px;font-size:19px;font-weight:700}
+.deals-amtbig{font-size:22px;font-weight:700;margin-top:8px}
+.deals-amtbig small{font-size:12.5px;font-weight:400;color:#6b7280;margin-left:6px}
+.deals-sec{padding:12px 18px;border-bottom:1px solid rgba(26,31,39,.08)}
+.deals-sec h3{margin:0 0 8px;font-size:11.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:#6b7280}
+.deals-kv{display:grid;grid-template-columns:130px 1fr;row-gap:6px;font-size:13.5px;margin:0}
+.deals-kv dt{color:#5b6472}
+.deals-kv dd{margin:0}
+.deals-steps{display:flex;border:1px solid rgba(26,31,39,.16)}
+.deals-steps form{flex:1;margin:0;border-right:1px solid rgba(26,31,39,.12)}
+.deals-steps form:last-child{border-right:0}
+.deals-steps button{width:100%;text-align:center;padding:6px 2px;font:inherit;font-size:12px;color:#5b6472;background:transparent;border:0;border-radius:0;cursor:pointer}
+.deals-steps .is-done button{background:#f1f3f5;color:#1a1f27}
+.deals-steps .is-on button{background:#0a66c2;color:#fff;font-weight:650}
+.deals-lost{margin:6px 0 0;font-size:12.5px;color:#6b7280}
+.deals-lost button,.deals-linkbtn{background:none;border:0;padding:0;font:inherit;color:#0a66c2;cursor:pointer;border-radius:0}
+.deals-linkrow{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;border-bottom:1px solid rgba(26,31,39,.06)}
+.deals-linkrow:last-child{border-bottom:0}
+.deals-linkrow .deals-m{color:#6b7280;white-space:nowrap}
+.deals-tl{list-style:none;margin:0;padding:0 0 0 16px;position:relative}
+.deals-tl:before{content:'';position:absolute;left:3px;top:6px;bottom:6px;width:1px;background:rgba(26,31,39,.14)}
+.deals-tl li{position:relative;padding:3px 0 7px}
+/* Kvadratisk prick: raka hörn överallt (tests/dashboard_test.php). */
+.deals-tl li:before{content:'';position:absolute;left:-16px;top:8px;width:7px;height:7px;background:#fff;border:1.5px solid #0a66c2}
+.deals-tl .deals-m{font-size:12px;color:#6b7280}
+.deals-tl p{margin:1px 0 0;font-size:13px}
+.deals-note-add{display:flex;gap:8px;margin-top:6px}
+.deals-panel .deals-note-add input{flex:1;border:1px solid rgba(26,31,39,.18);padding:6px 10px;font:inherit;font-size:13px;border-radius:0}
+.deals-panel-f{display:flex;justify-content:space-between;align-items:center;padding:12px 18px}
+.deals-del{color:#b42318;font-size:13px;background:none;border:0;padding:0;font-family:inherit;cursor:pointer;border-radius:0}
+dialog.deals-dlg{width:540px;max-width:calc(100vw - 24px);padding:0;border:1px solid rgba(26,31,39,.2);border-radius:0;background:#fff}
+dialog.deals-dlg::backdrop{background:rgba(26,31,39,.28)}
+.deals-dlg h2{margin:0;padding:16px 20px 12px;font-size:18px;font-weight:700;border-bottom:1px solid rgba(26,31,39,.1)}
+.deals-dlg-b{padding:6px 20px 4px}
+.deals-f{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(26,31,39,.07)}
+.deals-f>span{font-size:13px;color:#4b5563}
+.deals-f small{display:block;color:#8a93a1;font-size:11.5px}
+.deals-dlg .deals-in,.deals-panel .deals-in{display:block;width:100%;box-sizing:border-box;border:1px solid rgba(26,31,39,.18);padding:7px 10px;font:inherit;font-size:13.5px;background:#fff;color:#1a1f27;min-height:34px;border-radius:0}
+.deals-two{align-items:center;display:grid;grid-template-columns:1fr 60px;gap:8px}
+.deals-pick{display:flex;gap:6px;flex-wrap:wrap}
+.deals-pick label{padding:5px 10px;border:1px solid rgba(26,31,39,.18);font-size:12.5px;background:#fff;cursor:pointer}
+.deals-pick input{position:absolute;opacity:0;pointer-events:none}
+.deals-pick label:has(input:checked){background:rgba(10,102,194,.08);border-color:#0a66c2;color:#0a66c2;font-weight:600}
+.deals-hits{list-style:none;margin:4px 0 0;padding:0;border:1px solid rgba(26,31,39,.18);background:#fafbfc}
+.deals-hits:empty{display:none}
+.deals-hits button{display:flex;justify-content:space-between;width:100%;padding:6px 10px;font:inherit;font-size:13px;background:none;border:0;border-radius:0;cursor:pointer;text-align:left}
+.deals-hits small{color:#6b7280}
+.deals-dlg-f{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px 16px}
+.deals-dlg-f .deals-btn{height:36px}
+/* Påminnelser-sidan (dator): .crm-app är ett rutnät utan plats för remsan, så den får ett eget område överst. */
+@media (min-width:920px){
+  html body.page-reminders:not(.page-kontakter) .apple-app.crm-app:has(> .deals-tabs){
+    grid-template-areas:"tabs tabs" "flash flash" "title mid" "list mid" !important;
+    grid-template-rows:auto auto auto minmax(0,1fr) !important}
+  html body.page-reminders:not(.page-kontakter) .apple-app.crm-app > .deals-tabs{grid-area:tabs;margin:0;padding:0 18px;background:var(--bg-page)}
+}
+@media (max-width:900px){
+  .deals-split.has-panel{grid-template-columns:minmax(0,1fr)}
+  .deals-tbl .deals-hide{display:none}
+}
+/* Säljtavlan (vy=tavla, mockup ko_salj_tavla_v1): fyra steg, raka hörn, inga skuggor. */
+.deals-view{display:inline-flex;border:1px solid rgba(26,31,39,.16);background:#fff;margin-right:6px}
+.deals-view a{display:inline-flex;align-items:center;height:28px;padding:0 12px;font-size:13px;color:#374151;text-decoration:none;border-right:1px solid rgba(26,31,39,.12)}
+.deals-view a:last-child{border-right:0}
+.deals-view a.is-on{background:#111827;color:#fff;font-weight:600}
+.deals-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.deals-col{background:#f9fafb;border:1px solid rgba(26,31,39,.12);border-top:3px solid #9ca3af;min-height:180px}
+.deals-col-offert{border-top-color:#0a66c2}
+.deals-col-forhandling{border-top-color:#ca8a04}
+.deals-col-vunnen{border-top-color:#15803d}
+.deals-col-h{padding:10px 12px 9px;border-bottom:1px solid rgba(26,31,39,.12)}
+.deals-col-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.deals-col-t b{font-size:11.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:#374151}
+.deals-col-t span{font-size:12.5px;color:#6b7280;font-variant-numeric:tabular-nums}
+.deals-col-s{margin-top:2px;font-size:12.5px;color:#6b7280;font-variant-numeric:tabular-nums}
+.deals-cards{display:flex;flex-direction:column;gap:8px;padding:10px}
+.deals-card{display:block;background:#fff;border:1px solid rgba(26,31,39,.14);padding:10px 12px;color:inherit;text-decoration:none}
+.deals-card.is-on{border-color:#0a66c2}
+.deals-card .n{display:block;font-weight:600;font-size:13.5px}
+.deals-card .k{display:block;font-size:12.5px;color:#0a66c2;margin-top:2px}
+.deals-card .r{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12.5px;color:#5b6472}
+.deals-card .r b{font-size:13.5px;color:#1a1f27;font-variant-numeric:tabular-nums;white-space:nowrap}
+.deals-note{margin:0 0 12px;font-size:12.5px;color:#6b7280}
+.deals-split.has-panel .deals-board{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Nästa steg + Står still (affärer) */
+.deals-next-step{margin-top:6px}
+.deals-next-step input[type="text"]{flex:1;min-width:0}
+.deals-next-step input[type="date"]{width:140px}
+.deals-warn{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;font-size:12px;font-weight:600;color:#b42318;border:1px solid rgba(180,35,24,.3);background:rgba(180,35,24,.06)}
+/* Ärenden: status, prioritet, nummer, event-taggar, intern/publik anteckning */
+.cases-page .deals-sub{color:#5b6472}
+.cases-st{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border:1px solid;white-space:nowrap}
+.cases-st-ny{color:#374151;border-color:rgba(26,31,39,.25);background:#f4f6f8}
+.cases-st-oppen{color:#0a66c2;border-color:rgba(10,102,194,.35);background:rgba(10,102,194,.06)}
+.cases-st-vantar{color:#8a5a00;border-color:rgba(180,120,0,.4);background:rgba(220,160,0,.09)}
+.cases-st-lost{color:#1d7a3a;border-color:rgba(29,122,58,.35);background:rgba(29,122,58,.07)}
+.cases-pri{font-size:11.5px;font-weight:600;padding:1px 6px;border:1px solid;margin-left:4px}
+.cases-pri-lag{color:#6b7280;border-color:rgba(26,31,39,.18)}
+.cases-pri-hog{color:#b42318;border-color:rgba(180,35,24,.3);background:rgba(180,35,24,.06)}
+.cases-pri-bradskande{color:#fff;background:#b42318;border-color:#b42318}
+.cases-num{font-variant-numeric:tabular-nums;color:#6b7280;font-size:12.5px;white-space:nowrap}
+.cases-ev-tag{display:inline-block;font-size:11px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;padding:1px 6px;margin-bottom:2px;color:#6b7280;background:#f4f6f8;border:1px solid rgba(26,31,39,.12)}
+.cases-ev-tag-pub{color:#0a66c2;background:rgba(10,102,194,.06);border-color:rgba(10,102,194,.25)}
+.cases-ev-tag-cust{color:#8a5a00;background:rgba(220,160,0,.08);border-color:rgba(180,120,0,.3)}
+.cases-ev-internal .deals-tl li:before{border-color:#9ca3af}
+.cases-ev-public .deals-tl li:before{border-color:#0a66c2}
+.cases-ev-customer .deals-tl li:before{border-color:#ca8a04}
+.cases-note-add{margin-top:6px}
+.cases-note-add form{display:flex;flex-direction:column;gap:6px;width:100%}
+.cases-note-add textarea{border:1px solid rgba(26,31,39,.18);padding:7px 10px;font:inherit;font-size:13px;border-radius:0;resize:vertical}
+.cases-note-toggle{display:flex;gap:8px;font-size:13px}
+.cases-toggle-int,.cases-toggle-pub{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;cursor:pointer;border:1px solid rgba(26,31,39,.16);font-size:12.5px}
+.cases-toggle-int:has(input:checked){background:#f4f6f8;border-color:rgba(26,31,39,.3);font-weight:600}
+.cases-toggle-pub:has(input:checked){background:rgba(10,102,194,.06);border-color:rgba(10,102,194,.35);color:#0a66c2;font-weight:600}
+.cases-toggle-int input,.cases-toggle-pub input{position:absolute;opacity:0;pointer-events:none}
+.cases-note-foot{display:flex;justify-content:space-between;align-items:center}
+.cases-note-hint{font-size:12px;color:#6b7280}
+.cases-note-hint.is-internal{color:#9ca3af;font-style:italic}
+/* Ärenden: SLA-etikett och makron. Bara tokens (ljust och mörkt). */
+.cases-sla{display:inline-block;margin-top:3px;padding:1px 6px;font-size:11.5px;font-weight:600;white-space:nowrap;border:1px solid var(--border-strong);color:var(--text-secondary);background:var(--bg-subtle)}
+.cases-sla-soon{color:var(--warn-ink);background:var(--warn-bg);border-color:currentColor}
+.cases-sla-late{color:var(--late);background:var(--late-bg);border-color:currentColor}
+.cases-macro-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}
+.cases-macro-row form,.cases-macros form{margin:0}
+.cases-macro{min-height:32px;padding:0 12px;font:inherit;font-size:13px;font-weight:600;color:var(--text-primary);background:var(--bg-control);border:1px solid var(--border-strong);border-radius:0;cursor:pointer}
+.cases-macro:hover{background:var(--bg-control-hover)}
+.cases-macro:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.cases-macros{list-style:none;margin:20px 0 14px;padding:0;background:var(--bg-panel);border:1px solid var(--border)}
+.cases-macros li{display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid var(--border)}
+.cases-macros li:last-child{border-bottom:0}
+.cases-macros li>div{flex:1;min-width:0}
+.cases-macros b{display:block;font-size:14px;font-weight:600;color:var(--text-primary)}
+.cases-macros small{display:block;margin-top:2px;font-size:12.5px;color:var(--text-secondary)}
+.cases-macro-form{margin:20px 0 0;padding:16px 20px;max-width:620px;box-sizing:border-box;background:var(--bg-panel);border:1px solid var(--border)}
+.cases-macro-form h2{margin:0 0 6px;font-size:18px;font-weight:700;color:var(--text-primary)}
+.cases-macro-form .deals-f>span{color:var(--text-secondary)}
+.cases-macro-form .deals-in{width:100%;box-sizing:border-box;min-height:38px;padding:7px 10px;font:inherit;font-size:13.5px;color:var(--text-primary);background:var(--bg-field);border:1px solid var(--border-strong);border-radius:0}
+.cases-macro-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+@media (max-width:600px){
+  body .apple-app.deals-page.cases-page{padding:20px 16px 32px}
+  /* Listan blir kort: ämne på egen rad, status och prioritet under. */
+  .cases-page .deals-tbl,.cases-page .deals-tbl tbody{display:block}
+  .cases-page .deals-tbl thead,.cases-page .deals-tbl .cases-num,.cases-page .deals-tbl .cases-kont{display:none}
+  .cases-page .deals-tbl tr{display:flex;flex-wrap:wrap;gap:6px;padding:12px;border-bottom:1px solid var(--border)}
+  .cases-page .deals-tbl tr:last-child{border-bottom:0}
+  .cases-page .deals-tbl td{padding:0;border:0}
+  .cases-page .deals-tbl td.deals-name{flex:1 0 100%}
+  .cases-macros li{flex-wrap:wrap}
+  .cases-macros li>div{flex-basis:100%}
+  .cases-macro-form .deals-f{grid-template-columns:minmax(0,1fr);gap:4px}
+  .cases-macro{min-height:40px}
+}
+/* Öppet ärende: kontakten står i panelen, så kolumnen ger plats åt den. På smal skärm ligger panelen först. */
+.cases-page .has-panel .cases-kont{display:none}
+.cases-page .deals-kv{margin-bottom:10px}
+@media (max-width:900px){.cases-page .has-panel>.deals-panel{order:-1}}
+/* Ärenden i mörkt tema: ytorna ovan är ljusa, här byts de till temats tokens. */
+:root.theme-dark .cases-page :where(.deals-tbl,.deals-tbl th,.deals-panel,.deals-chip,.deals-who,.deals-btn-line,.deals-in,.deals-dlg,.deals-pick label,.deals-hits,.deals-search input,.cases-note-add textarea,.cases-toggle-int,.cases-toggle-pub,.cases-st,.cases-ev-tag){background:var(--bg-panel);color:var(--text-primary);border-color:var(--border-strong)}
+:root.theme-dark .cases-page :where(.deals-tbl td,.deals-panel-h,.deals-sec,.deals-steps,.deals-steps form,.deals-f,.deals-dlg h2){border-color:var(--border)}
+:root.theme-dark .cases-page :where(.deals-sub,.deals-kicker,.deals-sec h3,.deals-kv dt,.deals-m,.deals-mut,.deals-foot,.deals-f>span,.deals-steps button,.cases-num,.cases-note-hint){color:var(--text-secondary)}
+:root.theme-dark .cases-page :where(.deals-kont,.deals-kv a,.deals-chip.is-on,.deals-pick label:has(input:checked),.cases-toggle-pub:has(input:checked),.cases-st-oppen,.cases-ev-tag-pub){color:var(--brand)}
+:root.theme-dark .cases-page :where(.cases-st-vantar,.cases-ev-tag-cust){color:var(--warn-ink)}
+:root.theme-dark .cases-page :where(.cases-st-lost){color:var(--success)}
+:root.theme-dark .cases-page :where(.deals-del,.cases-pri-hog){color:var(--danger)}
+:root.theme-dark .cases-page :where(.deals-steps .is-on button){background:var(--brand);color:var(--text-inverse)}
+:root.theme-dark .cases-page .deals-btn:not(.deals-btn-line){background:var(--btn-primary);color:var(--btn-primary-ink)}

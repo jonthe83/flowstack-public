@@ -1,0 +1,311 @@
+/* Kalenderns smarta delar (bara kund, tenant ≥ 2, laddas av src/layout.php): personfärger, Per person, snabbinmatning,
+   Hitta tid, restid och mötesförberedelse. Bara tokens, så ljust och mörkt tema följer med. */
+body.page-bookings {
+    --cal-p0: var(--ice);
+    --cal-p1: var(--channel-chat);
+    --cal-p2: var(--channel-call);
+    --cal-p3: var(--dot-esign);
+    --cal-p4: var(--status-park);
+    --cal-p5: var(--danger);
+    --cal-p6: var(--job-service);
+    --cal-p7: var(--status-closed);
+}
+[data-p="0"] { --p: var(--cal-p0); }
+[data-p="1"] { --p: var(--cal-p1); }
+[data-p="2"] { --p: var(--cal-p2); }
+[data-p="3"] { --p: var(--cal-p3); }
+[data-p="4"] { --p: var(--cal-p4); }
+[data-p="5"] { --p: var(--cal-p5); }
+[data-p="6"] { --p: var(--cal-p6); }
+[data-p="7"] { --p: var(--cal-p7); }
+
+/* —— Färg per person: tunn kant —— */
+.cal-page .week-grid .wg-item[data-p]:not(.is-dubbel),
+.cal-page .month-cal .mv-item[data-p],
+.cal-page .month-cal .mv-sol[data-p],
+.cal-page .week-grid .wg-out-item[data-p] { border-left: 3px solid var(--p); }
+.cal-av[data-p],
+.chrome .cal-slot .cal-av[data-p] { border: 2px solid var(--p); }
+.cal-page .cal-person[data-p]:not([data-p=""]) .cal-person-av { box-shadow: 0 0 0 2px var(--p); }
+
+/* —— För kort restid: märke i tidsraden (::before och ::after på .wg-item är draghandtag). Hela texten står i kortet. —— */
+.week-grid .wg-day-col .wg-item[data-travel-short] .wg-time { font-weight: 600; color: var(--warn-ink); }
+.week-grid .wg-day-col .wg-item[data-travel-short] .wg-time::after { content: " ⚠"; }
+
+/* —— Snabbinmatning —— */
+.cal-quick { margin: 0 0 12px; }
+.cal-quick-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 6px 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-field);
+}
+.cal-quick-row:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent); }
+.cal-quick-plus { flex: none; font-size: 20px; line-height: 1; color: var(--brand); }
+.cal-quick .cal-quick-in {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    background: transparent;
+    font: inherit;
+    font-size: 16px;
+    color: var(--text-primary);
+}
+.cal-quick .cal-quick-in::placeholder { color: var(--text-secondary); opacity: 1; }
+.cal-quick-go,
+.find-go {
+    flex: none;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--brand);
+    cursor: pointer;
+}
+.cal-quick-go:hover,
+.find-go:hover { background: var(--bg-control); }
+.cal-quick-out {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    padding: 8px 14px 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+.cal-quick-out[hidden] { display: none; }
+.cal-quick-out b { color: var(--text-primary); font-weight: 650; }
+.cal-quick-out .is-error,
+.find-note.is-error,
+.prep-note.is-error { color: var(--danger); }
+.cal-quick-hits { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cal-quick-hit {
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 18px;
+    background: var(--bg-page);
+    font: inherit;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+.cal-quick-hit:hover { border-color: var(--brand); }
+
+/* —— Buffert i sidopanelen —— */
+.cal-buffer { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--text-primary); }
+.cal-buffer select,
+.find-len select {
+    min-height: 40px;
+    margin: 0;
+    padding: 0 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--bg-field);
+    font: inherit;
+    color: var(--text-primary);
+}
+.cal-buffer-note { margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: var(--text-secondary); }
+
+/* —— Min kalender i sidopanelen —— */
+.cal-ext-account { margin: 0 0 4px; font-size: 12px; color: var(--text-secondary); overflow-wrap: anywhere; }
+.cal-ext-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 0; cursor: pointer; }
+.cal-ext-row + .cal-ext-row { border-top: 1px solid var(--border); }
+.cal-ext-text { min-width: 0; }
+.cal-ext-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.cal-ext-hint { display: block; margin-top: 2px; font-size: 12px; line-height: 1.4; color: var(--text-secondary); }
+.cal-ext-row .cal-ext-switch {
+    appearance: none;
+    flex: none;
+    position: relative;
+    width: 44px;
+    height: 26px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 13px;
+    background: var(--border-strong);
+    cursor: pointer;
+    transition: background .18s ease;
+}
+.cal-ext-row .cal-ext-switch::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--text-secondary);
+    transition: transform .18s ease;
+}
+.cal-ext-row .cal-ext-switch:checked { background: var(--brand); }
+.cal-ext-row .cal-ext-switch:checked::before { transform: translateX(18px); background: var(--bg-raised); }
+.cal-ext-row .cal-ext-switch:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.cal-ext-row .cal-ext-switch:disabled { opacity: .5; cursor: default; }
+.cal-ext-note { margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: var(--text-secondary); }
+.cal-ext-note a { color: var(--brand); }
+@media (prefers-reduced-motion: reduce) {
+    .cal-ext-row .cal-ext-switch,
+    .cal-ext-row .cal-ext-switch::before { transition: none; }
+}
+
+/* —— Per person —— */
+.cal-pp-btn { display: none; }
+.cal-page.is-week .cal-pp-btn,
+.cal-page.is-day .cal-pp-btn { display: inline-flex; align-items: center; min-height: 44px; }
+.cal-page .cal-pp-btn.is-on { border-color: var(--brand); background: var(--ice-soft); color: var(--brand); }
+.cal-page.cal-pp-on { position: relative; }
+.cal-page.cal-pp-on .week-grid { position: absolute; left: -200vw; top: 0; width: 100vw; visibility: hidden; pointer-events: none; }
+.cal-page.cal-pp-on .cal-mlist { display: none; }
+.pp-pick { display: none; }
+.pp-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-page); }
+.pp-table { width: 100%; min-width: calc(64px + var(--pp-n, 1) * 150px); border-collapse: collapse; table-layout: fixed; }
+.pp-table th,
+.pp-table td { border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.pp-table tbody tr:last-child > * { border-bottom: 0; }
+.pp-table thead th { height: 48px; padding: 0 12px; vertical-align: middle; background: var(--bg-page); }
+.pp-table .pp-corner,
+.pp-table tbody th { position: sticky; left: 0; z-index: 1; width: 64px; box-sizing: border-box; background: var(--bg-page); }
+.pp-table tbody th { padding: 12px 8px; text-align: center; font-weight: 500; color: var(--text-secondary); }
+.pp-table tbody th span { display: block; font-size: 12px; }
+.pp-table tbody th b { display: inline-grid; place-items: center; min-width: 30px; height: 30px; margin-top: 2px; font-size: 17px; font-weight: 650; color: var(--text-primary); }
+.pp-table tr.is-red th b { color: var(--cal-red, var(--danger)); }
+.pp-table tr.is-today th b { border-radius: 50%; background: var(--ice); color: var(--ice-ink); }
+.pp-table td { height: 84px; padding: 8px; border-left: 1px solid var(--border); }
+.pp-name { display: flex; align-items: center; gap: 8px; overflow: hidden; font-size: 14px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary); }
+.pp-name i,
+.pp-chip i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--p, var(--border-strong)); }
+.pp-card {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 0 6px;
+    padding: 8px 10px;
+    border: 0;
+    border-left: 3px solid var(--p, var(--border-strong));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--p, var(--text-secondary)) 11%, var(--bg-page));
+    font: inherit;
+    text-align: left;
+    color: var(--text-primary);
+}
+button.pp-card { cursor: pointer; }
+button.pp-card:hover { background: color-mix(in srgb, var(--p, var(--text-secondary)) 18%, var(--bg-page)); }
+.pp-card.is-busy { border-left-style: dashed; background: var(--bg-subtle); color: var(--text-secondary); }
+.pp-card strong,
+.pp-card span { display: block; overflow: hidden; text-overflow: ellipsis; }
+.pp-card strong { font-size: 14px; font-weight: 650; }
+.pp-time { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+.pp-addr { font-size: 12px; white-space: nowrap; color: var(--text-secondary); }
+.pp-travel { margin-top: 4px; font-size: 12px; color: var(--text-secondary); }
+.pp-travel.is-short,
+.prep-travel.is-short { font-weight: 600; color: var(--warn-ink); }
+.pp-add {
+    width: 100%;
+    min-height: 32px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    font: inherit;
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    opacity: 0;
+}
+.pp-table td:hover .pp-add,
+.pp-add:focus-visible { opacity: 1; }
+.pp-add:hover { background: var(--bg-control); color: var(--text-primary); }
+.pp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pp-card:focus-visible,
+.pp-add:focus-visible,
+.pp-chip:focus-visible,
+.find-slot:focus-visible,
+.find-go:focus-visible,
+.cal-quick-go:focus-visible,
+.cal-quick-hit:focus-visible,
+.cal-prep a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* —— Hitta tid i bokningsarket —— */
+.field-find [hidden],
+.outlook.is-allday .field-find { display: none !important; }
+.outlook .field-find { align-items: flex-start; }
+.outlook .field-find > .ico { margin-top: 7px; color: var(--brand); }
+.find-pick { flex: 1; min-width: 0; padding: 3px 0; }
+.field-find .rep-btn { min-height: 28px; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--brand); cursor: pointer; }
+.find-panel { margin-top: 8px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-subtle); }
+.find-people { display: flex; flex-wrap: wrap; gap: 6px; }
+.find-person { position: relative; display: inline-flex; margin: 0; cursor: pointer; }
+.outlook .field .find-person input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.find-person span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: 20px; background: var(--bg-page); font-size: 13px; color: var(--text-primary); }
+.find-person input:checked + span { border-color: var(--brand); background: var(--ice-soft); font-weight: 600; color: var(--brand); }
+.find-person input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
+.find-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.find-len { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); }
+.find-out { display: grid; gap: 6px; }
+.find-out:not(:empty) { margin-top: 10px; }
+.find-slot {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-page);
+    font: inherit;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+.find-slot:hover { border-color: var(--brand); }
+.find-note { margin: 0; font-size: 13px; color: var(--text-secondary); }
+
+/* —— Inför mötet i bokningskortet —— */
+.cal-prep { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.cal-prep h3 { margin: 14px 0 4px; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.cal-prep ul { margin: 0; padding: 0; list-style: none; }
+.cal-prep li > * { display: block; padding: 7px 8px; margin: 0 -8px; border-radius: 8px; text-decoration: none; color: var(--text-primary); }
+.cal-prep li > a:hover,
+.prep-contact:hover { background: var(--bg-control); }
+.prep-t { display: block; overflow: hidden; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+li > div .prep-t { white-space: normal; }
+.prep-s { display: block; overflow-wrap: anywhere; font-size: 12px; color: var(--text-secondary); }
+.prep-contact { display: flex; align-items: center; gap: 12px; min-height: 48px; margin: 0 -8px; padding: 6px 8px; border-radius: 10px; text-decoration: none; color: var(--text-primary); }
+.prep-contact b { font-size: 15px; font-weight: 650; }
+.prep-av { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--ice-soft); font-weight: 650; color: var(--brand); }
+.prep-travel { margin: 0 0 10px; font-size: 13px; color: var(--text-secondary); }
+.prep-note { margin: 0; font-size: 13px; color: var(--text-secondary); }
+
+@media (max-width: 919px) {
+    .cal-page.cal-pp-on { overflow-x: clip; }
+    .pp-pick { display: flex; gap: 6px; margin: 0 0 10px; padding: 2px; overflow-x: auto; scrollbar-width: none; }
+    .pp-chip { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--border); border-radius: 22px; background: var(--bg-page); font: inherit; font-size: 14px; color: var(--text-primary); }
+    .pp-chip.is-on { border-color: var(--brand); background: var(--ice-soft); font-weight: 650; }
+    .pp-table { min-width: 0; }
+    .pp-table thead { display: none; }
+    .pp-add { min-height: 44px; opacity: 1; }
+}
+/* Dag på dator har redan en kolumn per person i rutnätet. */
+@media (min-width: 920px) {
+    .cal-page.is-day .cal-pp-btn { display: none; }
+}
+
+/* —— Skriv mötesanteckning —— */
+.cal-note-btn { display: block; width: 100%; min-height: 44px; margin: 12px 0 0; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg-page); font: inherit; font-size: 14px; font-weight: 600; color: var(--text-primary); cursor: pointer; }
+.cal-note-btn[hidden] { display: none; }
+.cal-note-btn:hover { background: var(--bg-control); }
+.cal-note-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }

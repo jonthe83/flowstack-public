@@ -1,0 +1,26 @@
+
+/* Ny Översikt för kärnkund (fas 2, mockup landningssida): Börja här, förslag, tre kort per rad, anslutningar. Bara tokens, raka hörn. */
+.mk-kick { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
+.mk-h2 { margin: 6px 0 10px; font-size: 22px; font-weight: 650; letter-spacing: -0.01em; }
+.mk-text { margin: 0; font-size: 14px; color: var(--text-secondary); }
+.mk-start { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 0 0 14px; padding: 20px 24px; border: 1px solid var(--border); border-left: 4px solid var(--ice); background: var(--bg-subtle); }
+.mk-list { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.mk-list em { margin-left: 6px; font-style: normal; color: var(--text-secondary); }
+.mk-primary, .mk-primary:link, .mk-primary:visited { display: inline-block; padding: 11px 20px; background: var(--btn-primary); color: var(--btn-primary-ink); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.mk-ai { margin: 0 0 20px; padding: 14px 18px; border: 1px dashed var(--ice); background: var(--ice-soft); }
+.mk-ai-h { margin-bottom: 8px; font-size: 13px; font-weight: 650; color: var(--ice); }
+.mk-ai-r { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-top: 1px solid var(--col-line); font-size: 14px; }
+.mk-ai-r a { color: var(--ice); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.mk-grid3 { grid-template-columns: repeat(3, 1fr); }
+.mk-empty { font-size: 14px; line-height: 1.5; color: var(--text-secondary); }
+.mk-conn { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 20px; font-size: 13px; }
+.mk-ok { color: var(--success); }
+.mk-warn { color: var(--warn-ink); }
+.mk-neutral { color: var(--text-secondary); }
+
+@media (max-width: 919px) {
+    .mk-start { flex-direction: column; align-items: stretch; gap: 14px; padding: 16px; }
+    .mk-primary { text-align: center; }
+    .mk-ai-r { flex-direction: column; gap: 4px; }
+    .mk-grid3 { grid-template-columns: 1fr; }
+}

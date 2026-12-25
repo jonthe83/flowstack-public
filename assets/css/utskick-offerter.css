@@ -1,0 +1,72 @@
+/* Utskick > Offerter (KOM-111): lista | redigerare | förhandsvisning. Raka hörn, tunna linjer, inga skuggor. */
+/* Avsiktligt: stylesheetet laddas bara på p=utskick, så alla utskick-flikar får samma fulla bredd, inte bara Offerter. */
+/* Inget barn får vara bredare än sin behållare (långa URL:er, flexbarn utan min-width). */
+body.page-notiser .mall-layout, body.page-notiser .mall-yta, body.page-notiser .mall-topp, body.page-notiser .mall-kolumner, body.page-notiser .mall-redigera, body.page-notiser .mall-forh, body.page-notiser .mall-forhands { min-width: 0; max-width: 100%; box-sizing: border-box; }
+body.page-notiser .mall-forh, body.page-notiser .mall-forhands, body.page-notiser .mall-forhands a { overflow-wrap: anywhere; word-break: break-word; }
+/* Full bredd som Kontakter och Ordrar; .main behåller sin horisontella padding. */
+body.page-notiser .main { max-width: none; margin-left: 0; margin-right: 0; }
+body.page-notiser .mall-layout { display: flex; align-items: flex-start; gap: 0; border: 1px solid #ECECF0; background: #fff; }
+body.page-notiser .mall-lista { flex: 0 0 320px; width: 320px; border-right: 1px solid #ECECF0; max-height: calc(100vh - 140px); overflow-y: auto; }
+body.page-notiser .mall-lista-topp { padding: 10px 12px; border-bottom: 1px solid #ECECF0; }
+body.page-notiser .mall-lista-topp .notis-offer-status { flex-wrap: wrap; gap: 6px 8px; }
+body.page-notiser .mall-grupp { margin: 0; padding: 10px 12px 4px; font-size: 12px; font-weight: 600; color: #6b6b76; text-transform: none; border: 0; }
+body.page-notiser .mall-rader { list-style: none; margin: 0; padding: 0; }
+body.page-notiser .mall-rad { padding: 4px 12px; border-top: 1px solid #ECECF0; border-left: 3px solid transparent; cursor: pointer; }
+body.page-notiser .mall-rad:hover { background: #F6F7F9; }
+body.page-notiser .mall-rad.is-on { background: #EAF3FA; border-left-color: #2F7FBF; }
+body.page-notiser .mall-rad.is-on a { color: #2F7FBF; font-weight: 600; }
+body.page-notiser .mall-rad-namn { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+body.page-notiser .mall-rad-namn a { text-decoration: none; color: inherit; min-width: 0; }
+body.page-notiser .mall-rad-status { display: flex; flex-wrap: wrap; gap: 0 8px; margin-top: 0; font-size: 12px; line-height: 1.3; }
+body.page-notiser .mall-rad-prick { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #C0392B; vertical-align: middle; }
+body.page-notiser .mall-yta { flex: 1 1 0; min-width: 0; }
+body.page-notiser .mall-tom { padding: 32px 16px; color: #6b6b76; }
+body.page-notiser .mall-topp { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #ECECF0; flex-wrap: wrap; }
+body.page-notiser .mall-namn { margin: 0; font-size: 16px; }
+body.page-notiser .mall-meta { margin: 2px 0 0; font-size: 12px; color: #6b6b76; }
+body.page-notiser .mall-topp-knappar { display: flex; align-items: center; gap: 8px; position: relative; }
+body.page-notiser .mall-topp-knappar .btn { height: 34px; border-radius: 0; box-shadow: none; white-space: nowrap; flex-shrink: 0; }
+body.page-notiser .mall-topp-knappar form { flex-wrap: nowrap; flex-shrink: 0; margin: 0; }
+/* app.css:1910 ger .btn width:100% och min-height:var(--tap). Direkta flexbarn (Spara, ikonen) blev 100 % av radens rest och trängde ut ⋯ ur vyn. Normalbreda knappar: */
+body.page-notiser .mall-topp-knappar .btn { width: auto; flex: 0 0 auto; min-height: 34px; box-sizing: border-box; }
+body.page-notiser .mall-topp-knappar .mall-ikon { width: 34px; }
+body.page-notiser .mall-topp-id { min-width: 0; }
+body.page-notiser .mall-forh-fel { color: #9a3b3b; margin: 0 0 6px; }
+body.page-notiser .mall-kolumner { display: flex; align-items: flex-start; }
+body.page-notiser .mall-redigera { flex: 1 1 0; min-width: 0; padding: 12px 16px; }
+body.page-notiser .mall-redigera textarea { min-height: 280px; width: 100%; }
+/* notiser.css gör formuläret till en flex-kolumn med align-items:flex-start; bara spara-formuläret stretchar, inte bilageformulären. */
+body.page-notiser .mall-redigera form[data-mall-form] { align-items: stretch; width: 100%; }
+body.page-notiser .mall-redigera .mall-falt, body.page-notiser .mall-redigera .mall-kund { width: 100%; max-width: none; box-sizing: border-box; }
+body.page-notiser .mall-redigera .mall-falt input[type="text"], body.page-notiser .mall-redigera .mall-falt textarea, body.page-notiser .mall-redigera .mall-falt input[type="file"] { width: 100%; max-width: none; box-sizing: border-box; }
+body.page-notiser .mall-forh { flex: 1 1 0; min-width: 0; padding: 12px 16px; border-left: 1px solid #ECECF0; }
+body.page-notiser .mall-forh-topp { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+body.page-notiser .mall-forh-stang { display: none; height: 34px; border-radius: 0; }
+body.page-notiser .mall-meny { position: relative; }
+body.page-notiser .mall-meny > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-width: 34px; }
+body.page-notiser .mall-meny > summary::-webkit-details-marker { display: none; }
+body.page-notiser .mall-meny-lista { position: absolute; right: 0; top: 38px; z-index: 20; min-width: 260px; max-width: 360px; max-height: 70vh; overflow-y: auto; background: #fff; border: 1px solid #ECECF0; border-radius: 0; box-shadow: none; }
+body.page-notiser .mall-meny-knapp { display: block; width: 100%; box-sizing: border-box; text-align: left; padding: 8px 12px; background: #fff; border: 0; border-bottom: 1px solid #ECECF0; border-radius: 0; font: inherit; cursor: pointer; list-style: none; }
+body.page-notiser .mall-meny-knapp:hover { background: #F6F7F9; }
+body.page-notiser .mall-hjalp, body.page-notiser .mall-meny-del > .mall-hist { padding: 8px 12px; border-bottom: 1px solid #ECECF0; }
+body.page-notiser .mall-meny form { margin: 0; }
+/* Förhandsvisningens lägen. Vid normal och hidden är stäng-knappen och de motsatta menyvalen dolda. */
+body.page-notiser [data-mall-layout][data-preview="normal"] [data-mall-preview-set="normal"],
+body.page-notiser [data-mall-layout][data-preview="hidden"] [data-mall-preview-set="hidden"],
+body.page-notiser [data-mall-layout][data-preview="full"] .mall-meny [data-mall-preview-set] { display: none; }
+/* Ikonknappen: öga (visa) när förhandsvisningen är dold, öga med streck (dölj) när den visas. I helskärm döljs båda. */
+body.page-notiser .mall-topp-knappar .mall-ikon { min-width: 34px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+body.page-notiser [data-mall-layout][data-preview="full"] .mall-topp-knappar .mall-ikon { display: none; }
+/* hidden: förhandsvisningen är borta, redigeraren tar hela den återstående bredden (listan ligger kvar). */
+body.page-notiser [data-mall-layout][data-preview="hidden"] .mall-forh { display: none; }
+body.page-notiser [data-mall-layout][data-preview="hidden"] .mall-kolumner { width: 100%; }
+body.page-notiser [data-mall-layout][data-preview="hidden"] .mall-redigera { flex: 1 1 100%; width: 100%; }
+/* full: förhandsvisningen täcker arbetsytan. Esc eller Stäng helskärm återgår. */
+body.page-notiser [data-mall-layout][data-preview="full"] .mall-forh { position: fixed; inset: 0; z-index: 100; overflow-y: auto; background: #fff; border-left: 0; padding: 16px 24px; }
+body.page-notiser [data-mall-layout][data-preview="full"] .mall-forh-stang { display: inline-flex; align-items: center; }
+@media (max-width: 900px) {
+  body.page-notiser .mall-layout { flex-direction: column; }
+  body.page-notiser .mall-lista { width: 100%; flex-basis: auto; border-right: 0; border-bottom: 1px solid #ECECF0; max-height: 40vh; }
+  body.page-notiser .mall-kolumner { flex-direction: column; }
+  body.page-notiser .mall-yta, body.page-notiser .mall-forh { width: 100%; border-left: 0; }
+}

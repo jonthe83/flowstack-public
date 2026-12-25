@@ -1,0 +1,117 @@
+/data/*.sqlite
+/data/*.sqlite-journal
+/data/*.sqlite-wal
+/data/*.sqlite-shm
+/data/store.json
+/data/calendar-log.json
+/data/offert-defaults.json
+/data/nylas.json
+/data/nylas-branch.json
+/data/nylas-grants.json
+/data/nylas-last.json
+/data/nylas-pending.json
+/data/purchases.json
+/data/inkop-mallar.json
+/data/config.php
+/data/incoming-token.txt
+/data/passwords.json
+/data/.private/*
+!/data/.private/tinyfm_allowlist.txt.example
+/data/login-throttle.json
+/data/app-errors.jsonl
+/data/app-errors-webhook-seen.json
+/data/app-errors-webhook-resolved.json
+/data/fellogg-open-asks.json
+/passwords.json
+/data/*.log
+/data/secrets/*
+!/data/secrets/*.example
+/data/bug-reports/
+/data/notes.json
+/data/notes-photos/
+/data/.private/fullmakt/
+/fullmakt/data/
+/data/solkoll.json
+/data/solkoll-cache.json
+/config.php
+/rot/fortnox_config.php
+/config/fortnox_app.php
+/rot/fortnox_tokens.json
+/rot/tokens.json
+/data/.private/fortnox/
+/rot/logs/
+.DS_Store
+Thumbs.db
+/kalkyl-pull/
+/private/backups/*
+/private/pnr-hmac.key
+/tests/e2e/node_modules/
+/tests/e2e/test-results/
+/tests/e2e/playwright-report/
+/tests/e2e/blob-report/
+# Flowstack-core
+/data/.private/
+/data/.installed
+*.log
+/logs/
+/config.local.php
+/config.*.php
+!/config.example.php
+.htpasswd
+tinyfilemanager.php
+
+# Public release. Runtime data, secrets, local config and logs stay out of git.
+# Examples that are already tracked stay tracked.
+/data/*
+# Fortnox-token och -config per kund (data/.private/tenants/{id}/fortnox/). Ingen uppladdning, aldrig i git.
+/data/.private/tenants/
+!/data/.gitkeep
+!/data/.htaccess
+!/data/secrets/
+!/data/*.example
+/data/secrets/*
+!/data/secrets/*.example
+# Exempelfilen för TinyFM-listan (bara dokumentationsnät). Efter regler som skuggar, så den kan spåras. Skarpa listan ignoreras kvar.
+!/data/.private/
+!/data/.private/tinyfm_allowlist.txt.example
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+/private/*
+!/private/.htaccess
+!/private/**/*.example
+!/private/backups/
+!/private/backups/.htaccess
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Engångsnyckel för Loopia-körningen. Ligger aldrig i förrådet.
+/parity_live_key.php
+/tools/parity_live_key.php
+
+
+# Utdata från manuell security-audit-skill. Standard är utanför repot.
+/security-audit-out/
+
+# Testartefakter
+/src/privat/
+__pycache__/
+
+# Serverbackup före schemaändring (src/schema_backup.php). Ligger bredvid webroot på servern, aldrig i git.
+/db-backup/
+db-backup/
+flowbackup-*/
+*.sql.gz
+
+# Klicktest: webhook-hemligheter ligger bara på boxen
+.webhook-klart-*
+# Nyckelfiler för objektlagring (bara mallen config/hetzner-s3.json.example i git)
+hetzner-s3.json
+hetzner-s3-credentials.env

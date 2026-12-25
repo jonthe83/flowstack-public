@@ -1,0 +1,1035 @@
+/* 24px between 56px nav and page body. Wins over app.css .main padding-top: 0. */
+header.chrome + main.main,
+main.main {
+    padding-top: var(--space-5);
+}
+
+/* Plain flash text. Wins over app.css .flash pill. Tokens only. */
+
+.flash[data-js="session-reload"],
+.flash-session {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    background: var(--bg-card, #16171a);
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.flash,
+.theme-reminders .flash,
+.cal-filter .cal-flash {
+    display: block;
+    margin: 0;
+    padding: 0;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.apple-head .flash,
+.ordrar-head-bar .flash,
+.buy-head .flash {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: center;
+    color: var(--text-primary);
+}
+
+.week-nav .flash {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.apple-head h1,
+.ordrar-head-bar h1,
+.apple-head strong {
+    flex-shrink: 0;
+}
+
+.page-ordrar .ordrar-head-bar {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    width: 100%;
+}
+
+/* app.css hides the open-row inputs and shows the static shut row. Undo that. */
+/* .item { display:flex } in app.css beats the hidden attribute. */
+.apple-list .item[hidden],
+.theme-reminders .apple-list .item[hidden] {
+    display: none !important;
+}
+
+.apple-list .item.is-snooze-leave,
+.theme-reminders .apple-list .item.is-snooze-leave {
+    overflow: hidden !important;
+    align-items: flex-start;
+    min-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    opacity: 0;
+    pointer-events: none;
+    transform-origin: top center;
+    transition:
+        max-height 0.5s ease,
+        opacity 0.5s ease,
+        padding 0.5s ease,
+        margin 0.5s ease,
+        border-width 0.5s ease;
+}
+
+.apple-list .item.is-open .item-head-open,
+.item.is-open .item-head-open {
+    display: flex !important;
+    pointer-events: auto !important;
+    width: 100%;
+    min-width: 0;
+}
+
+.apple-list .item.is-open .item-inline,
+.apple-list .item.is-open .item-inline textarea.item-note {
+    pointer-events: auto !important;
+}
+
+.apple-list .item-extra {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+.apple-list .item.is-open .item-head-shut,
+.apple-list .item.is-open .item-head-shut[hidden],
+.item.is-open .item-head-shut {
+    display: none !important;
+}
+
+/* Beat app.css .item-inline padding:0 / background:transparent / min-height:0 */
+.item-inline input.item-title,
+.item-inline input.item-addr,
+.item-inline select.item-addr,
+.item-inline textarea.item-note {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-subtle);
+    background-color: var(--bg-subtle);
+    box-shadow: none;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.3;
+    white-space: normal;
+    overflow: auto;
+    text-overflow: unset;
+    pointer-events: auto;
+    -webkit-user-select: text;
+    user-select: text;
+    caret-color: currentColor;
+}
+
+.item-inline input.item-title {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.item-inline input.item-title[name="address"] {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.item-inline input.item-title[name="customer"],
+.apple-list .item-inline input.item-title[name="customer"] {
+    color: var(--text-primary);
+    font-weight: 400;
+}
+
+.item-inline input.item-addr,
+.item-inline select.item-addr {
+    color: var(--text-secondary);
+    color: #A1A1A6;
+    font-weight: 400;
+}
+
+.item-inline textarea.item-note,
+.apple-list .item-inline textarea.item-note {
+    color: var(--text-primary);
+    font-weight: 400;
+    min-height: 44px;
+    height: auto;
+    resize: none;
+    field-sizing: content;
+}
+
+.item-inline input.item-title[name="customer"]::placeholder,
+.item-inline input.item-title[name="address"]::placeholder,
+.item-inline textarea.item-note::placeholder {
+    color: #A1A1A6;
+}
+
+.item-inline input.item-title:focus,
+.item-inline input.item-addr:focus,
+.item-inline select.item-addr:focus,
+.item-inline textarea.item-note:focus {
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+.item-title-row,
+.item-name-row,
+.apple-list .item-title-row,
+.apple-list .item-name-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.apple-list .item-head-shut .item-main {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.item-title-row .item-title,
+.item-name-row .item-title,
+.apple-list .item-title-row .item-title,
+.apple-list .item-name-row .item-title,
+.item-inline .item-name-row input.item-title {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 100%;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.item-tap-total,
+.apple-list .item-tap-total,
+.apple-list .item-title-row .item-tap-total,
+.apple-list .item-name-row .item-tap-total {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    background-color: transparent;
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.item-taps,
+.apple-list .snooze,
+.theme-reminders .apple-list .snooze {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 12px;
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.apple-list .item-extra .tag-chips,
+.apple-list .item-more-panel .tag-chips,
+.item-who-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 12px;
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.item-tap-form,
+.apple-list .snooze form {
+    margin: 0;
+    flex: 0 0 auto;
+    width: auto;
+}
+
+.apple-list .item-extra .tag-toggle,
+.apple-list .item-more-panel .tag-toggle,
+.item-who-form {
+    margin: 0;
+    flex: 0 0 auto;
+    width: auto;
+    min-width: unset;
+}
+
+.item-tap,
+.apple-list .snooze button,
+.theme-reminders .snooze button,
+.theme-reminders .apple-list .snooze button,
+.apple-list .item-due {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 44px;
+    min-width: 44px;
+    max-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 2px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    box-shadow: none;
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.15;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    overflow-wrap: normal;
+    word-break: normal;
+    cursor: pointer;
+}
+
+.item-tap {
+    background: var(--bg-subtle);
+    background-color: var(--bg-subtle);
+}
+
+.apple-list .snooze button,
+.theme-reminders .snooze button,
+.theme-reminders .apple-list .snooze button,
+.apple-list .item-due {
+    background: transparent;
+    background-color: transparent;
+}
+
+.apple-list .item-extra .tag-chip,
+.apple-list .item-more-panel .tag-chip,
+.apple-list .item-extra button.tag-chip,
+.apple-list .item-more-panel button.tag-chip,
+.item-who-chip {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: unset;
+    max-width: none;
+    height: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-subtle);
+    background-color: var(--bg-subtle);
+    box-shadow: none;
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+    cursor: pointer;
+}
+
+.item-tap-ico,
+.item-tap img.item-tap-ico {
+    display: block;
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    pointer-events: none;
+    filter: none;
+}
+
+.theme-reminders .apple-list .item-tap .item-tap-n,
+.apple-list .item-tap .item-tap-n,
+.item-tap .item-tap-n {
+    position: absolute;
+    inset: auto;
+    top: 0;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #0b0c0e !important;
+    -webkit-text-fill-color: #0b0c0e !important;
+    opacity: 1 !important;
+    font-size: 10px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.item-tap-n[hidden] {
+    display: none !important;
+}
+
+.apple-list .item-due {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 0;
+    cursor: default;
+}
+
+.apple-list .item-due .due {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 0 0 3px;
+    overflow: hidden;
+    color: var(--text-primary);
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.1;
+    text-align: left;
+    pointer-events: none;
+}
+
+.apple-list .item-due .due.is-empty {
+    color: #A1A1A6;
+}
+
+.apple-list .item-due.is-late .due {
+    color: #ff453a;
+}
+
+.apple-list .item-due .due-clock {
+    flex: 0 0 18px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    min-width: 18px;
+    height: 18px;
+    min-height: 18px;
+    margin: 0 3px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    background-color: transparent;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.apple-list .item-due .due-clock svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+}
+
+.apple-list .item-due .due-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.apple-list .item-extra .tag-chip.is-on,
+.apple-list .item-more-panel .tag-chip.is-on,
+button.tag-chip.is-on,
+.item-who-chip.is-on {
+    border-color: rgba(255, 255, 255, 0.28);
+    background: var(--bg-control);
+    background-color: var(--bg-control);
+    color: var(--text-primary);
+}
+
+.item-foot {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.item-more {
+    display: block;
+    flex: 1 1 auto;
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+.item-more summary {
+    display: inline;
+    list-style: none;
+    margin: 0;
+    padding: 4px 0 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    background-color: transparent;
+    box-shadow: none;
+    color: #A1A1A6;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.3;
+    cursor: pointer;
+}
+
+.item-more summary::-webkit-details-marker,
+.item-more summary::marker {
+    display: none;
+}
+
+.item-more-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 12px 0 0;
+    overflow: hidden;
+}
+
+.item-who-label {
+    margin: 0;
+    color: #A1A1A6;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.item-created {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 8px;
+    flex: 0 0 auto;
+    margin: 0 0 0 auto;
+    padding: 4px 0 0;
+    color: #A1A1A6;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.3;
+    text-align: right;
+    white-space: nowrap;
+    position: relative;
+    z-index: 2;
+}
+
+.item-created span,
+.item-created-label,
+.item-due-label {
+    display: inline;
+}
+
+.apple-list .item.is-open .item-created,
+.apple-list .item-extra .item-created {
+    display: flex !important;
+    visibility: visible;
+}
+
+.apple-list .item:not(.is-open) .item-when,
+.apple-list .item-when {
+    display: none !important;
+}
+
+.apple-list .item-inline select.item-addr,
+.apple-list .item-inline select[name="kind"] {
+    display: none !important;
+}
+
+.apple-search-field {
+    position: relative;
+    display: block;
+    min-height: 44px;
+}
+
+.apple-search input[type="search"] {
+    min-height: 44px;
+    padding-right: 44px;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.apple-search input[type="search"]::-webkit-search-cancel-button,
+.apple-search input[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+}
+
+.apple-search-clear {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #A1A1A6;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.apple-search-clear[hidden] {
+    display: none !important;
+}
+
+.smart-tile.is-waiting i {
+    background: var(--text-secondary);
+    color: var(--text-primary);
+}
+
+.smart-tile.is-waiting i svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+}
+
+dialog.reminder-create {
+    width: min(100%, 440px);
+    max-height: 100dvh;
+    margin: auto 0 0;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    box-shadow: none;
+}
+
+dialog.reminder-create::backdrop {
+    background: color-mix(in srgb, var(--bg-page) 80%, transparent);
+}
+
+@media (min-width: 640px) {
+    dialog.reminder-create {
+        margin: auto;
+        border-radius: 10px;
+    }
+}
+
+/* Mobil: sheeten ska ta hela bredden. UA-regeln dialog:modal { max-width: calc(100% - 6px - 2em) } kapar annars width:min(100%, ...) vid
+   ca 326 px på en 375 px bred skärm och lämnar sheeten vänsterställd. Ett eget max-width: 100% slår UA-regeln. */
+@media (max-width: 639px) {
+    dialog.reminder-create {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+.reminder-create h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.reminder-create .field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    min-height: 44px;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.reminder-create .field > span {
+    flex: 0 0 6.5em;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.reminder-create .field input,
+.reminder-create .field textarea {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    margin: 0;
+    padding: 8px 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 16px;
+}
+
+.reminder-create .field input[type="date"] {
+    color-scheme: inherit;
+}
+
+.reminder-create .field:has(textarea) {
+    align-items: flex-start;
+}
+
+.reminder-create .field textarea {
+    min-height: 44px;
+    resize: vertical;
+}
+
+.reminder-create-label {
+    margin: 14px 0 8px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.reminder-create .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 0 4px;
+}
+
+.reminder-create .chip-opt span {
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--radius-btn);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+}
+
+.reminder-create .chip-opt input:checked + span {
+    background: var(--bg-card-tint);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+}
+
+.reminder-create-foot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.reminder-create-cancel,
+.reminder-create-save {
+    min-height: 44px;
+    border: 0;
+    border-radius: var(--radius-btn);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.reminder-create-cancel {
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+}
+
+.reminder-create-save {
+    background: #0A84FF;
+    color: var(--text-inverse);
+    -webkit-text-fill-color: var(--text-inverse);
+}
+
+/* QA: due chip is clock-only. Date lives in .item-due-label. */
+.apple-list .item-due {
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+}
+
+.apple-list .item-due .due,
+.theme-reminders .apple-list .item-due .due {
+    display: none !important;
+}
+
+.apple-list .item-due .due-clock {
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    max-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    margin: 0;
+}
+
+.apple-list .item-due .due-clock svg {
+    width: 20px;
+    height: 20px;
+}
+
+.apple-list .snooze,
+.theme-reminders .apple-list .snooze {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    overflow: visible;
+}
+
+.apple-list .item-extra {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-x: hidden;
+    overflow-y: visible;
+}
+
+.apple-list .item-foot {
+    position: relative;
+    margin-top: 0;
+    padding-top: 2px;
+    overflow: visible;
+}
+
+/* Full-viewport tap catcher under native date UI. */
+.due-catcher,
+[data-js="due-catcher"] {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    pointer-events: auto;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.contact-pen,
+.apple-list .contact-pen {
+    flex: 0 0 44px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+.contact-pen svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+}
+.contact-pen[hidden] {
+    display: none;
+}
+.apple-list .item:not(.is-open) .contact-pen,
+.apple-list .item:not(.is-open) .contact-edit-form {
+    display: none !important;
+}
+.apple-list .item.is-open .contact-pen,
+.apple-list .item.is-open .contact-pen[hidden] {
+    display: inline-flex;
+}
+.contact-edit-form,
+.apple-list .contact-edit-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    min-width: 0;
+}
+.contact-edit-form[hidden] {
+    display: none;
+}
+.contact-edit-form input,
+.apple-list .contact-edit-form input,
+.contact-edit-save,
+.apple-list .contact-edit-save {
+    min-height: 44px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 16px;
+}
+.contact-edit-form input,
+.apple-list .contact-edit-form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 12px;
+}
+.contact-edit-save,
+.apple-list .contact-edit-save {
+    padding: 0 14px;
+    background: var(--brand);
+    border-color: var(--brand);
+    color: var(--text-inverse);
+    -webkit-text-fill-color: var(--text-inverse);
+    font-weight: 700;
+}
+.contact-edit-error,
+.reminder-create-error {
+    margin: 0;
+    color: #ff453a;
+    font-size: 14px;
+    line-height: 1.3;
+}
+.contact-edit-error[hidden],
+.reminder-create-error[hidden] {
+    display: none;
+}
+
+.cal-filter-end [data-js="reminder-create"],
+.cal-filter .chip.chip-primary,
+.theme-reminders .cal-filter .chip.chip-primary,
+.theme-reminders .cal-filter-end [data-js="reminder-create"] {
+    background: var(--brand);
+    background-color: var(--brand);
+    color: var(--text-inverse);
+    -webkit-text-fill-color: var(--text-inverse);
+    border-color: var(--brand);
+    border-radius: var(--radius-btn);
+    font-weight: 600;
+}
+
+/* Desktop Taggar: Alla+Utan tagg egen rad, chipbredd=text */
+.tag-block .tag-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    overflow: visible;
+}
+.tag-block .tag-chips-mode {
+    margin: 0 0 8px;
+}
+.tag-block .tag-chip {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    padding: 0 10px;
+    white-space: nowrap;
+    justify-content: center;
+}
+
+/* Gemensam dirty-guard (assets/js/dirty-guard.js): «Kasta ändringarna?» inuti formulärdialogen. */
+.dg-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: color-mix(in srgb, var(--bg-page) 72%, transparent);
+}
+.dg-overlay[hidden] {
+    display: none !important;
+}
+.dg-card {
+    width: min(100%, 280px);
+    padding: 16px 14px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    box-shadow: 0 8px 28px color-mix(in srgb, #000 28%, transparent);
+}
+.dg-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+}
+.dg-text {
+    margin: 8px 0 14px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+.dg-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.dg-actions .dg-btn {
+    width: 100%;
+    margin: 0;
+}

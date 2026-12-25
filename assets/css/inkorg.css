@@ -1,0 +1,1960 @@
+/* Inkorg — samma kort, chips och knappar som Påminnelser och Ordrar.
+   Färgerna kommer från tokens. Inga nya komponenter. */
+
+body.page-inkorg .main {
+    padding-top: 16px;
+}
+
+body.page-inkorg .apple-app.ix,
+body.page-inkorg .regler-page {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+}
+
+body.page-inkorg .crm-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    width: 100%;
+}
+
+body.page-inkorg .apple-eyebrow {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-subtle, var(--text-secondary));
+}
+
+body.page-inkorg .crm-title-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+body.page-inkorg .crm-gear {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+body.page-inkorg .crm-gear > summary {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    list-style: none;
+    cursor: pointer;
+}
+
+body.page-inkorg .crm-gear > summary::-webkit-details-marker { display: none; }
+
+body.page-inkorg .crm-gear > summary svg {
+    width: 18px;
+    height: 18px;
+}
+
+body.page-inkorg .crm-gear-menu {
+    position: absolute;
+    z-index: 30;
+    left: 0;
+    top: calc(100% + 6px);
+    display: flex;
+    flex-direction: column;
+    min-width: 200px;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-panel);
+}
+
+body.page-inkorg .crm-gear-menu a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+body.page-inkorg .crm-gear-menu a:hover {
+    background: var(--bg-raised);
+}
+
+body.page-inkorg .ix-type-more {
+    position: relative;
+}
+
+body.page-inkorg .ix-type-more > summary {
+    list-style: none;
+}
+
+body.page-inkorg .ix-type-more > summary::-webkit-details-marker { display: none; }
+
+body.page-inkorg .ix-type-menu {
+    position: absolute;
+    z-index: 25;
+    left: 0;
+    top: calc(100% + 6px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: min(280px, calc(100vw - 32px));
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-panel);
+}
+
+body.page-inkorg .chip.chip-primary.crm-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-height: 44px;
+    height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--brand);
+    color: var(--text-inverse);
+    -webkit-text-fill-color: var(--text-inverse);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+    cursor: pointer;
+}
+
+body.page-inkorg .chip.chip-primary.crm-add:hover {
+    background: var(--brand-hover);
+}
+
+/* Sidomenyn finns kvar i DOM (nytt-mejl-dialogen). Länkarna ersätts av chips. */
+body.page-inkorg .ix-views {
+    display: contents;
+}
+
+body.page-inkorg .ix-views > .ix-v,
+body.page-inkorg .ix-views > .ix-vh,
+body.page-inkorg .ix-views > .ix-new,
+body.page-inkorg .rg-wrap > .ix-views {
+    display: none;
+}
+
+body.page-inkorg .ix-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 12px 16px;
+    border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--warning) 12%, var(--bg-subtle));
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Vyer som en jämn rad. Historik sist, till höger. Samma rad öppet och stängt.
+   overflow-x gör annars min-höjden 0, så raden krymper och får en egen lodrät scroll. */
+body.page-inkorg .crm-stats.smart-grid {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 8px;
+    width: 100%;
+    height: auto;
+    min-height: min-content;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+body.page-inkorg .crm-stats .smart-tile {
+    display: flex;
+    flex: 1 1 0;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    order: 0;
+    position: static;
+    height: auto;
+    max-height: none;
+    min-width: max-content;
+    min-height: 72px;
+    margin: 0;
+    padding: 12px 8px;
+    overflow: visible;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-subtle);
+    box-shadow: none;
+    color: var(--text-secondary);
+    text-align: center;
+    text-decoration: none;
+}
+
+body.page-inkorg .crm-stats .smart-tile[data-ix-view="v-historik"] {
+    order: 1;
+    margin-left: 0;
+}
+
+body.page-inkorg .crm-stats .smart-tile b {
+    position: static;
+    display: block;
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: inherit;
+}
+
+body.page-inkorg .crm-stats .smart-tile span {
+    display: block;
+    max-width: none;
+    margin: 6px 0 0;
+    overflow: visible;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-overflow: clip;
+    color: inherit;
+}
+
+body.page-inkorg .crm-stats .smart-tile.is-on {
+    background: var(--bg-raised);
+    color: var(--text-primary);
+    box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+body.page-inkorg .chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+body.page-inkorg .main .chip,
+body.page-inkorg .main .chip-opt span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+body.page-inkorg .main .chip.is-on,
+body.page-inkorg .main .chip-opt input:checked + span {
+    background: var(--bg-raised);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+body.page-inkorg .ix-split {
+    display: grid;
+    grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+body.page-inkorg .ix:not(.is-open) > .ix-split {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+body.page-inkorg .ix:not(.is-open) #ix-conv {
+    display: none;
+}
+
+body.page-inkorg .ix.is-open > .ix-split {
+    grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
+}
+
+body.page-inkorg .ix.is-open #ix-list {
+    min-width: 240px;
+}
+
+body.page-inkorg .ix-list,
+body.page-inkorg .ix-cmain {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+body.page-inkorg .apple-search {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 0;
+}
+
+body.page-inkorg .apple-search-field {
+    position: relative;
+}
+
+body.page-inkorg .apple-search input[type="search"] {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+    font-size: 16px;
+    padding: 8px 48px 8px 40px;
+}
+
+body.page-inkorg .apple-search-clear {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-size: 22px;
+    line-height: 1;
+    text-decoration: none;
+}
+
+body.page-inkorg input,
+body.page-inkorg textarea,
+body.page-inkorg select {
+    font-size: 16px;
+}
+
+body.page-inkorg .crm-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+}
+
+body.page-inkorg .crm-section-title {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-align: left;
+    color: var(--text-primary);
+}
+
+body.page-inkorg .crm-section-head strong {
+    font-size: 20px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
+}
+
+body.page-inkorg .crm-section-head a {
+    color: var(--brand);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+body.page-inkorg .ix-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
+}
+
+body.page-inkorg .ix-items .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+}
+
+body.page-inkorg .ix-items .item.is-on {
+    border-color: var(--border-strong);
+    background: var(--bg-raised);
+}
+
+body.page-inkorg .ix-items a.item-main {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    color: inherit;
+    text-decoration: none;
+    text-align: left;
+}
+
+body.page-inkorg .ix-items a.ix-face.item-main {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    touch-action: manipulation;
+}
+
+body.page-inkorg .ix-card-copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+body.page-inkorg .item-shut-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+body.page-inkorg .item-shut-copy {
+    min-width: 0;
+}
+
+body.page-inkorg .ix-nm,
+body.page-inkorg .ix-sub,
+body.page-inkorg .ix-pre {
+    display: block;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.page-inkorg .ix-nm {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+}
+
+body.page-inkorg .ix-sub {
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+body.page-inkorg .ix-pre {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--text-secondary);
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+body.page-inkorg .ix-miss {
+    display: block;
+    margin-top: 6px;
+    max-width: 100%;
+    padding: 0 6px;
+    border-radius: 9px;
+    background: var(--bg-control);
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.6;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.page-inkorg .ix-dt {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-subtle, var(--text-secondary));
+    white-space: nowrap;
+}
+
+body.page-inkorg .ix-dot {
+    width: 8px;
+    height: 8px;
+    margin-top: 8px;
+    border-radius: 50%;
+    background: transparent;
+    flex: 0 0 auto;
+}
+
+body.page-inkorg .is-unread .ix-dot {
+    background: var(--brand);
+}
+
+body.page-inkorg .ix-wait {
+    color: var(--warning);
+    font-weight: 500;
+}
+
+body.page-inkorg .ix-cat {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--bg-control);
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+body.page-inkorg .ix-cat.is-lead {
+    background: var(--brand);
+    color: var(--text-inverse);
+}
+
+body.page-inkorg .ix-cat.is-skrap {
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+}
+
+body.page-inkorg .ix-cat.is-test,
+body.page-inkorg .ix-v2 .ix-chip.is-test {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px dashed var(--text-secondary);
+    cursor: default;
+}
+
+body.page-inkorg .ix-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 6px 0 0;
+}
+
+body.page-inkorg .ix-cat.is-support,
+body.page-inkorg .ix-cat.is-atgard,
+body.page-inkorg .ix-cat.is-reminder {
+    background: color-mix(in srgb, var(--warning) 28%, var(--bg-subtle));
+    color: var(--text-primary);
+}
+
+body.page-inkorg .ix-av {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--bg-control);
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+body.page-inkorg .ix-av.is-none {
+    background: transparent;
+    border: 1px dashed var(--border);
+}
+
+body.page-inkorg .item-shut-meta {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+}
+
+body.page-inkorg .empty,
+body.page-inkorg .ix-empty {
+    margin: 0;
+    padding: 48px 24px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.45;
+    text-align: left;
+}
+
+body.page-inkorg .ix-empty p {
+    margin: 0;
+}
+
+body.page-inkorg .ix-empty .ix-empty-actions {
+    margin-top: 14px;
+}
+
+body.page-inkorg .ix-empty .ix-empty-hint {
+    margin-top: 8px;
+    color: var(--text-secondary);
+}
+
+body.page-inkorg .ix-contacts {
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--bg-subtle);
+    font-size: 14px;
+}
+
+body.page-inkorg .ix-contacts a {
+    color: var(--brand);
+}
+
+body.page-inkorg .ix-muted {
+    color: var(--text-secondary);
+}
+
+body.page-inkorg .ix-conv {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+    gap: 16px;
+    align-items: start;
+    min-width: 0;
+}
+
+body.page-inkorg .ix-conv:not(:has(.ix-cust)),
+body.page-inkorg .ix-conv.is-nocust {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+body.page-inkorg .ix-conv.is-nocust .ix-cust {
+    display: none;
+}
+
+body.page-inkorg .ix-back {
+    display: none;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+body.page-inkorg .ix-ctitle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+body.page-inkorg .ix-ctitle h2 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-align: left;
+    color: var(--text-primary);
+}
+
+body.page-inkorg .ix-bar,
+body.page-inkorg .ix-field {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+body.page-inkorg .ix-bar {
+    gap: 16px;
+}
+
+body.page-inkorg .ix-field > span,
+body.page-inkorg .ix-k {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+body.page-inkorg .ix-k {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0 8px;
+}
+
+body.page-inkorg .ix-parkdate,
+body.page-inkorg .ix-sendpark {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+body.page-inkorg .ix-field:has(input[name="status"][value="parked"]:checked) .ix-parkdate,
+body.page-inkorg .ix-composer:has(input[name="status_after"][value="parked"]:checked) .ix-sendpark {
+    display: flex;
+}
+
+body.page-inkorg .ix-parkdate input,
+body.page-inkorg .ix-sendpark input {
+    min-height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-field);
+    color: var(--text-primary);
+    font: inherit;
+    padding: 0 12px;
+}
+
+body.page-inkorg .ix-saved {
+    color: var(--success);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    min-height: 1.2em;
+}
+
+body.page-inkorg .ix-reason {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+body.page-inkorg .ix-thread {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+body.page-inkorg .ix-msg,
+body.page-inkorg .ix-cust {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    color: var(--text-primary);
+}
+
+body.page-inkorg .ix-msg.is-us {
+    background: color-mix(in srgb, var(--brand) 14%, var(--bg-subtle));
+    border-color: color-mix(in srgb, var(--brand) 35%, var(--border));
+}
+
+body.page-inkorg .ix-msg.is-note {
+    background: color-mix(in srgb, var(--warning) 12%, var(--bg-subtle));
+    border-color: color-mix(in srgb, var(--warning) 35%, var(--border));
+}
+
+body.page-inkorg .ix-msg.is-draft {
+    border-style: dashed;
+}
+
+body.page-inkorg .ix-mh {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+body.page-inkorg .ix-mh b {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+body.page-inkorg .ix-body {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-primary);
+}
+
+body.page-inkorg .ix-msg .ix-orig {
+    display: none;
+}
+
+body.page-inkorg .ix-msg.is-original .ix-clean {
+    display: none;
+}
+
+body.page-inkorg .ix-msg.is-original .ix-orig {
+    display: block;
+}
+
+/* Länkar i Original och citerad text: isblå (docs/design.md), understrukna. */
+body.page-inkorg .ix-body a[target="_blank"] {
+    color: #2F7FBF;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
+body.page-inkorg .ix-atts {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 8px;
+    max-width: 100%;
+}
+
+body.page-inkorg a.ix-att,
+body.page-inkorg p.ix-att {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 8px 0;
+    color: var(--text-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+body.page-inkorg .ix-att-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--brand);
+}
+
+body.page-inkorg .ix-att-size,
+body.page-inkorg .ix-att-no {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+body.page-inkorg .ix-att-ico {
+    flex: 0 0 auto;
+    color: var(--text-secondary);
+}
+
+body.page-inkorg p.ix-att.ix-att-wait {
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+body.page-inkorg .ix-att-img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 240px;
+    margin: 4px 0 0;
+    border-radius: 8px;
+}
+
+body.page-inkorg .ix-origbtn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--brand);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+body.page-inkorg .ix-dl {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+body.page-inkorg .ix-cust h3 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: left;
+}
+
+body.page-inkorg .ix-cust a {
+    color: var(--brand);
+    text-decoration: none;
+}
+
+body.page-inkorg .ix-prev {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+body.page-inkorg .ix-prev small {
+    color: var(--text-secondary);
+}
+
+body.page-inkorg .ix-ai {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--bg-page);
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+body.page-inkorg .ix-composer {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--bg-subtle);
+}
+
+body.page-inkorg .ix-ctabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    overflow: visible;
+    order: 0;
+}
+
+body.page-inkorg .ix-ctabs .ix-tab {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+body.page-inkorg .ix-ctabs label:has(input:checked) {
+    background: var(--bg-raised);
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+body.page-inkorg .ix-ctabs input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+body.page-inkorg .ix-to {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--text-secondary);
+}
+
+body.page-inkorg .ix-composer [data-savebtn]:disabled,
+body.page-inkorg .ix-composer .ix-car:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+body.page-inkorg .ix-composer textarea,
+body.page-inkorg .ix-newmail textarea,
+body.page-inkorg .regler-page textarea {
+    width: 100%;
+    min-height: 44px;
+    overflow: auto;
+    resize: none;
+    field-sizing: content;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-field);
+    color: var(--text-primary);
+    padding: 12px;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+body.page-inkorg .ix-composer.is-note textarea {
+    background: color-mix(in srgb, var(--warning) 10%, var(--bg-field));
+}
+
+body.page-inkorg .ix-composer.is-note .ix-replyonly {
+    display: none;
+}
+
+body.page-inkorg .ix-cfoot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+body.page-inkorg .ix-cfoot .chips {
+    flex: 1 1 100%;
+}
+
+body.page-inkorg .ix-composer input[type="text"] {
+    min-height: 44px;
+    min-width: 0;
+    flex: 1 1 200px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-field);
+    color: var(--text-primary);
+    padding: 0 12px;
+    font: inherit;
+    font-size: 14px;
+}
+
+body.page-inkorg form[data-autosave] {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+}
+
+body.page-inkorg .ix-ai b {
+    color: var(--warning);
+}
+
+body.page-inkorg .regel-form label:has(input[type="checkbox"]) {
+    flex-direction: row;
+    align-items: center;
+}
+
+body.page-inkorg .ix-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-primary);
+    -webkit-text-fill-color: var(--text-primary);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+body.page-inkorg .ix-btn.is-primary {
+    border: 0;
+    border-radius: 999px;
+    background: var(--brand);
+    color: var(--text-inverse);
+    -webkit-text-fill-color: var(--text-inverse);
+}
+
+body.page-inkorg .ix-btn.is-primary:hover {
+    background: var(--brand-hover);
+}
+
+body.page-inkorg .ix-side .ix-btn:disabled,
+body.page-inkorg .ix-side .ix-btn.is-primary:disabled,
+body.page-inkorg .ix-side .ix-btn.is-primary:disabled:hover {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background: var(--bg-control);
+    color: var(--text-secondary);
+    -webkit-text-fill-color: var(--text-secondary);
+    box-shadow: none;
+}
+
+body.page-inkorg .ix-btn.is-danger {
+    border-color: transparent;
+    background: transparent;
+    color: var(--danger);
+    -webkit-text-fill-color: var(--danger);
+    font-weight: 500;
+}
+
+body.page-inkorg .ix-trash-dialog {
+    max-width: 28rem;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-elevated, #1c1c1e);
+    color: var(--text-primary);
+}
+
+body.page-inkorg .ix-trash-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.62);
+}
+
+body.page-inkorg .ix-trash-dialog p {
+    margin: 0 0 16px;
+}
+
+body.page-inkorg .ix-trash-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+body.page-inkorg form {
+    margin: 0;
+}
+
+body.page-inkorg .ix-testdata {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+body.page-inkorg .ix-newmail {
+    width: min(560px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+}
+
+body.page-inkorg .ix-newmail::backdrop {
+    background: color-mix(in srgb, var(--bg-page) 72%, transparent);
+}
+
+body.page-inkorg .ix-newmail h3 {
+    margin: 0 0 16px;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: left;
+}
+
+body.page-inkorg .ix-newmail label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+body.page-inkorg .ix-newmail input,
+body.page-inkorg .regler-page input[type="text"],
+body.page-inkorg .regler-page input[type="number"],
+body.page-inkorg .regler-page select {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-field);
+    color: var(--text-primary);
+    padding: 0 12px;
+    font: inherit;
+    font-size: 14px;
+}
+
+body.page-inkorg .ix-newmail input {
+    font-size: 16px;
+}
+
+body.page-inkorg .regler-page select {
+    appearance: none;
+    padding-right: 32px;
+    background-image: linear-gradient(45deg, transparent 50%, var(--text-secondary) 50%), linear-gradient(135deg, var(--text-secondary) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+}
+
+body.page-inkorg .ix-newmail .ix-dl {
+    margin-top: 16px;
+}
+
+/* Regler */
+body.page-inkorg .rg-wrap {
+    display: block;
+    margin: 0;
+    border: 0;
+}
+
+body.page-inkorg .regler-page {
+    max-width: none;
+    padding-top: 0;
+}
+
+body.page-inkorg .rg-wrap.apple-app {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+body.page-inkorg .regler-page .crm-title {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+}
+
+body.page-inkorg .regler-page .rg-jump {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+body.page-inkorg .regler-page .rg-jump .tab {
+    min-height: 36px;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+body.page-inkorg .regler-page .rg-jump .tab.is-on {
+    background: var(--bg-raised);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+body.page-inkorg .rg-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--brand);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+body.page-inkorg .rg-lead,
+body.page-inkorg .ink-muted {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+body.page-inkorg .regel-form,
+body.page-inkorg .rc,
+body.page-inkorg .regel {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+}
+
+body.page-inkorg .rc.is-off,
+body.page-inkorg .regel.is-off {
+    opacity: 0.65;
+}
+
+body.page-inkorg .regel-form .ink-plate {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+}
+
+body.page-inkorg .regel-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+body.page-inkorg .regel-form .full,
+body.page-inkorg .regel-form .ink-row {
+    grid-column: 1 / -1;
+}
+
+body.page-inkorg .regel-form h2,
+body.page-inkorg .regel-group {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: left;
+    color: var(--text-primary);
+}
+
+body.page-inkorg .regel-form h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+}
+
+body.page-inkorg .regel-cond {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    align-items: center;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+body.page-inkorg .regel-cond textarea {
+    grid-column: 1 / -1;
+}
+
+body.page-inkorg .regel-check span,
+body.page-inkorg .ink-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: var(--text-primary);
+}
+
+body.page-inkorg .regel-check input {
+    width: 20px;
+    height: 20px;
+}
+
+body.page-inkorg .regler-page .btn {
+    width: auto;
+    min-height: 44px;
+    border-radius: 999px;
+}
+
+body.page-inkorg .regler-page .btn-ghost {
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-primary);
+    -webkit-text-fill-color: var(--text-primary);
+    border: 1px solid var(--border);
+}
+
+body.page-inkorg .rc-t,
+body.page-inkorg .regel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+body.page-inkorg .regel-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+body.page-inkorg .regel-nr {
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+body.page-inkorg .regel-main,
+body.page-inkorg .rc-name {
+    flex: 1;
+    min-width: 160px;
+}
+
+body.page-inkorg .regel-name {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+body.page-inkorg .regel-desc,
+body.page-inkorg .rc-sent {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+body.page-inkorg .rc-sent,
+body.page-inkorg .rc-test {
+    margin-left: 32px;
+}
+
+body.page-inkorg .rc-test {
+    margin-top: 8px;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--bg-page);
+    font-size: 14px;
+}
+
+body.page-inkorg .rc-test a,
+body.page-inkorg .regel-hits a {
+    color: var(--brand);
+}
+
+body.page-inkorg .regel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+body.page-inkorg .rg-tog {
+    width: 44px;
+    min-width: 44px;
+    height: 28px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--brand);
+    position: relative;
+    cursor: pointer;
+    padding: 0;
+}
+
+body.page-inkorg .rg-tog::after {
+    content: "";
+    position: absolute;
+    right: 4px;
+    top: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--text-inverse);
+}
+
+body.page-inkorg .rg-tog.is-off {
+    background: var(--bg-control);
+}
+
+body.page-inkorg .rg-tog.is-off::after {
+    right: auto;
+    left: 4px;
+    background: var(--text-secondary);
+}
+
+body.page-inkorg .rg-bad { color: var(--danger); }
+body.page-inkorg .rg-good { color: var(--success); }
+
+body.page-inkorg .ink-label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: var(--text-inverse);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+body.page-inkorg .regel-hits {
+    margin: 0;
+    padding-left: 18px;
+}
+
+@media (max-width: 1100px) {
+    body.page-inkorg .ix-conv {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    body.page-inkorg .crm-stats.smart-grid {
+        display: flex;
+        flex: 0 0 auto;
+        height: auto;
+        min-height: min-content;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+    }
+
+    body.page-inkorg .crm-stats .smart-tile {
+        flex: 0 0 auto;
+        min-width: 112px;
+    }
+
+    body.page-inkorg .ix-split {
+        display: block;
+    }
+
+    body.page-inkorg .ix:not(.is-open) .ix-conv {
+        display: none;
+    }
+
+    body.page-inkorg .ix-type-menu {
+        position: static;
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    body.page-inkorg .ix.is-open .crm-top,
+    body.page-inkorg .ix.is-open .ix-banner,
+    body.page-inkorg .ix.is-open .ix-folders,
+    body.page-inkorg .ix.is-open .ix-settings,
+    body.page-inkorg .ix.is-open .ix-list {
+        display: none;
+    }
+
+    body.page-inkorg .ix.is-open .ix-back {
+        display: inline-flex;
+    }
+
+    body.page-inkorg .ix-custbtn {
+        display: none;
+    }
+
+    body.page-inkorg .ix-cust,
+    body.page-inkorg .ix-conv.is-nocust .ix-cust {
+        display: block;
+    }
+
+    body.page-inkorg .ix-composer {
+        position: sticky;
+        bottom: 0;
+        z-index: 5;
+        margin: 16px 0 0;
+        border-radius: 18px 18px 0 0;
+        padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    body.page-inkorg .ix-cfoot {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    body.page-inkorg .ix-cfoot .chips,
+    body.page-inkorg .ix-cfoot .ix-btn.is-primary {
+        grid-column: 1 / -1;
+    }
+
+    body.page-inkorg .ix-composer.is-note .ix-cfoot {
+        grid-template-columns: 1fr;
+    }
+
+    body.page-inkorg .regel-form .ink-plate,
+    body.page-inkorg .regel-cond {
+        grid-template-columns: 1fr;
+    }
+
+    body.page-inkorg .rc-sent,
+    body.page-inkorg .rc-test {
+        margin-left: 0;
+    }
+}
+
+/* Avsnittskort på Regler. Ett nytt avsnitt är flow_inkorg_section_open(). */
+body.page-inkorg .rg-sec {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    color: var(--text-primary);
+}
+
+body.page-inkorg .rg-sec.regel-form {
+    padding: 0;
+}
+
+body.page-inkorg .rg-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+body.page-inkorg .rg-sec-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 12px 16px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+body.page-inkorg .rg-sec-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+}
+
+body.page-inkorg .rg-sec-title,
+body.page-inkorg .rg-sec-toggle h2,
+body.page-inkorg .regler-page .rg-sec h2 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 28px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+}
+
+body.page-inkorg .rg-sec-sum {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+body.page-inkorg .rg-chev {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    color: var(--text-secondary);
+    transition: transform 0.15s ease;
+}
+
+body.page-inkorg .rg-sec.is-open .rg-chev {
+    transform: rotate(180deg);
+}
+
+body.page-inkorg .rg-sec-panel {
+    padding: 0 16px 16px;
+}
+
+body.page-inkorg .rg-sec-panel > h2.rg-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+body.page-inkorg .rg-sec-foot {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+body.page-inkorg .rg-save[hidden] {
+    display: none;
+}
+
+body.page-inkorg .rg-save {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--brand);
+    color: var(--text-inverse);
+    -webkit-text-fill-color: var(--text-inverse);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+body.page-inkorg a.rg-save {
+    text-decoration: none;
+}
+
+body.page-inkorg .rg-save:hover {
+    background: var(--brand-hover);
+}
+
+body.page-inkorg .rg-save:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+body.page-inkorg .rg-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    -webkit-text-fill-color: var(--text-primary);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+body.page-inkorg .rg-del {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-left: 8px;
+    padding: 0 8px;
+    border: 0;
+    background: transparent;
+    color: var(--danger);
+    -webkit-text-fill-color: var(--danger);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+body.page-inkorg .regel-name,
+body.page-inkorg .rc-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+body.page-inkorg .regler-page textarea[data-clamp] {
+    field-sizing: fixed;
+    min-height: calc(1.5em * 6 + 24px);
+    max-height: calc(1.5em * 12 + 24px);
+    overflow: auto;
+}
+
+body.page-inkorg .regler-page textarea[data-clamp].is-editing,
+body.page-inkorg .regler-page textarea[data-clamp].is-full {
+    max-height: none;
+    overflow: hidden;
+}
+
+body.page-inkorg .rg-more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    margin-top: 8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--brand);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+body.page-inkorg .rg-split {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+body.page-inkorg .rg-help {
+    margin: 0;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-raised);
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+body.page-inkorg .rg-board {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+body.page-inkorg .rg-board > li,
+body.page-inkorg .regler-page .rg-board .rc,
+body.page-inkorg .regler-page .rg-board .regel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-raised);
+}
+
+@media (min-width: 1024px) {
+    body.page-inkorg .rg-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        align-items: start;
+    }
+
+    body.page-inkorg .rg-grid .rg-sec.is-open {
+        grid-column: 1 / -1;
+    }
+
+    body.page-inkorg .rg-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+        align-items: start;
+    }
+
+    body.page-inkorg .rg-board {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Vyer och etiketter */
+body.page-inkorg-vyer .vyer-page {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+body.page-inkorg-vyer .vyer-page .head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+body.page-inkorg-vyer .vyer-page h1 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    text-align: left;
+    color: var(--text-primary);
+}
+
+body.page-inkorg-vyer .vyer-page h2 {
+    margin: 8px 0 0;
+    font-size: 18px;
+    line-height: 28px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+body.page-inkorg-vyer .vy-back {
+    color: var(--brand);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+body.page-inkorg-vyer .vy-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+body.page-inkorg-vyer .vy {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    flex-wrap: wrap;
+}
+
+body.page-inkorg-vyer .vy-main {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+body.page-inkorg-vyer .vy-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* uppdelning: inkorg-del2.css inkorg-del3.css inkorg-del4.css */

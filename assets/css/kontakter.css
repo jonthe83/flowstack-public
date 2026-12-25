@@ -1,0 +1,458 @@
+/* Kontakter: mini-CRM i Mail-stil (docs/design/kontakter-01.png). Läggs ovanpå paminnelser.css. Tokens, radie 0. */
+html body.page-reminders.page-kontakter .main { --kt-line: var(--col-line) !important; }
+
+/* Sidhuvud: rubrik till vänster, sök och Skapa kontakt till höger */
+html body.page-reminders.page-kontakter .crm-top {
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    flex-wrap: wrap !important;
+    padding: 0 0 14px !important;
+}
+html body.page-reminders.page-kontakter .crm-title { font-size: 21px !important; font-weight: 650 !important; letter-spacing: -0.02em !important; margin: 3px 0 0 !important; }
+html body.page-reminders.page-kontakter .crm-section-tag { font-size: 15px !important; font-weight: 500 !important; color: var(--text-secondary) !important; margin-left: 8px !important; font-variant-numeric: tabular-nums !important; }
+html body.page-reminders.page-kontakter .apple-eyebrow { font-size: 11px !important; font-weight: 600 !important; letter-spacing: 0.06em !important; text-transform: uppercase !important; color: var(--side-muted) !important; margin: 0 !important; }
+html body.page-reminders.page-kontakter .kt-tools { display: flex !important; align-items: center !important; gap: 8px !important; min-width: 0 !important; flex: 1 1 auto !important; justify-content: flex-end !important; }
+html body.page-reminders.page-kontakter .kt-tools .apple-search { flex: 0 1 260px !important; min-width: 0 !important; margin: 0 !important; }
+html body.page-reminders.page-kontakter .kt-tools .apple-search input[type="search"] {
+    height: 34px !important; min-height: 0 !important; padding: 0 28px 0 32px !important; font-size: 13px !important;
+    border: 0 !important; border-radius: 0 !important; background-color: var(--side-on) !important; box-shadow: none !important;
+}
+html body.page-reminders.page-kontakter .crm-add,
+html body.page-reminders.page-kontakter button.chip.chip-primary.crm-add {
+    display: inline-flex !important; align-items: center !important; gap: 6px !important; flex: none !important;
+    height: 34px !important; min-height: 0 !important; padding: 0 14px !important;
+    border-radius: 0 !important; border: 0 !important; background: var(--btn-primary) !important; color: var(--btn-primary-ink) !important;
+    font-size: 13px !important; font-weight: 600 !important;
+}
+html body.page-reminders.page-kontakter .kt-ico { flex: none !important; display: block !important; }
+
+/* Räknarflikar överst i listan */
+html body.page-reminders.page-kontakter .kt-list .crm-stats.smart-grid {
+    display: flex !important; grid-template-columns: none !important; width: 100% !important;
+    border: 0 !important; border-bottom: 1px solid var(--kt-line) !important; border-radius: 0 !important; background: transparent !important; overflow: hidden !important;
+}
+html body.page-reminders.page-kontakter .kt-list .crm-stats .smart-tile {
+    flex: 1 1 0 !important; min-width: 0 !important; min-height: 0 !important; display: flex !important; flex-direction: column !important; align-items: flex-start !important; justify-content: flex-start !important; gap: 1px !important;
+    padding: 7px 12px !important; border: 0 !important; border-right: 1px solid var(--kt-line) !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; text-align: left !important;
+}
+html body.page-reminders.page-kontakter .kt-list .crm-stats .smart-tile:last-child { border-right: 0 !important; }
+html body.page-reminders.page-kontakter .kt-list .crm-stats .smart-tile b { font-size: 14px !important; font-weight: 650 !important; line-height: 1.2 !important; font-variant-numeric: tabular-nums !important; color: var(--text-primary) !important; }
+html body.page-reminders.page-kontakter .kt-list .crm-stats .smart-tile span { font-size: 11px !important; font-weight: 500 !important; color: var(--text-secondary) !important; }
+html body.page-reminders.page-kontakter .kt-list .crm-stats .smart-tile.is-on { background: var(--ice-soft) !important; box-shadow: none !important; border-radius: 0 !important; }
+html body.page-reminders.page-kontakter .kt-list .crm-stats .smart-tile.is-on b,
+html body.page-reminders.page-kontakter .kt-list .crm-stats .smart-tile.is-on span { color: var(--ice) !important; }
+
+/* Listrader: gata grå, namn · ort fet, vald rad isblå */
+html body.page-reminders.page-kontakter .kt-list .apple-list { display: block !important; margin: 0 !important; padding: 0 !important; list-style: none !important; gap: 0 !important; }
+html body.page-reminders.page-kontakter .kt-list .apple-list .item,
+html body.page-reminders.page-kontakter .kt-list .apple-list .item:not(.is-open) {
+    margin: 0 !important; padding: 0 !important; border: 0 !important; border-bottom: 1px solid var(--row-line) !important; border-radius: 0 !important;
+    background: transparent !important; box-shadow: none !important;
+}
+html body.page-reminders.page-kontakter .kt-list .apple-list .item .item-main {
+    display: block !important; padding: 9px 16px 9px 18px !important; color: inherit !important; text-decoration: none !important; min-width: 0 !important;
+}
+html body.page-reminders.page-kontakter .kt-list .apple-list .item .item-shut-addr {
+    margin: 0 !important; font-size: 12px !important; font-weight: 400 !important; line-height: 1.3 !important; color: var(--text-secondary) !important;
+    white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important;
+}
+html body.page-reminders.page-kontakter .kt-list .apple-list .item .item-shut-addr em { font-style: italic !important; font-weight: 400 !important; color: var(--side-muted) !important; }
+html body.page-reminders.page-kontakter .kt-list .apple-list .item .item-shut-name {
+    margin: 1px 0 0 !important; font-size: 14px !important; font-weight: 600 !important; line-height: 1.35 !important; color: var(--text-primary) !important;
+    white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important;
+}
+html body.page-reminders.page-kontakter .kt-list .apple-list .item:hover:not(.is-on) { background: var(--side-on) !important; }
+html body.page-reminders.page-kontakter .kt-list .apple-list .item.is-on,
+html body.page-reminders.page-kontakter .kt-list .apple-list .item.is-on:not(.is-open) { background: var(--row-sel) !important; border-color: var(--row-sel) !important; }
+html body.page-reminders.page-kontakter .kt-list .apple-list .item.is-on .item-shut-addr,
+html body.page-reminders.page-kontakter .kt-list .apple-list .item.is-on .item-shut-addr em,
+html body.page-reminders.page-kontakter .kt-list .apple-list .item.is-on .item-shut-name { color: #fff !important; }
+html body.page-reminders.page-kontakter .kt-list .empty { padding: 16px 18px !important; margin: 0 !important; }
+html body.page-reminders.page-kontakter .kt-list .crm-more { display: block !important; padding: 12px 18px !important; }
+
+/* Detaljpanel */
+html body.page-reminders.page-kontakter .kt-dth { display: flex !important; flex-wrap: wrap !important; align-items: flex-start !important; justify-content: space-between !important; gap: 16px !important; }
+/* Rubriken får plats före knapparna; knapparna hamnar under när smal kolumn. Bryts bara i ord som inte ryms. */
+html body.page-reminders.page-kontakter .kt-dth-text { flex: 1 1 14rem !important; min-width: 0 !important; overflow-wrap: break-word !important; }
+html body.page-reminders.page-kontakter .kt-dth h2.crm-section-title { font-size: 23px !important; font-weight: 600 !important; letter-spacing: -0.02em !important; margin: 0 !important; }
+html body.page-reminders.page-kontakter .kt-sub { margin: 3px 0 0 !important; font-size: 13px !important; color: var(--text-secondary) !important; }
+html body.page-reminders.page-kontakter .kt-reminder-open { margin: 0 !important; flex: none !important; }
+html body.page-reminders.page-kontakter .kt-btn-line {
+    display: inline-flex !important; align-items: center !important; gap: 6px !important; height: 32px !important; padding: 0 12px !important; cursor: pointer !important;
+    border: 1px solid var(--col-line) !important; border-radius: 0 !important; background: var(--bg-page) !important; color: var(--text-primary) !important;
+    font: inherit !important; font-size: 13px !important; font-weight: 550 !important; white-space: nowrap !important;
+}
+html body.page-reminders.page-kontakter .kt-btn-line:hover { background: var(--side-on) !important; }
+
+html body.page-reminders.page-kontakter .kt-detail .kt-form { display: block !important; margin: 0 !important; }
+html body.page-reminders.page-kontakter .kt-detail article.card {
+    margin: 14px 0 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html body.page-reminders.page-kontakter .kt-detail article.card h3.crm-section-title {
+    margin: 0 0 6px !important; font-size: 11px !important; font-weight: 600 !important; letter-spacing: 0.03em !important; color: var(--side-muted) !important;
+}
+html body.page-reminders.page-kontakter .kt-detail article.card h3 .muted { font-size: 11px !important; font-weight: 500 !important; color: var(--side-muted) !important; }
+html body.page-reminders.page-kontakter .kt-card { border: 1px solid var(--col-line) !important; background: var(--bg-page) !important; padding: 4px 14px !important; }
+html body.page-reminders.page-kontakter .kt-card .field,
+html body.page-reminders.page-kontakter .kt-detail .kt-card .field.kt-channel {
+    display: grid !important; grid-template-columns: 150px minmax(0, 1fr) !important; align-items: center !important; gap: 12px !important;
+    min-height: 38px !important; margin: 0 !important; padding: 0 !important; border-bottom: 1px solid var(--row-line) !important;
+}
+html body.page-reminders.page-kontakter .kt-card .field:last-child { border-bottom: 0 !important; }
+html body.page-reminders.page-kontakter .kt-card .field > span:first-child { font-size: 13px !important; color: var(--text-secondary) !important; margin: 0 !important; }
+html body.page-reminders.page-kontakter .kt-card .field input,
+html body.page-reminders.page-kontakter .kt-card .field textarea,
+html body.page-reminders.page-kontakter .kt-detail .kt-card .field.kt-channel input {
+    width: 100% !important; min-width: 0 !important; height: 32px !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important;
+    border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--text-primary) !important; font: inherit !important; font-size: 14px !important; outline: none !important;
+}
+html body.page-reminders.page-kontakter .kt-card .field input:focus-visible,
+html body.page-reminders.page-kontakter .kt-card .field textarea:focus-visible { outline: 2px solid var(--ice) !important; outline-offset: 2px !important; }
+/* Kanaler: länken ligger över fältet och fältet visas som redigerbar rad under */
+html body.page-reminders.page-kontakter .kt-detail .kt-card .field.kt-channel { grid-template-columns: 150px minmax(0, 1fr) !important; grid-auto-flow: row !important; }
+html body.page-reminders.page-kontakter .kt-detail .kt-card .field.kt-channel > span:first-child { grid-row: 1 / span 2 !important; align-self: center !important; }
+html body.page-reminders.page-kontakter .kt-detail .kt-card .field.kt-channel .contact-digits,
+html body.page-reminders.page-kontakter .kt-detail .kt-card .field.kt-channel .contact-mail { min-height: 0 !important; margin: 0 !important; color: var(--ice) !important; font-size: 14px !important; font-weight: 500 !important; text-decoration: none !important; padding-top: 6px !important; }
+html body.page-reminders.page-kontakter .kt-detail .kt-card .field.kt-channel .contact-digits + input,
+html body.page-reminders.page-kontakter .kt-detail .kt-card .field.kt-channel .contact-mail + input { height: 24px !important; font-size: 12px !important; color: var(--text-secondary) !important; }
+html body.page-reminders.page-kontakter .kt-card .pnr { display: flex !important; align-items: center !important; gap: 8px !important; min-width: 0 !important; }
+html body.page-reminders.page-kontakter .kt-card .pnr .btn {
+    width: auto !important; height: 26px !important; min-height: 0 !important; padding: 0 8px !important; border: 1px solid var(--col-line) !important; border-radius: 0 !important;
+    background: transparent !important; color: var(--text-secondary) !important; font-size: 12px !important; font-weight: 400 !important; flex: none !important;
+}
+html body.page-reminders.page-kontakter .kt-card .reminder-create-label { margin: 0 !important; align-self: center !important; font-size: 13px !important; color: var(--text-secondary) !important; }
+html body.page-reminders.page-kontakter .kt-card .omsattning-row,
+html body.page-reminders.page-kontakter .kt-card .kt-omsattning { margin: 0 !important; padding: 8px 0 2px !important; font-size: 20px !important; font-weight: 600 !important; letter-spacing: -0.02em !important; }
+html body.page-reminders.page-kontakter .kt-card .kt-omsattning-split { margin: 0 0 8px !important; font-size: 12.5px !important; color: var(--text-secondary) !important; }
+html body.page-reminders.page-kontakter .kt-g-ovrigt .kt-card .field { display: block !important; }
+html body.page-reminders.page-kontakter .kt-g-ovrigt .kt-card .field > span:first-child { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; }
+html body.page-reminders.page-kontakter .kt-g-ovrigt .kt-card textarea { height: auto !important; min-height: 4.5em !important; padding: 8px 0 !important; font-size: 13px !important; line-height: 1.4 !important; color: var(--text-secondary) !important; resize: vertical !important; }
+html body.page-reminders.page-kontakter .kt-card ul.list { margin: 0 !important; padding: 6px 0 !important; list-style: none !important; font-size: 13px !important; color: var(--text-secondary) !important; }
+html body.page-reminders.page-kontakter .kt-card ul.list li { padding: 3px 0 !important; }
+
+/* Kontaktperson: segment i stället för chips */
+html body.page-reminders.page-kontakter .kt-card .chips { display: inline-flex !important; gap: 0 !important; background: var(--side-on) !important; padding: 3px !important; margin: 0 !important; width: auto !important; }
+html body.page-reminders.page-kontakter .kt-card .chip-opt { margin: 0 !important; min-height: 0 !important; height: auto !important; }
+html body.page-reminders.page-kontakter .kt-card .chip-opt span { display: block !important; min-height: 0 !important; height: auto !important; padding: 4px 10px !important; font-size: 12.5px !important; color: var(--text-secondary) !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; }
+html body.page-reminders.page-kontakter .kt-card .chip-opt input:checked + span { background: var(--bg-page) !important; color: var(--text-primary) !important; font-weight: 600 !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.07) !important; }
+html body.page-reminders.page-kontakter .kt-card .field-group-contact { display: grid !important; grid-template-columns: 150px minmax(0, 1fr) !important; align-items: center !important; gap: 12px !important; min-height: 38px !important; }
+
+html body.page-reminders.page-kontakter .kt-save { display: flex !important; align-items: center !important; gap: 12px !important; margin: 14px 0 0 !important; }
+html body.page-reminders.page-kontakter .kt-save .btn {
+    height: 34px !important; min-height: 0 !important; padding: 0 14px !important; border: 0 !important; border-radius: 0 !important;
+    background: var(--btn-primary) !important; color: var(--btn-primary-ink) !important; font-size: 13px !important; font-weight: 600 !important; width: auto !important;
+}
+
+/* Skrivbord: tre kolumner kant i kant, lista och panel scrollar var för sig */
+@media (min-width: 920px) {
+    html body.page-reminders.page-kontakter .main { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+    html body.page-reminders.page-kontakter .apple-app.crm-app {
+        max-width: none !important; width: 100% !important; gap: 0 !important; padding: 0 !important; height: 100dvh !important; display: flex !important; flex-direction: column !important; overflow: hidden !important;
+    }
+    html body.page-reminders.page-kontakter .crm-top { padding: 22px 28px 14px !important; border-bottom: 1px solid var(--kt-line) !important; flex: none !important; flex-wrap: nowrap !important; margin-bottom: 0 !important; }
+    html body.page-reminders.page-kontakter .kt-split {
+        flex: 1 1 auto !important; min-height: 0 !important; margin: 0 !important; gap: 0 !important; align-items: stretch !important;
+        grid-template-columns: 390px minmax(0, 1fr) !important; grid-template-rows: minmax(0, 1fr) !important;
+    }
+    html body.page-reminders.page-kontakter .kt-list { border-right: 1px solid var(--kt-line) !important; overflow-y: auto !important; min-height: 0 !important; }
+    html body.page-reminders.page-kontakter .kt-detail { position: static !important; max-height: none !important; height: 100% !important; overflow-y: auto !important; padding: 16px 32px 28px !important; }
+    html body.page-reminders.page-kontakter .kt-detail > article.card:only-child { margin: 0 !important; padding: 4px 0 !important; }
+}
+
+/* Mobil: en kolumn, lista eller detalj som helsida */
+@media (max-width: 768px) {
+    html body.page-reminders.page-kontakter .crm-top { align-items: flex-end !important; }
+    html body.page-reminders.page-kontakter .kt-tools { flex: 1 1 100% !important; }
+    html body.page-reminders.page-kontakter .kt-tools .apple-search { flex: 1 1 auto !important; }
+    html body.page-reminders.page-kontakter .kt-card .field,
+    html body.page-reminders.page-kontakter .kt-detail .kt-card .field.kt-channel { grid-template-columns: 132px minmax(0, 1fr) !important; }
+    html body.page-reminders.page-kontakter .kt-dth { flex-wrap: wrap !important; }
+    html body.page-reminders.page-kontakter .kt-btn-line { height: 44px !important; }
+    html body.page-reminders.page-kontakter .kt-card .field input { font-size: 16px !important; }
+}
+html body.page-reminders.page-kontakter .kt-list [hidden],
+html body.page-reminders.page-kontakter .kt-list .crm-more[hidden],
+html body.page-reminders.page-kontakter .kt-list p.empty[hidden] { display: none !important; }
+html body.page-reminders.page-kontakter .kt-card .chips { justify-self: start !important; width: auto !important; flex: none !important; }
+html body.page-reminders.page-kontakter .kt-list .crm-more { font-size: 13px !important; font-weight: 500 !important; background: transparent !important; border: 0 !important; border-radius: 0 !important; color: var(--ice) !important; min-height: 0 !important; }
+html body.page-reminders.page-kontakter .kt-list .crm-stats.smart-grid { margin: 0 !important; }
+html body.page-reminders.page-kontakter .kt-card ul.list li { background: transparent !important; border: 0 !important; border-radius: 0 !important; padding: 3px 0 !important; box-shadow: none !important; }
+@media (max-width: 768px) {
+    html body.page-reminders.page-kontakter .kt-split { margin-top: 0 !important; }
+    html body.page-reminders.page-kontakter .apple-app.crm-app { gap: 12px !important; }
+}
+html body.page-reminders.page-kontakter a.kt-btn-line { text-decoration: none !important; }
+
+/* Relationsväljare på kontaktkortet (kund ≠ 1) */
+.kt-rel-pick{display:inline-block;vertical-align:middle;margin-left:10px}
+.kt-rel-pick>summary{list-style:none}.kt-rel-pick>summary::-webkit-details-marker{display:none}
+.kt-rel-chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:650;padding:3px 8px 3px 10px;border:1px solid var(--border);color:var(--text-secondary);white-space:nowrap;cursor:pointer}
+.kt-rel-chip[data-rel="kund"]{border-color:var(--ice);color:var(--ice);background:var(--ice-soft)}
+.kt-rel-pick[open]{display:block}
+.kt-rel-pick[open] .kt-rel-chev{transform:rotate(180deg)}
+.kt-rel-panel{margin:14px 0 4px;border:1px solid var(--border);padding:12px 14px;max-width:760px}
+.kt-rel-now{display:flex;align-items:center;gap:10px;font-size:13px;margin-bottom:8px}
+.crmrel-rel{font-size:11.5px;font-weight:650;padding:3px 10px;border:1px solid var(--border);white-space:nowrap;color:var(--text-secondary)}
+.crmrel-rel[data-rel="kund"]{color:var(--ice);border-color:var(--ice)}
+.crmrel-why{background:var(--bg-field);padding:8px 12px;font-size:13px}.crmrel-why ul{margin:0;padding-left:18px;color:var(--text-secondary)}
+.crmrel-set{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}.crmrel-set form{margin:0}
+.crmrel-kick{font-size:11px;font-weight:600;letter-spacing:.03em;color:var(--text-subtle);margin-right:4px}
+.crmrel-set-btn{height:30px;padding:0 10px;background:none;border:1px solid var(--border);color:var(--text-primary);font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;border-radius:0}
+.crmrel-set-btn:hover{border-color:var(--ice);color:var(--ice)}
+.kt-rel-note{margin:8px 0 0;font-size:12px;color:var(--text-subtle)}
+
+/* Relation i Kontakter (kund ≠ 1) */
+html body.page-reminders.page-kontakter .kt-rel-tabs {
+    display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 6px !important;
+    margin: 0 !important; padding: 10px 16px !important; border-bottom: 1px solid var(--kt-line) !important;
+}
+html body.page-reminders.page-kontakter .kt-rel-tabs .crmrel-tab {
+    display: inline-flex !important; align-items: center !important; gap: 4px !important; flex: none !important; white-space: nowrap !important;
+    height: 28px !important; padding: 0 9px !important; border: 1px solid var(--col-line) !important; border-radius: 0 !important;
+    background: transparent !important; color: var(--text-secondary) !important; font-size: 12.5px !important; font-weight: 500 !important; text-decoration: none !important;
+}
+html body.page-reminders.page-kontakter .kt-rel-tabs .crmrel-tab:hover:not(.is-on) { background: var(--side-on) !important; }
+html body.page-reminders.page-kontakter .kt-rel-tabs .crmrel-tab b { margin: 0 !important; font-weight: 600 !important; color: var(--text-primary) !important; font-variant-numeric: tabular-nums !important; }
+html body.page-reminders.page-kontakter .kt-rel-tabs .crmrel-tab.is-on { background: var(--ice-soft) !important; border-color: var(--ice) !important; color: var(--ice) !important; }
+html body.page-reminders.page-kontakter .kt-rel-tabs .crmrel-tab.is-on b { color: var(--ice) !important; }
+
+/* Kärnkund: växeln «Visa: Alla ▾» i stället för relationsflikarna */
+html body.page-reminders.page-kontakter .kt-rel-vaxel { margin: 0 !important; padding: 8px 16px !important; border-bottom: 1px solid var(--kt-line) !important; }
+html body.page-reminders.page-kontakter .kt-rel-vaxel > summary { list-style: none !important; display: inline-flex !important; cursor: pointer !important; }
+html body.page-reminders.page-kontakter .kt-rel-vaxel > summary::-webkit-details-marker { display: none !important; }
+html body.page-reminders.page-kontakter .kt-rel-vaxel-list { display: flex !important; flex-wrap: wrap !important; gap: 6px !important; margin-top: 8px !important; }
+html body.page-reminders.page-kontakter .kt-rel-vaxel-list a { display: inline-flex !important; gap: 4px !important; height: 28px !important; align-items: center !important; padding: 0 9px !important; border: 1px solid var(--kt-line) !important; color: var(--text-secondary) !important; font-size: 12.5px !important; text-decoration: none !important; }
+html body.page-reminders.page-kontakter .kt-rel-vaxel-list a.is-on { background: var(--ice-soft) !important; border-color: var(--ice) !important; color: var(--ice) !important; }
+
+/* Listrad med relationschip till höger; gata och namn samlas i .kt-row-text */
+html body.page-reminders.page-kontakter .kt-list .apple-list .item .item-main.has-rel { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 10px !important; }
+html body.page-reminders.page-kontakter .kt-row-text { flex: 1 1 auto !important; min-width: 0 !important; }
+html body.page-reminders.page-kontakter .kt-list .apple-list .item .item-main .kt-row-rel { flex: none !important; font-size: 11px !important; padding: 2px 8px !important; }
+html body.page-reminders.page-kontakter .kt-list .apple-list .item.is-on .kt-row-rel { color: #fff !important; border-color: rgba(255, 255, 255, 0.7) !important; }
+
+/* Sorteringslänk i sidhuvudet, bredvid Raderade */
+html body.page-reminders.page-kontakter .kt-top-sep { color: var(--text-subtle) !important; margin: 0 6px !important; font-size: 12px !important; }
+html body.page-reminders.page-kontakter .crm-top-text .kt-sort { white-space: nowrap !important; font-size: 12px !important; }
+
+/* Mobil: relationsflikarna en rad som scrollar i sidled; sökrutan och Skapa kontakt tar full bredd */
+@media (max-width: 768px) {
+    html body.page-reminders.page-kontakter .kt-rel-tabs { flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 8px 12px !important; }
+    html body.page-reminders.page-kontakter .kt-rel-tabs .crmrel-tab { flex: none !important; white-space: nowrap !important; }
+    html body.page-reminders.page-kontakter .kt-tools { flex-wrap: wrap !important; }
+    html body.page-reminders.page-kontakter .kt-tools .apple-search { flex: 1 1 100% !important; }
+    html body.page-reminders.page-kontakter .crm-add,
+    html body.page-reminders.page-kontakter button.chip.chip-primary.crm-add { flex: 1 1 100% !important; justify-content: center !important; }
+}
+
+/* Helt tom kontaktlista (b6): på skrivbord visas rutan i detaljen, på mobil i listan. */
+@media (min-width: 769px) {
+    .kt-list > [data-kt-first] { display: none; }
+}
+html body.page-reminders.page-kontakter .kt-cond { display: flex; flex-direction: column; gap: 8px; margin: 0 0 12px; }
+html body.page-reminders.page-kontakter .kt-cond-rows { display: flex; flex-direction: column; gap: 6px; }
+html body.page-reminders.page-kontakter .kt-cond-row,
+html body.page-reminders.page-kontakter .kt-cond-join { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0; }
+html body.page-reminders.page-kontakter .kt-cond select,
+html body.page-reminders.page-kontakter .kt-cond input[type="text"] {
+    height: 34px; min-height: 0; margin: 0; border: 1px solid var(--kt-line); border-radius: 0;
+    background: var(--side-on); color: inherit; font-size: 13px; padding: 0 8px;
+}
+html body.page-reminders.page-kontakter .kt-cond input[type="text"] { flex: 1 1 8rem; min-width: 0; }
+html body.page-reminders.page-kontakter .kt-cond-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.kt-lead { margin: 0 0 12px; }
+@media (min-width: 920px) {
+    .kt-lead { margin: 0; padding: 10px 28px 0; }
+}
+
+/* CSV: knapparna Importera och Exportera i sidhuvudet, och importdialogen #kt-csv. Ljust tema. */
+html body.page-reminders.page-kontakter .kt-csv-export { display: inline-flex !important; margin: 0 !important; }
+html body.page-reminders.page-kontakter .kt-csv-wrap { position: relative !important; display: inline-flex !important; }
+html body.page-reminders.page-kontakter .kt-csv-btn {
+    display: inline-flex !important; align-items: center !important; gap: 6px !important; flex: none !important;
+    height: 34px !important; min-height: 0 !important; padding: 0 14px !important; margin: 0 !important;
+    border: 1px solid rgba(26, 31, 39, 0.18) !important; border-radius: 999px !important; background: var(--seg-on) !important;
+    color: var(--text-primary) !important; font: inherit !important; font-size: 13px !important; font-weight: 600 !important; cursor: pointer !important;
+}
+html body.page-reminders.page-kontakter .kt-csv-btn:hover { background: rgba(26, 31, 39, 0.04) !important; }
+html body.page-reminders.page-kontakter .kt-csv-btn-import { background: rgba(10, 102, 194, 0.08) !important; border-color: rgba(10, 102, 194, 0.4) !important; color: var(--ice) !important; }
+html body.page-reminders.page-kontakter .kt-csv-new {
+    position: absolute !important; top: -11px !important; right: -8px !important; font-size: 11px !important; font-weight: 650 !important;
+    color: var(--ice) !important; background: var(--ice-soft) !important; border-radius: 999px !important; padding: 2px 9px !important; white-space: nowrap !important;
+}
+html body.page-reminders.page-kontakter .kt-csv-tip {
+    display: none !important; position: absolute !important; top: 44px !important; right: 0 !important; width: 250px !important;
+    background: var(--btn-primary) !important; color: var(--btn-primary-ink) !important; border-radius: 10px !important; padding: 9px 12px !important;
+    font-size: 12px !important; line-height: 1.4 !important; z-index: 5 !important;
+}
+html body.page-reminders.page-kontakter .kt-csv-wrap:hover .kt-csv-tip,
+html body.page-reminders.page-kontakter .kt-csv-wrap:focus-within .kt-csv-tip { display: block !important; }
+html body.page-reminders.page-kontakter .kt-csv-sr { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; }
+
+html body.page-reminders.page-kontakter dialog.kt-csv-dlg {
+    width: min(680px, calc(100vw - 32px)) !important; max-height: calc(100vh - 32px) !important; margin: auto !important; box-sizing: border-box !important;
+    background: var(--seg-on) !important; color: var(--text-primary) !important; border: 1px solid rgba(26, 31, 39, 0.12) !important; border-radius: 14px !important;
+    box-shadow: 0 6px 24px rgba(26, 31, 39, 0.12) !important; padding: 20px 24px 18px !important; font-size: 14px !important;
+}
+html body.page-reminders.page-kontakter dialog.kt-csv-dlg::backdrop { background: rgba(26, 31, 39, 0.35) !important; }
+html body.page-reminders.page-kontakter .kt-csv-dh { display: flex !important; align-items: center !important; gap: 10px !important; }
+html body.page-reminders.page-kontakter .kt-csv-dh h2 { margin: 0 !important; font-size: 19px !important; font-weight: 650 !important; }
+html body.page-reminders.page-kontakter .kt-csv-dh .kt-csv-new { position: static !important; }
+html body.page-reminders.page-kontakter .kt-csv-x { margin-left: auto !important; border: 0 !important; background: none !important; font-size: 22px !important; color: var(--text-subtle) !important; cursor: pointer !important; }
+html body.page-reminders.page-kontakter .kt-csv-steps {
+    display: flex !important; gap: 22px !important; list-style: none !important; margin: 14px 0 16px !important; padding: 0 0 12px !important;
+    border-bottom: 1px solid rgba(26, 31, 39, 0.1) !important; font-size: 13px !important; color: var(--text-subtle) !important;
+}
+html body.page-reminders.page-kontakter .kt-csv-steps .is-on { color: var(--text-primary) !important; font-weight: 650 !important; }
+html body.page-reminders.page-kontakter .kt-csv-steps .is-done { color: var(--dot-batteri) !important; }
+html body.page-reminders.page-kontakter .kt-csv-drop {
+    display: flex !important; align-items: center !important; justify-content: center !important; min-height: 96px !important; box-sizing: border-box !important;
+    border: 1px dashed rgba(26, 31, 39, 0.25) !important; border-radius: 10px !important; padding: 12px !important; color: var(--text-secondary) !important;
+}
+html body.page-reminders.page-kontakter .kt-csv-file {
+    display: flex !important; align-items: center !important; flex-wrap: wrap !important; gap: 10px !important; padding: 10px 14px !important;
+    border: 1px solid rgba(26, 31, 39, 0.1) !important; border-radius: 10px !important; font-size: 13px !important; color: var(--text-secondary) !important;
+}
+html body.page-reminders.page-kontakter .kt-csv-file b { color: var(--text-primary) !important; }
+html body.page-reminders.page-kontakter .kt-csv-byt { margin: 0 0 0 auto !important; }
+html body.page-reminders.page-kontakter .kt-csv-link { border: 0 !important; background: none !important; padding: 0 !important; font: inherit !important; color: var(--ice) !important; cursor: pointer !important; }
+html body.page-reminders.page-kontakter .kt-csv-table { width: 100% !important; border-collapse: collapse !important; margin: 14px 0 4px !important; font-size: 13.5px !important; }
+html body.page-reminders.page-kontakter .kt-csv-table th {
+    text-align: left !important; font-size: 11px !important; letter-spacing: 0.06em !important; text-transform: uppercase !important;
+    color: var(--text-subtle) !important; font-weight: 700 !important; padding: 4px 8px !important;
+}
+html body.page-reminders.page-kontakter .kt-csv-table td { padding: 7px 8px !important; border-top: 1px solid rgba(26, 31, 39, 0.1) !important; vertical-align: middle !important; }
+html body.page-reminders.page-kontakter .kt-csv-c { font-weight: 600 !important; }
+html body.page-reminders.page-kontakter .kt-csv-ex { color: var(--text-secondary) !important; }
+html body.page-reminders.page-kontakter .kt-csv-sel {
+    min-width: 170px !important; height: 32px !important; border: 1px solid rgba(26, 31, 39, 0.16) !important; border-radius: 8px !important;
+    padding: 0 8px !important; background: var(--seg-on) !important; color: var(--text-primary) !important; font: inherit !important;
+}
+html body.page-reminders.page-kontakter .kt-csv-opts { display: flex !important; flex-direction: column !important; gap: 8px !important; margin: 14px 0 10px !important; font-size: 13.5px !important; }
+html body.page-reminders.page-kontakter .kt-csv-opts label { display: flex !important; align-items: center !important; gap: 8px !important; }
+html body.page-reminders.page-kontakter .kt-csv-opts small { color: var(--text-secondary) !important; font-size: 12px !important; }
+html body.page-reminders.page-kontakter .kt-csv-sum { background: rgba(10, 102, 194, 0.07) !important; border-radius: 10px !important; padding: 10px 14px !important; font-size: 13.5px !important; }
+html body.page-reminders.page-kontakter .kt-csv-sum p { margin: 0 !important; }
+html body.page-reminders.page-kontakter .kt-csv-errs { margin: 8px 0 0 !important; padding-left: 18px !important; color: var(--late) !important; font-size: 12.5px !important; }
+html body.page-reminders.page-kontakter .kt-csv-err { margin: 0 !important; color: var(--late) !important; }
+html body.page-reminders.page-kontakter .kt-csv-df { display: flex !important; align-items: center !important; gap: 10px !important; margin-top: 16px !important; font-size: 13px !important; }
+html body.page-reminders.page-kontakter .kt-csv-df a { color: var(--ice) !important; }
+html body.page-reminders.page-kontakter .kt-csv-sp { flex: 1 !important; }
+html body.page-reminders.page-kontakter .kt-csv-chip {
+    height: 34px !important; padding: 0 16px !important; border: 1px solid rgba(26, 31, 39, 0.18) !important; border-radius: 999px !important;
+    background: var(--seg-on) !important; color: var(--text-primary) !important; font: inherit !important; font-size: 13px !important; cursor: pointer !important;
+}
+html body.page-reminders.page-kontakter .kt-csv-chip-primary { background: var(--btn-primary) !important; color: var(--btn-primary-ink) !important; border-color: var(--btn-primary) !important; }
+html body.page-reminders.page-kontakter .kt-csv-chip:disabled { opacity: 0.45 !important; cursor: default !important; }
+@media (max-width: 768px) {
+    html body.page-reminders.page-kontakter .kt-csv-sel { min-width: 0 !important; width: 100% !important; }
+    html body.page-reminders.page-kontakter .kt-csv-steps { gap: 12px !important; font-size: 12px !important; }
+}
+
+/* Snabbval i listan */
+html body.page-reminders.page-kontakter .kt-sv {
+    display: flex !important; flex-wrap: wrap !important; gap: 6px !important; padding: 8px 16px !important; border-bottom: 1px solid var(--kt-line) !important;
+}
+html body.page-reminders.page-kontakter .kt-sv .chip {
+    height: 28px !important; padding: 0 10px !important; border: 1px solid var(--col-line) !important; border-radius: 0 !important;
+    background: transparent !important; color: var(--text-secondary) !important; font-size: 12.5px !important; font-weight: 500 !important; text-decoration: none !important;
+    display: inline-flex !important; align-items: center !important; gap: 4px !important; white-space: nowrap !important;
+}
+html body.page-reminders.page-kontakter .kt-sv .chip:hover:not(.is-on) { background: var(--side-on) !important; }
+html body.page-reminders.page-kontakter .kt-sv .chip.is-on { background: var(--ice-soft) !important; border-color: var(--ice) !important; color: var(--ice) !important; }
+html body.page-reminders.page-kontakter .kt-sv .chip b { font-weight: 600 !important; }
+html body.page-reminders.page-kontakter .kt-sv-warn { padding: 4px 16px !important; margin: 0 !important; font-size: 12px !important; }
+
+/* «Senast i kontakt» i listraden */
+html body.page-reminders.page-kontakter .kt-senast {
+    margin: 1px 0 0 !important; font-size: 11px !important; font-weight: 400 !important; line-height: 1.3 !important; color: var(--text-secondary) !important;
+}
+html body.page-reminders.page-kontakter .kt-senast.is-red { color: var(--late) !important; }
+html body.page-reminders.page-kontakter .item.is-on .kt-senast,
+html body.page-reminders.page-kontakter .item.is-on .kt-senast.is-red { color: rgba(255, 255, 255, 0.85) !important; }
+
+/* Flikar på kontaktkortet: Uppgifter | Tidslinje */
+html body.page-reminders.page-kontakter .kt-tabs {
+    display: flex !important; gap: 0 !important; margin: 18px 0 0 !important; border-bottom: 1px solid var(--kt-line) !important;
+}
+html body.page-reminders.page-kontakter .kt-tab {
+    padding: 8px 16px !important; border: 0 !important; border-bottom: 2px solid transparent !important; border-radius: 0 !important;
+    background: transparent !important; color: var(--text-secondary) !important; font: inherit !important; font-size: 13px !important; font-weight: 550 !important; cursor: pointer !important;
+}
+html body.page-reminders.page-kontakter .kt-tab:hover { color: var(--text-primary) !important; }
+html body.page-reminders.page-kontakter .kt-tab.is-on { color: var(--ice) !important; border-bottom-color: var(--ice) !important; }
+
+/* Tidslinje */
+html body.page-reminders.page-kontakter .kt-tl-box { padding: 8px 0 !important; }
+html body.page-reminders.page-kontakter .kt-tl-senast { margin: 4px 0 8px !important; font-size: 13px !important; color: var(--text-secondary) !important; }
+html body.page-reminders.page-kontakter .kt-tl-senast.is-red { color: var(--late) !important; }
+html body.page-reminders.page-kontakter .kt-tl-filter {
+    display: flex !important; flex-wrap: wrap !important; gap: 6px !important; margin: 0 0 12px !important;
+}
+html body.page-reminders.page-kontakter .kt-tl-filter .chip {
+    height: 26px !important; padding: 0 9px !important; border: 1px solid var(--col-line) !important; border-radius: 0 !important;
+    background: transparent !important; color: var(--text-secondary) !important; font-size: 12px !important; text-decoration: none !important;
+    display: inline-flex !important; align-items: center !important; cursor: pointer !important;
+}
+html body.page-reminders.page-kontakter .kt-tl-filter .chip:hover:not(.is-on) { background: var(--side-on) !important; }
+html body.page-reminders.page-kontakter .kt-tl-filter .chip.is-on { background: var(--ice-soft) !important; border-color: var(--ice) !important; color: var(--ice) !important; }
+html body.page-reminders.page-kontakter .kt-tl-empty { margin: 12px 0 !important; }
+html body.page-reminders.page-kontakter .kt-tl .kt-tl-row { display: flex !important; justify-content: space-between !important; align-items: baseline !important; gap: 10px !important; }
+html body.page-reminders.page-kontakter .kt-tl .kt-tl-title { font-size: 13.5px !important; font-weight: 550 !important; color: var(--text-primary) !important; text-decoration: none !important; }
+html body.page-reminders.page-kontakter .kt-tl a.kt-tl-title:hover { color: var(--ice) !important; }
+html body.page-reminders.page-kontakter .kt-tl .kt-tl-date { flex: none !important; font-size: 12px !important; color: var(--text-secondary) !important; font-variant-numeric: tabular-nums !important; }
+html body.page-reminders.page-kontakter .kt-tl .kt-tl-sub { margin: 2px 0 0 !important; font-size: 12.5px !important; color: var(--text-secondary) !important; }
+html body.page-reminders.page-kontakter .kt-tl .kt-tl-more { margin: 8px 0 0 18px !important; }
+.kt-tl-dot-mejl { border-color: var(--ice) !important; }
+.kt-tl-dot-pam { border-color: var(--dot-batteri) !important; }
+.kt-tl-dot-affar { border-color: var(--dot-service) !important; }
+.kt-tl-dot-note { border-color: var(--text-secondary) !important; }
+.kt-tl-dot-bok { border-color: var(--dot-sol) !important; }
+.kt-tl-dot-utskick { border-color: var(--dot-elbil) !important; }
+@media (max-width: 768px) {
+    html body.page-reminders.page-kontakter .kt-sv { padding: 8px 12px !important; overflow-x: auto !important; flex-wrap: nowrap !important; scrollbar-width: none; }
+    html body.page-reminders.page-kontakter .kt-sv .chip { flex: none !important; }
+}
+
+/* Daterade anteckningar på kontaktkortet */
+.kt-notes .kt-card{margin-top:10px}
+.kt-notes-compose textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:13.5px;color:var(--text-primary);border:1px solid rgba(26,31,39,.16);border-radius:8px;padding:9px 11px;background:var(--seg-on);resize:vertical}
+.kt-notes-f{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.kt-notes-f .muted{font-size:12px}
+.kt-notes-f .btn{height:34px;min-height:0;padding:0 14px;border:0;border-radius:0;background:var(--btn-primary);color:var(--btn-primary-ink);font-size:13px;font-weight:600;width:auto;flex:0 0 auto}
+.kt-notes-tl{list-style:none;margin:18px 0 2px;padding:0 0 0 18px;position:relative}
+.kt-notes-tl:before{content:'';position:absolute;left:4px;top:8px;bottom:8px;width:1px;background:rgba(26,31,39,.14)}
+.kt-notes-item{position:relative;padding:0 0 16px}
+.kt-notes-item:last-child{padding-bottom:2px}
+.kt-notes-dot{position:absolute;left:-18px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--seg-on);border:2px solid var(--ice);box-sizing:border-box}
+.kt-notes-item:not(:first-child) .kt-notes-dot{border-color:rgba(26,31,39,.35)}
+.kt-notes-meta{display:flex;gap:10px;align-items:baseline;font-size:12px;color:var(--text-secondary)}
+.kt-notes-meta time{font-variant-numeric:tabular-nums}
+.kt-notes-who{font-weight:600;color:var(--text-primary)}
+.kt-notes-text{margin:3px 0 0;font-size:13.5px;line-height:1.45;color:var(--text-primary)}
+.kt-actions{display:flex;gap:16px;padding:8px 0 4px}
+.kt-action{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--seg-on);font-size:11px;font-weight:600}
+.kt-action svg{width:36px;height:36px;padding:8px;border-radius:50%;background:rgba(var(--seg-on-rgb,59,130,246),.1);color:var(--seg-on)}
+.kt-action:hover svg{background:rgba(var(--seg-on-rgb,59,130,246),.18)}
+.kt-read{padding:16px 20px}
+.kt-read-fields{display:grid;grid-template-columns:1fr;gap:0;margin:0}
+.kt-read-row{display:flex;gap:12px;padding:7px 0;border-bottom:1px solid rgba(26,31,39,.08)}
+.kt-read-row:last-child{border-bottom:0}
+.kt-read-row dt{flex:0 0 100px;font-size:12px;color:var(--text-secondary);text-align:right;padding-top:1px}
+.kt-read-row dd{margin:0;font-size:14px;color:var(--text-primary)}
+.kt-read-edit{margin:12px 0 0}
+.kt-form-hidden{display:none}
+.kt-tl-dot-esign{background:var(--dot-esign)}
+/* Interna anteckningar kopplade till kontakten (src/notes/NotesLinks.php), bara kund */
+.kt-team-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.kt-team-new{min-height:36px;padding:0 4px;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--ice);cursor:pointer}
+.kt-team-new:hover{text-decoration:underline}
+.kt-team-list{list-style:none;margin:8px 0 0;padding:0}
+.kt-team-list li+li{border-top:1px solid var(--row-line)}
+.kt-team-list a{display:grid;gap:3px;padding:10px 4px;text-decoration:none;color:var(--text-primary)}
+.kt-team-list a:hover{background:var(--row-hover)}
+.kt-team-list b{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.kt-team-list span{font-size:13px;line-height:1.4;overflow-wrap:anywhere;color:var(--text-secondary)}
+.kt-team-list small{font-size:12px;color:var(--text-secondary)}
+@media (max-width:760px){.kt-team-new{min-height:44px}}

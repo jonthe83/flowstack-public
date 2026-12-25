@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Flow uppdateras</title>
+<style>
+.fs-only{display:none}
+html.fs body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F7F9FB;color:#1A1F27;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:center}
+html.fs .fs-only{display:block}
+html.fs main{padding:24px}
+html.fs #t{margin:24px 0 8px;font-size:1.25rem;line-height:1.4}
+html.fs .count{margin:0;font-size:2.5rem;font-weight:600;color:#2F7FBF;font-variant-numeric:tabular-nums}
+html.fs svg{width:180px;height:auto;overflow:visible}
+html.fs .bot{animation:hop .8s ease-in-out infinite;transform-origin:100px 230px}
+html.fs .armL{animation:armL .8s ease-in-out infinite;transform-origin:52px 128px}
+html.fs .armR{animation:armR .8s ease-in-out infinite;transform-origin:148px 128px}
+html.fs .head{animation:tilt 1.6s ease-in-out infinite;transform-origin:100px 100px}
+html.fs .eye{animation:blink 3s infinite;transform-origin:center;transform-box:fill-box}
+html.fs .shadow{animation:sh .8s ease-in-out infinite;transform-origin:100px 238px}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes armL{0%,100%{transform:rotate(30deg)}50%{transform:rotate(-70deg)}}
+@keyframes armR{0%,100%{transform:rotate(-70deg)}50%{transform:rotate(30deg)}}
+@keyframes tilt{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes sh{0%,100%{transform:scaleX(1);opacity:.18}50%{transform:scaleX(.8);opacity:.1}}
+@media (prefers-reduced-motion:reduce){html.fs *{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="fs-only" aria-hidden="true">
+<svg viewBox="0 0 200 250" role="img" focusable="false">
+<ellipse class="shadow" cx="100" cy="240" rx="52" ry="7" fill="#1A1F27"/>
+<g class="bot">
+<line x1="100" y1="34" x2="100" y2="52" stroke="#1A1F27" stroke-width="4" stroke-linecap="round"/>
+<circle cx="100" cy="30" r="7" fill="#2F7FBF"/>
+<rect x="62" y="150" width="76" height="62" rx="16" fill="#fff" stroke="#1A1F27" stroke-width="4"/>
+<circle cx="100" cy="181" r="9" fill="#2F7FBF"/>
+<rect x="72" y="208" width="20" height="22" rx="6" fill="#1A1F27"/>
+<rect x="108" y="208" width="20" height="22" rx="6" fill="#1A1F27"/>
+<g class="armL"><rect x="40" y="124" width="14" height="54" rx="7" fill="#2F7FBF" transform="rotate(8 47 128)"/></g>
+<g class="armR"><rect x="146" y="124" width="14" height="54" rx="7" fill="#2F7FBF" transform="rotate(-8 153 128)"/></g>
+<g class="head">
+<rect x="50" y="52" width="100" height="84" rx="24" fill="#fff" stroke="#1A1F27" stroke-width="4"/>
+<ellipse class="eye" cx="78" cy="92" rx="9" ry="11" fill="#2F7FBF"/>
+<ellipse class="eye" cx="122" cy="92" rx="9" ry="11" fill="#2F7FBF"/>
+<path d="M82 114 Q100 128 118 114" fill="none" stroke="#1A1F27" stroke-width="4" stroke-linecap="round"/>
+</g>
+</g>
+</svg>
+</div>
+<div id="t">Flow uppdateras, försök igen om en minut.</div>
+<div class="count fs-only" id="n">60</div>
+</main>
+<script>
+(function () {
+  if (!/(^|\.)flowstack\.se$/i.test(location.hostname)) return;
+  document.documentElement.className = 'fs';
+  var n = 60, el = document.getElementById('n');
+  setInterval(function () {
+    n -= 1;
+    if (n <= 0) { el.textContent = '0'; location.reload(); return; }
+    el.textContent = String(n);
+  }, 1000);
+})();
+</script>
+</body>
+</html>

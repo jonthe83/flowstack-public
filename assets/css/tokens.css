@@ -1,0 +1,93 @@
+/* Flowstack designtokens (docs/design.md). Laddas efter tokens-apple-dark.css och före app.css.
+   Ljust läge är standard; mörkt är ett val (klassen theme-dark på <html>). Färgvariablerna bor i tokens-apple-dark.css. */
+:root {
+    --font: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --text-body: 14px;
+    --ls-body: -0.005em;
+
+    /* Accent: isblå, används sparsamt */
+    --ice: #2f7fbf;
+    --ice-soft: #e6f0f8;
+    --ice-ink: #ffffff;
+
+    /* Sidopanel */
+    --side-w: 240px;
+    --side-bg: #eef0f3;
+    --side-line: #e1e3e8;
+    --side-on: rgba(20, 30, 45, 0.08);
+    --side-muted: #959ca6;
+    --side-text: #1a1f27;
+    --side-text-2: #737b86;
+    --col-line: #ececf0;
+    --row-line: #f1f2f4;
+    --seg-bg: rgba(20, 30, 45, 0.055);
+    --seg-on: #ffffff;
+    --btn-primary: #1a1f27;
+    --btn-primary-ink: #ffffff;
+    --warn-ink: #9a5c0c;
+    --warn-bg: rgba(232, 160, 60, 0.14);
+    --late: #c2410c;
+    --late-bg: #fdece0;
+    --row-sel: var(--ice);
+    --row-hover: rgba(20, 30, 45, 0.035);
+    --row-hover-2: rgba(20, 30, 45, 0.045);
+    --row-hover-3: rgba(20, 30, 45, 0.04);
+    --check-line: #c4c9d0;
+    --warn-icon: #b45309;
+
+    /* Raka hörn överallt. Runda är bara avatarer och olästa-prickar. */
+    --radius-btn: 0;
+    --radius-card: 0;
+    --radius-lg: 0;
+
+    /* Produktprickar */
+    --dot-sol: #d9a441;
+    --dot-batteri: #4f9d7a;
+    --dot-elbil: #5b8def;
+    --dot-service: #9b8bb4;
+    --dot-esign: #9333ea;
+
+    --tabbar-h: 56px;
+    /* Extra rader ovanpå flikraden i mobilens bottenrad. Är 0: favoritraden är dold på mobil (app.css). */
+    --tabbar-extra: 0px;
+    /* Höjd som bottenraden täcker (alla rader + kantlinje + iPhone-streck). Fast bottenelement på mobil lyfts med den. */
+    --tabbar-clear: calc(var(--tabbar-h) + var(--tabbar-extra) + 1px + env(safe-area-inset-bottom));
+    --nav-height: 0px;
+}
+
+:root.theme-dark {
+    --ice: #6fb1e6;
+    --ice-soft: rgba(111, 177, 230, 0.16);
+    --ice-ink: #0b0c0e;
+    --side-bg: #101216;
+    --side-line: rgba(238, 240, 243, 0.10);
+    --side-on: rgba(238, 240, 243, 0.10);
+    --side-muted: #6d7684;
+    --side-text: #eef0f3;
+    --side-text-2: #9aa3b2;
+    --col-line: rgba(238, 240, 243, 0.10);
+    --row-line: rgba(238, 240, 243, 0.06);
+    --seg-bg: rgba(238, 240, 243, 0.07);
+    --seg-on: #22252c;
+    --btn-primary: #eef0f3;
+    --btn-primary-ink: #0b0c0e;
+    --warn-ink: #e0b25c;
+    --warn-bg: rgba(232, 160, 60, 0.16);
+    --late: #f0885a;
+    --late-bg: rgba(240, 136, 90, 0.14);
+    --row-sel: #2b6a9c;
+    --row-hover: rgba(238, 240, 243, 0.05);
+    --row-hover-2: rgba(238, 240, 243, 0.07);
+    --row-hover-3: rgba(238, 240, 243, 0.06);
+    --check-line: rgba(238, 240, 243, 0.38);
+    --warn-icon: #e0a45a;
+}
+
+/* Design 2/4 rättning 1: den kritiska inline-CSS:en i layout.php sätter ljus bakgrund på header.chrome (starkare än .chrome).
+   Sidopanelen följer variabeln i båda teman. */
+@media (min-width: 920px) {
+    html body header.chrome {
+        background: var(--side-bg);
+        border-right-color: var(--side-line);
+    }
+}

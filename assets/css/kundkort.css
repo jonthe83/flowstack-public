@@ -1,0 +1,395 @@
+/* Gemensamt kundblock i kundkortet (src/kundkort.php). Laddas av Inkorg och Påminnelser.
+   Mått och typografi följer docs/design.md, «Kundkort». Bara tokens. */
+.kk {
+    font-size: 13.5px;
+    line-height: 1.35;
+    color: var(--text-primary);
+}
+
+.kk-h {
+    margin: 12px 0 5px;
+    color: var(--text-subtle);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+.kk > .kk-sec:first-child > .kk-h {
+    margin-top: 4px;
+}
+
+.kk-kv {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 3px 0;
+}
+
+.kk-kv .k {
+    flex: 0 0 auto;
+    color: var(--text-secondary);
+}
+
+.kk-kv .v {
+    min-width: 0;
+    font-weight: 500;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.kk-kv a,
+.kk-contact a {
+    color: var(--ice);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.kk-empty,
+.kk-note {
+    margin: 4px 0;
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    line-height: 1.45;
+}
+
+.kk-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 0;
+    border-top: 1px solid var(--row-line);
+    color: inherit;
+    text-decoration: none;
+}
+
+.kk-block > .kk-row:first-child {
+    border-top: 0;
+}
+
+.kk-row:hover {
+    background: var(--row-hover);
+}
+
+.kk-row-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.kk-row-title,
+.kk-row-meta {
+    display: block;
+}
+
+.kk-row-title {
+    font-size: 13.5px;
+    font-weight: 550;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.kk-row-meta {
+    margin-top: 2px;
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    line-height: 1.35;
+}
+
+.kk-chev {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    color: var(--text-subtle);
+}
+
+.kk-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 4px;
+    border-radius: 50%;
+    vertical-align: 1px;
+    background: var(--text-subtle);
+}
+
+.kk-dot[data-prod="sol"] { background: var(--dot-sol); }
+.kk-dot[data-prod="batteri"] { background: var(--dot-batteri); }
+.kk-dot[data-prod="elbilsladdare"] { background: var(--dot-elbil); }
+
+.kk-hist {
+    margin-top: 10px;
+    border-top: 1px solid var(--col-line);
+}
+
+.kk-hist > summary {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 0 0;
+    color: var(--text-secondary);
+    font-size: 13.5px;
+    font-weight: 500;
+    list-style: none;
+    cursor: pointer;
+}
+
+.kk-hist > summary::-webkit-details-marker {
+    display: none;
+}
+
+.kk-hist-chev {
+    width: 12px;
+    height: 12px;
+    transition: transform 0.15s ease;
+}
+
+.kk-hist[open] .kk-hist-chev {
+    transform: rotate(180deg);
+}
+
+/* Modulens egen topp (Inkorg: Typ, Produkt, Offert) ovanför det gemensamma blocket */
+.kk-mod-top {
+    margin-bottom: 2px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--col-line);
+}
+
+/* Rubrik när kundkortet ligger under Visa mer på mobil (Påminnelser) */
+.kk-mhead {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0 10px;
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--col-line);
+    color: var(--ice);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.kk-mhead svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Kundkortet i Påminnelser (src/kundkort.php). Verktygen (taggar, ansvarig, boka tid, radera: .item-more-tools) ligger
+   i .item-more-panel bakom Visa mer på både dator och mobil. Dator: .item-more-kk är dolt, blocket ligger i lagret (.pam-side).
+   Mobil (under 920 px): .item-more-kk visas i samma panel, under verktygen, när Visa mer är utfälld (docs/design.md). */
+html body.page-reminders .item-more-kk {
+    display: none;
+}
+
+@media (max-width: 919px) {
+    html body.page-reminders .apple-list .item.is-open .item-foot .item-more-tools {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        margin-bottom: 4px;
+    }
+
+    html body.page-reminders .apple-list .item.is-open .item-foot:has(.item-tags-toggle[aria-expanded="true"]) .item-more-kk {
+        display: block;
+        width: 100%;
+        padding-bottom: 8px;
+    }
+
+    html body.page-reminders .item-tags-toggle[aria-expanded="true"] .item-tags-caret {
+        transform: rotate(180deg);
+    }
+}
+
+/* Skapa ny, sektionsrubriker och offertknappar enligt skissen (KOM-98).
+   Inkorgen lägger kortet i .ix-cust, och inkorg.css laddas efter detta ark:
+   .ix-cust h3 är 20 px, .ix-lowsec h3 14 px, .ix-cust a är var(--brand) och
+   .btn / .ix-btn.is-primary är fullbreda blå knappar. Selektorerna här måste
+   därför vinna på specificitet, inte på filordning. */
+
+.kk-create {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 2px 0 4px;
+}
+
+html body .kk h3.kk-h,
+html body.page-inkorg .ix-cust .kk h3.kk-h,
+html body.page-inkorg #ix.ix-nd #ix-cust .kk h3.kk-h,
+html body.page-reminders .kk h3.kk-h,
+html body.page-inkorg .ix-cust .kk-mod-top .ix-field > span:not(.ix-saved),
+html body.page-inkorg #ix.ix-nd #ix-cust .kk-mod-top .ix-field > span:not(.ix-saved),
+html body.page-inkorg .ix-cust .kk-mod-top .ix-lowsec > h3,
+html body.page-inkorg #ix.ix-nd #ix-cust .kk-mod-top .ix-lowsec > h3 {
+    margin: 12px 0 5px;
+    color: var(--text-subtle);
+    -webkit-text-fill-color: var(--text-subtle);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    line-height: 1.3;
+    text-transform: uppercase;
+    text-align: left;
+}
+
+html body .kk > .kk-sec:first-child > .kk-h,
+html body.page-inkorg .ix-cust .kk > .kk-sec:first-child > .kk-h,
+html body.page-inkorg #ix.ix-nd #ix-cust .kk > .kk-sec:first-child > .kk-h {
+    margin-top: 4px;
+}
+
+html body.page-inkorg .ix-cust .kk-mod-top .ix-field:first-child > span:not(.ix-saved),
+html body.page-inkorg #ix.ix-nd #ix-cust .kk-mod-top .ix-field:first-child > span:not(.ix-saved) {
+    margin-top: 4px;
+}
+
+html body .kk-create .kk-create-btn,
+html body.page-inkorg .ix-cust .kk-create .kk-create-btn,
+html body.page-inkorg .ix-cust .kk-create a.kk-create-btn,
+html body.page-inkorg #ix.ix-nd #ix-cust .kk-create a.kk-create-btn,
+html body.page-inkorg #ix.ix-nd #ix-cust .kk-create button.kk-create-btn,
+html body.page-reminders .kk-create .kk-create-btn,
+html body.page-reminders .kk-create a.kk-create-btn,
+html body.page-reminders .kk-create button.kk-create-btn,
+html body.page-inkorg .ix-cust .kk-mod-top .ix-lowacts .ix-btn,
+html body.page-inkorg .ix-cust .kk-mod-top .ix-lowacts .ix-btn.is-primary,
+html body.page-inkorg #ix.ix-nd #ix-cust .kk-mod-top .ix-lowacts .ix-btn,
+html body.page-inkorg #ix.ix-nd #ix-cust .kk-mod-top .ix-lowacts .ix-btn.is-primary,
+html body.page-inkorg #ix.ix-nd #ix-cust .kk-mod-top .ix-lowacts .ix-btn:disabled,
+html body.page-inkorg #ix.ix-nd #ix-cust .kk-mod-top .ix-lowacts .ix-btn.is-primary:disabled {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: 28px;
+    margin: 0;
+    padding: 0 9px;
+    border: 1px solid var(--col-line);
+    border-radius: 0;
+    background: var(--bg-page, #fff);
+    color: var(--text-primary);
+    -webkit-text-fill-color: var(--text-primary);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: none;
+    text-decoration: none;
+    text-align: center;
+    white-space: nowrap;
+    overflow: visible;
+    box-shadow: none;
+    opacity: 1;
+    cursor: pointer;
+}
+
+html body .kk-create .kk-create-btn:hover,
+html body.page-inkorg .ix-cust .kk-create .kk-create-btn:hover,
+html body.page-inkorg #ix.ix-nd #ix-cust .kk-create .kk-create-btn:hover,
+html body.page-reminders .kk-create .kk-create-btn:hover,
+html body.page-inkorg .ix-cust .kk-mod-top .ix-lowacts .ix-btn:hover,
+html body.page-inkorg .ix-cust .kk-mod-top .ix-lowacts .ix-btn.is-primary:hover,
+html body.page-inkorg #ix.ix-nd #ix-cust .kk-mod-top .ix-lowacts .ix-btn:hover,
+html body.page-inkorg #ix.ix-nd #ix-cust .kk-mod-top .ix-lowacts .ix-btn.is-primary:hover {
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    -webkit-text-fill-color: var(--text-primary);
+    border-color: var(--col-line);
+}
+
+html body .kk-create .kk-create-btn:disabled,
+html body .kk-create .kk-create-btn[disabled],
+html body.page-inkorg .ix-cust .kk-create .kk-create-btn:disabled,
+html body.page-inkorg #ix.ix-nd #ix-cust .kk-create .kk-create-btn:disabled,
+html body.page-reminders .kk-create .kk-create-btn:disabled,
+html body.page-inkorg .ix-cust .kk-mod-top .ix-lowacts .ix-btn:disabled,
+html body.page-inkorg .ix-cust .kk-mod-top .ix-lowacts .ix-btn.is-primary:disabled,
+html body.page-inkorg #ix.ix-nd #ix-cust .kk-mod-top .ix-lowacts .ix-btn:disabled,
+html body.page-inkorg #ix.ix-nd #ix-cust .kk-mod-top .ix-lowacts .ix-btn.is-primary:disabled {
+    background: var(--bg-page, #fff);
+    color: var(--text-secondary);
+    -webkit-text-fill-color: var(--text-secondary);
+    border-color: var(--col-line);
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+html body.page-inkorg .ix-cust .kk-mod-top .ix-lowacts,
+html body.page-inkorg #ix.ix-nd #ix-cust .kk-mod-top .ix-lowacts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+}
+
+html body.page-inkorg .ix-cust .kk-mod-top .ix-lowacts > form,
+html body.page-inkorg #ix.ix-nd #ix-cust .kk-mod-top .ix-lowacts > form {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+    margin: 0;
+}
+
+html body.page-inkorg .ix-cust .kk-mod-top .ix-lowsec,
+html body.page-inkorg #ix.ix-nd #ix-cust .kk-mod-top .ix-lowsec:first-child {
+    padding-top: 0;
+    border-top: 0;
+    gap: 0;
+}
+
+html body.page-inkorg .ix-cust .kk-mod-top .ix-field,
+html body.page-inkorg #ix.ix-nd #ix-cust .kk-mod-top .ix-field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+}
+
+html body.page-inkorg .ix-cust .kk-mod-top select,
+html body.page-inkorg #ix.ix-nd #ix-cust .kk-mod-top select {
+    box-sizing: border-box;
+    width: 100%;
+    height: 32px;
+    min-height: 0;
+    margin: 0;
+    padding: 0 10px;
+    border: 1px solid var(--col-line);
+    border-radius: 0;
+    background: var(--bg-page, #fff);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+}
+
+html body.page-inkorg .ix-cust .kk-mod-top .ix-hint,
+html body.page-inkorg #ix.ix-nd #ix-cust .kk-mod-top .ix-hint {
+    margin: 6px 0 4px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+/* Mobil: «Skapa ny»-länkarna är tryckbara (44 px). Samma specificitet som reglerna ovan, därför sist. */
+@media (max-width: 768px) {
+    html body .kk-create .kk-create-btn,
+    html body.page-inkorg .ix-cust .kk-create a.kk-create-btn,
+    html body.page-inkorg #ix.ix-nd #ix-cust .kk-create a.kk-create-btn,
+    html body.page-inkorg #ix.ix-nd #ix-cust .kk-create button.kk-create-btn,
+    html body.page-reminders .kk-create a.kk-create-btn,
+    html body.page-reminders .kk-create button.kk-create-btn {
+        height: auto;
+        min-height: 44px;
+        padding: 0 12px;
+    }
+}

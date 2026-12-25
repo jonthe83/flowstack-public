@@ -1,0 +1,104 @@
+:root {
+    /* Orchid facit — keep app variable names, orchid values */
+    color-scheme: dark;
+    --bg-page: #0b0c0e;
+    --bg-subtle: #13151a; /* surface */
+    --bg-glass: rgba(11, 12, 14, 0.90);
+    --bg-raised: #1b1e26;
+    --bg-panel: #16181d;
+    --bg-field: #0f1115;
+    --bg-control: #22252c;
+    --bg-control-hover: #2a2e36;
+    --bg-card-tint: rgba(143, 208, 194, 0.12);
+    --text-primary: #eef0f3;
+    --text-secondary: #9aa3b2;
+    --text-subtle: #6d7684;
+    --text-inverse: #0b0c0e; /* text on accent */
+    --brand: #8fd0c2;
+    --brand-hover: #a8ddd2;
+    --border: rgba(238, 240, 243, 0.10);
+    --border-strong: rgba(238, 240, 243, 0.18);
+    --success: #7dcc9a;
+    --danger: #e57373;
+    --warning: #d7c48a;
+    --status-open: var(--brand);
+    --status-open-ink: var(--text-inverse);
+    --status-park: #e6c15a;
+    --status-park-ink: #1c1404;
+    --status-closed: #7b8492;
+    --status-closed-ink: #ffffff;
+    --channel-sms: #6ea8ff;
+    --channel-chat: #e0a15a;
+    --channel-call: #62d08a;
+    --job-laddbox: #b7d3f5;
+    --job-sol: #8fd0c2;
+    --job-batteri: #c9b8e8;
+    --job-service: #e6d3a8;
+    --radius-btn: 8px;
+    --radius-card: 12px;
+    --radius-lg: 18px;
+    --tap: 44px;
+    --nav-height: 56px;
+    --blur: 8px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --font: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    --text-body: 16px;
+    --container: 72rem;
+    /* Foto-överlägg (kvitto, bilagor): alltid mörka, samma värden i båda teman. */
+    --media-bg: #0b0b0d;
+    --media-ink: #ffffff;
+    --media-muted: #a9acb5;
+    --media-scrim: rgba(0, 0, 0, .55);
+    --media-scrim-strong: rgba(0, 0, 0, .65);
+}
+
+/* Ljust läge är standard (flow_theme_class() ger theme-light utan kaka). Värdena följer docs/design.md.
+   Samma variabelnamn som mörkt, så appens övriga CSS följer med. Klassen sätts på <html>
+   av flow_theme_class() (cookie flow_theme) och av temaknappen i layoutens flow_theme_boot_html(). */
+:root.theme-light {
+    color-scheme: light;
+    --bg-page: #ffffff;
+    --bg-subtle: #f5f7f9;
+    --bg-glass: rgba(255, 255, 255, 0.94);
+    --bg-raised: #eef0f3;
+    --bg-panel: #ffffff;
+    --bg-field: #ffffff;
+    --bg-control: #eef0f3;
+    --bg-control-hover: #e1e4e8;
+    --bg-card-tint: rgba(47, 127, 191, 0.10);
+    --text-primary: #1a1f27;
+    --text-secondary: #737b86;
+    --text-subtle: #959ca6;
+    --text-inverse: #ffffff;
+    --brand: #2f7fbf;
+    --brand-hover: #276aa0;
+    --border: #e3e6ea;
+    --border-strong: #cdd2d9;
+    --success: #1f8f4e;
+    --danger: #c2410c;
+    --warning: #9a5c0c;
+    --status-open: var(--brand);
+    --status-open-ink: var(--text-inverse);
+    --status-park: #e8b423;
+    --status-park-ink: #1c1404;
+    --status-closed: #6e7786;
+    --status-closed-ink: #ffffff;
+    --channel-sms: #2563eb;
+    --channel-chat: #a25a13;
+    --channel-call: #157f3f;
+    --job-laddbox: #5b8def;
+    --job-sol: #d9a441;
+    --job-batteri: #4f9d7a;
+    --job-service: #9b8bb4;
+    /* Foto-överlägg (kvitto, bilagor): alltid mörka, samma värden i båda teman. */
+    --media-bg: #0b0b0d;
+    --media-ink: #ffffff;
+    --media-muted: #a9acb5;
+    --media-scrim: rgba(0, 0, 0, .55);
+    --media-scrim-strong: rgba(0, 0, 0, .65);
+}

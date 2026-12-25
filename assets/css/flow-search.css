@@ -1,0 +1,10 @@
+/* Gemensamt för Sök i Kalender, Påminnelser, Ordrar och Kontakter: omfångslänkar, snabblista, steg 2 och steg 3. */
+.flow-scope-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.flow-quick-box { position: relative; }
+.flow-quick { list-style: none; margin: 4px 0 0; padding: 4px 0; border-radius: 10px; background: var(--orchid-surface-2, rgba(127,127,127,.12)); }
+.flow-quick li { padding: 6px 12px; }
+.flow-quick-sub { opacity: .7; font-size: 13px; }
+.flow-quick-all { border: 0; background: none; padding: 0; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; }
+.flow-step3-box { margin: 12px 0; }
+.flow-step3-contact, .flow-step3-other { padding: 6px 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.flow-step3-tag { font-size: 12px; opacity: .75; padding: 2px 8px; border-radius: 999px; background: var(--orchid-surface-2, rgba(127,127,127,.12)); }

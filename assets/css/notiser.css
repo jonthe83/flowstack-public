@@ -1,0 +1,1880 @@
+/* Notiser till slutkund. Mint, Inter och 18-radie kommer från temats tokens. */
+
+body.page-notiser {
+    font-family: var(--font);
+}
+
+body.page-notiser .main {
+    max-width: 72rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 20px 16px 48px;
+}
+
+body.page-notiser .notis-page {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+body.page-notiser .crm-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+body.page-notiser .apple-eyebrow {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+}
+
+body.page-notiser h1.crm-title {
+    margin: 4px 0 0;
+    font-family: var(--font);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+}
+
+body.page-notiser .notis-lead {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+body.page-notiser .notis-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+body.page-notiser .notis-section {
+    margin: 0;
+    font-family: var(--font);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+body.page-notiser .notis-offer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+body.page-notiser .notis-offer form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+body.page-notiser button.chip {
+    font-family: var(--font);
+    cursor: pointer;
+}
+
+body.page-notiser .notis-table-wrap {
+    overflow-x: auto;
+}
+
+body.page-notiser .notis-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+body.page-notiser .notis-table th,
+body.page-notiser .notis-table td {
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+body.page-notiser .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+body.page-notiser .chip.chip-primary,
+body.page-notiser .chip.is-on {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: var(--text-inverse);
+}
+
+body.page-notiser .notis-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+body.page-notiser .notis-card[hidden],
+body.page-notiser .notis-notiser[hidden],
+body.page-notiser .notis-offer[hidden],
+body.page-notiser .notis-empty[hidden],
+body.page-notiser [data-notis-pane][hidden] {
+    display: none !important;
+}
+
+body.page-notiser .notis-card {
+    position: relative;
+    display: block;
+    border-radius: 18px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    padding: 12px 16px;
+    color: var(--text-primary);
+}
+
+body.page-notiser .notis-switch {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    z-index: 1;
+    margin: 0;
+}
+
+body.page-notiser .notis-toggle {
+    min-width: 64px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+body.page-notiser .notis-toggle.is-on {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: var(--text-inverse);
+}
+
+body.page-notiser .notis-fold summary {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-right: 84px;
+    cursor: pointer;
+    list-style: none;
+}
+
+body.page-notiser .notis-fold summary::-webkit-details-marker {
+    display: none;
+}
+
+body.page-notiser .notis-name {
+    font-family: var(--font);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+body.page-notiser .notis-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+body.page-notiser .notis-line .chip {
+    min-height: 28px;
+    padding: 0 10px;
+    font-size: 13px;
+    pointer-events: none;
+}
+
+body.page-notiser .notis-used,
+body.page-notiser .notis-why {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+body.page-notiser .notis-why {
+    color: var(--danger);
+}
+
+body.page-notiser .notis-more {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+body.page-notiser .notis-sender {
+    margin: 0;
+    font-size: 15px;
+}
+
+body.page-notiser .notis-sender span,
+body.page-notiser .notis-body-label {
+    display: block;
+    margin: 0 0 4px;
+    font-size: 12px;
+    color: var(--text-subtle);
+}
+
+body.page-notiser .notis-status {
+    flex: 0 0 auto;
+    min-height: 28px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+body.page-notiser .notis-status.is-aktiv {
+    background: color-mix(in srgb, var(--success) 22%, transparent);
+    color: var(--success);
+}
+
+body.page-notiser .notis-status.is-av {
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+}
+
+body.page-notiser .notis-status.is-problem {
+    background: color-mix(in srgb, var(--danger) 18%, transparent);
+    color: var(--danger);
+}
+
+body.page-notiser .notis-problem {
+    margin: 0;
+    color: var(--danger);
+    font-weight: 500;
+}
+
+body.page-notiser .notis-trigger,
+body.page-notiser .notis-source {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+body.page-notiser .notis-files {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+body.page-notiser .notis-files li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 18px;
+    background: var(--bg-subtle);
+}
+
+body.page-notiser .notis-files a {
+    color: var(--brand);
+    font-weight: 500;
+}
+
+body.page-notiser .notis-files small {
+    color: var(--text-subtle);
+}
+
+body.page-notiser .notis-body pre {
+    margin: 8px 0 0;
+    padding: 12px;
+    border-radius: 18px;
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+body.page-notiser .notis-audit {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+body.page-notiser .notis-edit,
+body.page-notiser .notis-restore {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+}
+
+body.page-notiser .notis-edit label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+body.page-notiser .notis-edit textarea {
+    width: 100%;
+    min-height: 160px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+body.page-notiser .notis-empty {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+@media (max-width: 720px) {
+    body.page-notiser .main {
+        padding: 16px 12px 32px;
+    }
+
+    body.page-notiser .crm-top {
+        align-items: flex-start;
+    }
+
+    body.page-notiser h1.crm-title {
+        font-size: 24px;
+    }
+
+    body.page-notiser .notis-card {
+        padding: 12px;
+    }
+
+    body.page-notiser .notis-switch {
+        top: 8px;
+        right: 8px;
+    }
+
+    body.page-notiser .notis-fold summary {
+        padding-right: 76px;
+    }
+
+    body.page-notiser .notis-name {
+        font-size: 16px;
+    }
+
+    body.page-notiser .notis-line {
+        gap: 6px;
+    }
+
+    body.page-notiser .chip {
+        min-height: 44px;
+    }
+
+    body.page-notiser .notis-line .chip {
+        min-height: 32px;
+    }
+}
+
+/* Utskick: översikt, vecka och nyhetsbrev. */
+
+body.page-notiser .utsk-nav,
+body.page-notiser .utsk-sub,
+body.page-notiser .utsk-cal-nav,
+body.page-notiser .utsk-meta-actions,
+body.page-notiser .utsk-block-ops {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+body.page-notiser .utsk-nav {
+    gap: 22px;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+}
+
+body.page-notiser .utsk-tab {
+    flex: none;
+    padding: 0 0 10px;
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    color: var(--text-secondary);
+    font-size: 13.5px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+body.page-notiser .utsk-tab.is-on {
+    color: var(--text-primary);
+    font-weight: 650;
+    border-bottom-color: var(--brand);
+}
+
+body.page-notiser .utsk-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    border-top: 1px solid var(--border);
+}
+
+body.page-notiser .utsk-cats {
+    padding: 18px 24px 22px 0;
+    border-right: 1px solid var(--border);
+    min-width: 0;
+}
+
+body.page-notiser .utsk-cal {
+    padding: 18px 0 22px 24px;
+    min-width: 0;
+}
+
+body.page-notiser .utsk-colh {
+    margin: 0 0 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+}
+
+body.page-notiser .utsk-clist,
+body.page-notiser .utsk-week {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+}
+
+body.page-notiser .utsk-crow {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 14px;
+    border-top: 1px solid var(--border);
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+body.page-notiser .utsk-crow:first-child { border-top: 0; }
+
+body.page-notiser .utsk-cico {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    flex: none;
+    background: color-mix(in srgb, var(--brand) 12%, var(--bg-panel));
+    color: var(--brand);
+}
+
+body.page-notiser .utsk-ctex {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+body.page-notiser .utsk-ctex b { font-size: 14px; font-weight: 650; }
+
+body.page-notiser .utsk-ctex small {
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--text-secondary);
+}
+
+body.page-notiser .utsk-cstat {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    padding-top: 2px;
+    font-size: 13px;
+}
+
+body.page-notiser .utsk-cstat em {
+    font-style: normal;
+    font-weight: 560;
+    color: var(--brand);
+}
+
+body.page-notiser .utsk-pill { font-weight: 600; color: var(--text-secondary); }
+body.page-notiser .utsk-pill.is-on { color: var(--brand); }
+body.page-notiser .utsk-num { color: var(--text-primary); font-variant-numeric: tabular-nums; }
+
+body.page-notiser .utsk-cal {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+body.page-notiser .utsk-cal-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+}
+
+body.page-notiser .utsk-cal-head h2,
+body.page-notiser .utsk-cal-head p {
+    margin: 0;
+}
+
+body.page-notiser .utsk-cal-head { gap: 8px 12px; }
+
+body.page-notiser .utsk-cal-head h2 {
+    font-size: 16px;
+    font-weight: 560;
+}
+
+body.page-notiser .utsk-cal-head p {
+    color: var(--text-secondary);
+}
+
+body.page-notiser .utsk-cal-head p { white-space: nowrap; font-size: 13px; }
+body.page-notiser .utsk-cal-nav { margin-left: auto; gap: 6px; }
+body.page-notiser .utsk-cal-nav .chip { min-height: 32px; padding: 0 12px; font-size: 13px; border-radius: 0; }
+
+body.page-notiser .utsk-day {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 56px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--border);
+}
+
+body.page-notiser .utsk-day:first-child { border-top: 0; }
+
+body.page-notiser .utsk-today {
+    background: color-mix(in srgb, var(--brand) 8%, var(--bg-panel));
+    box-shadow: inset 3px 0 0 var(--brand);
+}
+
+body.page-notiser .utsk-day-lab {
+    flex: none;
+    width: 64px;
+}
+
+body.page-notiser .utsk-day-name {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+}
+
+body.page-notiser .utsk-today .utsk-day-name,
+body.page-notiser .utsk-day-lab em {
+    color: var(--brand);
+}
+
+body.page-notiser .utsk-day-lab em {
+    display: block;
+    font-style: normal;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+body.page-notiser .utsk-day-date {
+    display: block;
+    font-weight: 560;
+    font-size: 13px;
+}
+
+body.page-notiser .utsk-day ul {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+body.page-notiser .utsk-day li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+body.page-notiser .utsk-day li i {
+    flex: none;
+    font-style: normal;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    background: color-mix(in srgb, var(--brand) 12%, var(--bg-panel));
+    color: var(--brand);
+}
+
+body.page-notiser .utsk-day a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 13.5px;
+}
+
+body.page-notiser .utsk-day-empty {
+    margin: 0;
+    color: var(--text-subtle);
+    font-size: 13px;
+}
+
+body.page-notiser .utsk-foot {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+@media (max-width: 899px) {
+    body.page-notiser .utsk-split { grid-template-columns: minmax(0, 1fr); }
+    body.page-notiser .utsk-cats { padding: 18px 0; border-right: 0; border-bottom: 1px solid var(--border); }
+    body.page-notiser .utsk-cal { padding: 18px 0; }
+    body.page-notiser .utsk-cal-nav { margin-left: 0; }
+}
+
+body.page-notiser .utsk-panel,
+body.page-notiser .utsk-meta,
+body.page-notiser .utsk-block,
+body.page-notiser .utsk-campaign {
+    padding: 14px;
+    border-radius: 16px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+}
+
+body.page-notiser .utsk-create,
+body.page-notiser .utsk-meta,
+body.page-notiser .utsk-block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+body.page-notiser .utsk-create label,
+body.page-notiser .utsk-meta label,
+body.page-notiser .utsk-block label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+body.page-notiser .utsk-create input,
+body.page-notiser .utsk-meta input,
+body.page-notiser .utsk-block input,
+body.page-notiser .utsk-block textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-field);
+    color: var(--text-primary);
+    font: inherit;
+}
+
+body.page-notiser .utsk-campaigns,
+body.page-notiser .utsk-groups {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+body.page-notiser .utsk-campaign {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    gap: 10px;
+    align-items: center;
+}
+
+body.page-notiser .utsk-campaign a {
+    color: var(--text-primary);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+body.page-notiser .utsk-campaign a span,
+body.page-notiser .utsk-when,
+body.page-notiser .utsk-groups span {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+body.page-notiser .utsk-status {
+    font-size: 13px;
+    font-weight: 560;
+    color: var(--brand);
+}
+
+body.page-notiser .utsk-send[disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+body.page-notiser .utsk-editor {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+}
+
+body.page-notiser .utsk-palette {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: sticky;
+    top: 12px;
+}
+
+body.page-notiser .utsk-palette p {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+}
+
+body.page-notiser .utsk-palette .btn,
+body.page-notiser .utsk-send,
+body.page-notiser .utsk-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.page-notiser .utsk-meta-actions .btn,
+body.page-notiser .utsk-block-ops .btn,
+body.page-notiser .utsk-create .btn,
+body.page-notiser .utsk-delete .btn,
+body.page-notiser .utsk-block > .btn {
+    width: auto;
+}
+
+body.page-notiser .utsk-canvas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 18px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+}
+
+body.page-notiser .utsk-block-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: center;
+    font-weight: 560;
+}
+
+body.page-notiser .utsk-divider {
+    border: 0;
+    border-top: 1px solid var(--border-strong);
+    margin: 8px 0;
+}
+
+body.page-notiser .utsk-sheet {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px 20px 32px;
+    border-radius: 18px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+body.page-notiser .utsk-sheet-subject {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 560;
+}
+
+body.page-notiser .utsk-sheet-text {
+    line-height: 1.5;
+}
+
+body.page-notiser .utsk-sheet-img,
+body.page-notiser .utsk-sheet-ph {
+    width: 100%;
+    border-radius: 12px;
+}
+
+body.page-notiser .utsk-sheet-ph {
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-field);
+    color: var(--text-secondary);
+}
+
+body.page-notiser .utsk-sheet-btn {
+    align-self: flex-start;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: var(--text-inverse);
+    text-decoration: none;
+    font-weight: 560;
+}
+
+body.page-notiser .utsk-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+body.page-notiser .utsk-stat {
+    min-height: 88px;
+    padding: 12px;
+    border-radius: 16px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+}
+
+body.page-notiser .utsk-stat b {
+    font-size: 28px;
+    font-weight: 520;
+}
+
+body.page-notiser .utsk-stat span,
+body.page-notiser .utsk-groups li {
+    color: var(--text-secondary);
+}
+
+body.page-notiser .utsk-groups li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+}
+
+body.page-notiser .utsk-groups strong {
+    color: var(--text-primary);
+}
+
+body.page-notiser .utsk-back {
+    margin: 0;
+}
+
+body.page-notiser .utsk-delete {
+    margin-top: 8px;
+}
+
+@media (max-width: 800px) {
+    body.page-notiser .utsk-stats,
+    body.page-notiser .utsk-editor {
+        grid-template-columns: 1fr;
+    }
+
+    body.page-notiser .utsk-palette {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    body.page-notiser .utsk-palette p {
+        width: 100%;
+    }
+
+    body.page-notiser .utsk-campaign {
+        grid-template-columns: 1fr;
+    }
+
+    body.page-notiser .utsk-groups li {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    body.page-notiser .chip,
+    body.page-notiser .utsk-palette .btn,
+    body.page-notiser .utsk-send {
+        min-height: 44px;
+    }
+}
+
+body.page-notiser tr.mall-rad {
+    cursor: pointer;
+}
+
+body.page-notiser tr.mall-rad a {
+    color: inherit;
+    font-weight: 600;
+}
+
+body.page-notiser .mall-vy {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+body.page-notiser .mall-vy form {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+body.page-notiser .mall-falt {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 500;
+}
+
+body.page-notiser .mall-falt input[type="text"],
+body.page-notiser .mall-falt textarea,
+body.page-notiser .mall-fil input[type="file"] {
+    width: 100%;
+    max-width: 40rem;
+    box-sizing: border-box;
+    font: inherit;
+}
+
+body.page-notiser .mall-falt textarea {
+    min-height: 220px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--bg);
+    color: var(--text-primary);
+}
+
+body.page-notiser .mall-kund {
+    max-width: 40rem;
+    margin-top: 8px;
+    padding: 12px;
+    border-radius: 18px;
+    background: #ececec;
+    color: #5c5c5c;
+}
+
+body.page-notiser .mall-kund-rubrik {
+    margin: 0 0 8px;
+    font-weight: 600;
+}
+
+body.page-notiser .mall-forhands {
+    overflow-x: hidden;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--bg-panel);
+}
+
+body.page-notiser .mall-fil,
+body.page-notiser .mall-hist li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+body.page-notiser .mall-hist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+body.page-notiser .mall-oppna {
+    font-weight: 600;
+}
+
+body.page-notiser .mall-kryss {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+}
+
+@media (max-width: 720px) {
+    body.page-notiser .mall-fil,
+    body.page-notiser .mall-hist li,
+    body.page-notiser .mall-vy form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body.page-notiser .mall-falt input[type="text"],
+    body.page-notiser .mall-falt textarea,
+    body.page-notiser .mall-fil input[type="file"] {
+        max-width: none;
+    }
+
+    body.page-notiser .mall-vy .btn,
+    body.page-notiser .mall-fil .btn,
+    body.page-notiser .mall-hist .btn {
+        width: 100%;
+        min-height: 44px;
+    }
+}
+
+body.page-notiser .utsk-sheet.is-mobile {
+    max-width: 390px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+body.page-notiser .utsk-preheader,
+body.page-notiser .utsk-foot {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+body.page-notiser .utsk-check {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
+}
+
+body.page-notiser .utsk-check input[type="checkbox"],
+body.page-notiser .utsk-meta .utsk-check input[type="checkbox"] {
+    position: static;
+    opacity: 1;
+    min-height: 0;
+    flex: none;
+    margin: 0;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    cursor: pointer;
+}
+
+body.page-notiser .utsk-check,
+body.page-notiser .utsk-meta label.utsk-check {
+    cursor: pointer;
+    flex-direction: row;
+}
+
+body.page-notiser .utsk-row-actions,
+body.page-notiser .utsk-dns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+body.page-notiser .utsk-dns {
+    flex-direction: column;
+    align-items: stretch;
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+}
+
+body.page-notiser .utsk-dns li {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+}
+
+body.page-notiser .utsk-dns li.is-ok {
+    box-shadow: inset 3px 0 0 var(--brand);
+}
+
+body.page-notiser .utsk-dns li.is-bad {
+    box-shadow: inset 3px 0 0 var(--warning);
+}
+
+body.page-notiser .btn.btn-primary {
+    background: #0A84FF;
+    color: #FFFFFF;
+    border: 0;
+    border-radius: 6px;
+    min-height: 44px;
+    padding: 12px 20px;
+    font-weight: 600;
+}
+
+body.page-notiser .btn.btn-primary:hover {
+    background: #409CFF;
+    color: #FFFFFF;
+}
+
+body.page-notiser .btn.btn-secondary {
+    min-height: 44px;
+    background: var(--bg-glass);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    font-weight: 600;
+    backdrop-filter: blur(20px);
+}
+
+body.page-notiser .btn.btn-secondary:hover {
+    background: var(--bg-glass);
+    color: var(--text-primary);
+    border-color: var(--border);
+}
+
+body.page-notiser [data-view="avprenumeration"] label.pref-check {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    color: var(--text-primary);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+body.page-notiser [data-view="avprenumeration"] label.pref-check input[type="checkbox"] {
+    appearance: auto;
+    -webkit-appearance: checkbox;
+    position: static;
+    opacity: 1;
+    pointer-events: auto;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    max-width: 44px;
+    flex: 0 0 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    box-shadow: none;
+    accent-color: #0A84FF;
+    cursor: pointer;
+}
+
+body.page-notiser .utsk-meta input,
+body.page-notiser .utsk-meta select,
+body.page-notiser .utsk-meta textarea,
+body.page-notiser .utsk-meta .btn,
+body.page-notiser .utsk-row-actions .btn,
+body.page-notiser .utsk-dns .btn,
+body.page-notiser .utsk-suppress .btn {
+    min-height: 44px;
+}
+
+body.page-notiser .utsk-suppress li {
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+body.page-notiser .utsk-suppress strong {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+body.page-notiser .utsk-suppress form {
+    margin: 0;
+}
+
+@media (max-width: 800px) {
+    body.page-notiser .utsk-meta .btn,
+    body.page-notiser .utsk-row-actions .btn,
+    body.page-notiser .utsk-sub .chip {
+        min-height: 44px;
+    }
+}
+
+body.page-notiser [data-view="leverantor"] + section,
+body.page-notiser [data-provider],
+body.page-notiser [data-view="testmail"],
+body.page-notiser [data-view="dns-expected"] {
+    margin-top: 12px;
+}
+
+body.page-notiser .utsk-meta select {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-field);
+    color: var(--text-primary);
+    font: inherit;
+}
+
+body.page-notiser .utsk-key,
+body.page-notiser .utsk-secret,
+body.page-notiser .utsk-url {
+    margin: 0;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--bg-field);
+    border: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+body.page-notiser .utsk-secret,
+body.page-notiser .utsk-url {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+}
+
+body.page-notiser [data-view="leverantor"] > .utsk-meta,
+body.page-notiser [data-provider] > .utsk-meta {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    border-radius: 0;
+}
+
+body.page-notiser [data-provider] > form + .notis-lead,
+body.page-notiser [data-view="dns-expected"] > form + .notis-lead {
+    margin-top: 12px;
+}
+
+body.page-notiser [data-view="dns-expected"] .utsk-dns li p,
+body.page-notiser [data-view="dns-expected"] .utsk-dns li span {
+    overflow-wrap: anywhere;
+}
+
+body.page-notiser [data-view="dns-expected"] .utsk-dns-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 4px;
+}
+
+body.page-notiser [data-view="leverantor"] .btn,
+body.page-notiser [data-provider] .btn,
+body.page-notiser [data-view="testmail"] .btn,
+body.page-notiser [data-view="dns-expected"] .btn {
+    min-height: 44px;
+}
+
+@media (max-width: 800px) {
+    body.page-notiser [data-view="leverantor"] .btn,
+    body.page-notiser [data-provider] .btn,
+    body.page-notiser [data-view="testmail"] .btn,
+    body.page-notiser [data-view="dns-expected"] .btn {
+        width: 100%;
+    }
+}
+
+/* Design: Utskick Påminnelser, förslag A. Gäller bara Påminnelse-panelen (.notis-notiser). Offertmallarna behåller sin stil. Tokens, radie 0, inga skuggor. */
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 12px 0 14px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-stat {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    text-decoration: none;
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-stat b {
+    margin-right: 4px;
+    font-size: 12.5px;
+    font-weight: 650;
+    color: var(--text-primary);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-stat.is-on b {
+    color: var(--ice);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-stat.is-warn b {
+    color: var(--warn-ink);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 12px;
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-search {
+    display: flex;
+    flex: 0 1 420px;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    height: 36px;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-panel);
+    color: var(--text-secondary);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-search:focus-within {
+    border-color: var(--ice);
+    box-shadow: 0 0 0 3px rgba(47, 127, 191, 0.14);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-search svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 auto;
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-search input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 13.5px;
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-search input::placeholder {
+    color: var(--text-subtle);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-seg {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    background: var(--seg-bg);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-seg :is(a, button) {
+    min-height: 0;
+    padding: 5px 12px;
+    border: 0;
+    background: none;
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-seg :is(a, button).is-on {
+    background: var(--bg-panel);
+    color: var(--text-primary);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-seg :is(a, button) i {
+    margin-left: 6px;
+    font-style: normal;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-subtle);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-seg :is(a, button).is-on i {
+    color: var(--ice);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-res {
+    margin-left: auto;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-res b {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-list {
+    gap: 0;
+    border: 1px solid var(--col-line);
+    background: var(--bg-panel);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-card {
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--row-line);
+    border-radius: 0;
+    background: transparent;
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-card:last-child {
+    border-bottom: 0;
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-card.is-off .notis-row {
+    opacity: 0.6;
+}
+
+/* Växeln ligger mitt på namnraden (46 px), oavsett om varningsraden finns. */
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-switch {
+    top: 0;
+    right: 16px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-toggle,
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-toggle:hover {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 18px;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--text-subtle);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Växeln: rak låda, knoppen är en vit ruta (ingen skugga). */
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-toggle::before {
+    content: "";
+    display: block;
+    flex: 0 0 auto;
+    width: 32px;
+    height: 18px;
+    background:
+        linear-gradient(var(--bg-panel), var(--bg-panel)) no-repeat 2px 2px / 14px 14px,
+        color-mix(in srgb, var(--text-subtle) 45%, transparent);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-toggle.is-on {
+    color: var(--ice);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-toggle.is-on::before {
+    background:
+        linear-gradient(var(--bg-panel), var(--bg-panel)) no-repeat 16px 2px / 14px 14px,
+        var(--ice);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-fold summary.notis-row {
+    display: grid;
+    grid-template-columns: 8px minmax(160px, 1.5fr) 72px minmax(0, 1.1fr) 64px 170px;
+    grid-template-rows: 46px auto;
+    align-items: center;
+    column-gap: 14px;
+    min-height: 46px;
+    padding: 0 64px 0 16px;
+    cursor: pointer;
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-fold summary.notis-row:hover {
+    background: var(--row-hover);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-meta {
+    display: contents;
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-subtle);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-dot.is-sol { background: var(--dot-sol); }
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-dot.is-batteri { background: var(--dot-batteri); }
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-dot.is-elbil { background: var(--dot-elbil); }
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-dot.is-service { background: var(--dot-service); }
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-name {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-card.is-off .notis-name {
+    color: var(--text-secondary);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-kan {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-kan svg {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 auto;
+    color: var(--text-subtle);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-tags {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 5px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-tag {
+    display: inline-block;
+    flex: 0 0 auto;
+    height: 19px;
+    padding: 0 7px;
+    background: var(--bg-control);
+    color: var(--text-secondary);
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 19px;
+    white-space: nowrap;
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-status {
+    justify-self: start;
+    min-height: 0;
+    padding: 1px 8px;
+    border-radius: 0;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-status.is-aktiv {
+    background: color-mix(in srgb, var(--success) 14%, transparent);
+    color: var(--success);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-status.is-av {
+    background: var(--bg-control);
+    color: var(--text-secondary);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-status.is-problem {
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-when {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-when .notis-used {
+    font-size: 12.5px;
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-why {
+    grid-column: 2 / -1;
+    padding: 0 0 10px;
+    margin-top: -4px;
+    font-size: 12px;
+    color: var(--warn-ink);
+}
+
+body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-more {
+    margin: 0;
+    padding: 12px 16px 16px;
+    border-top: 1px solid var(--row-line);
+}
+
+@media (max-width: 720px) {
+    body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-bar {
+        gap: 10px;
+    }
+
+    body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-search {
+        flex: 1 1 100%;
+    }
+
+    body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-res {
+        margin-left: 0;
+    }
+
+    /* Två rader: namn med växel, sedan resten. */
+    body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-fold summary.notis-row {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 12px;
+        min-height: 0;
+        padding: 12px 56px 12px 14px;
+    }
+
+    body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-name {
+        flex: 1 1 0;
+    }
+
+    body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-meta {
+        display: flex;
+        flex: 1 1 100%;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 12px;
+        min-width: 0;
+    }
+
+    body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-tags {
+        flex-wrap: wrap;
+        overflow: visible;
+    }
+
+    body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-why {
+        flex: 1 1 100%;
+        padding: 0;
+    }
+
+    body.page-notiser :is(.notis-notiser, .notis-mallar, .notis-offer) .notis-switch {
+        top: 12px;
+        right: 12px;
+        height: 18px;
+    }
+}
+
+/* Design: Utskick Offerter. Samma ram som Påminnelser (ovan). Knappar är 34 px, raka hörn och aldrig helbreda. */
+
+body.page-notiser .notis-offer-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 10px 16px;
+    border: 1px solid var(--col-line);
+    background: var(--bg-panel);
+}
+
+body.page-notiser .notis-offer-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+body.page-notiser .notis-offer-status .notis-lead {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+}
+
+body.page-notiser .notis-offer-status .notis-status.is-aktiv,
+body.page-notiser .notis-offer-status .notis-status.is-av {
+    font-size: 11px;
+}
+
+body.page-notiser .notis-banner {
+    margin: 0;
+    padding: 2px 0 2px 10px;
+    border-left: 2px solid var(--ice);
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+body.page-notiser .notis-banner.is-warn {
+    border-left-color: var(--warn-ink);
+    color: var(--warn-ink);
+}
+
+body.page-notiser .notis-btns,
+body.page-notiser .notis-offer-acts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin: 0;
+}
+
+body.page-notiser .notis-btns form,
+body.page-notiser .notis-offer-acts,
+body.page-notiser .notis-offer-status form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin: 0;
+}
+
+body.page-notiser .notis-btns .btn,
+body.page-notiser .notis-offer-status .btn,
+body.page-notiser .notis-offer-acts .btn {
+    width: auto;
+    height: 34px;
+    min-height: 34px;
+    padding: 0 16px;
+    border-radius: 0;
+    font-size: 13.5px;
+    font-weight: 550;
+    white-space: nowrap;
+}
+
+body.page-notiser .notis-btns .btn-ghost,
+body.page-notiser .notis-offer-status .btn-ghost {
+    border: 1px solid var(--border);
+    background: var(--bg-panel);
+    color: var(--text-primary);
+}
+
+body.page-notiser .notis-btns .btn-ghost:hover,
+body.page-notiser .notis-offer-status .btn-ghost:hover {
+    background: var(--row-hover);
+}
+
+body.page-notiser .notis-offer-acts .btn-dark,
+body.page-notiser .notis-offer-acts .btn-dark:hover {
+    border: 1px solid transparent;
+    background: var(--btn-primary);
+    color: var(--btn-primary-ink);
+}
+
+body.page-notiser .notis-days {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+body.page-notiser .notis-days input {
+    width: 76px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 0;
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 13.5px;
+}
+
+body.page-notiser .notis-offer .notis-table {
+    border: 1px solid var(--col-line);
+    border-radius: 0;
+    background: var(--bg-panel);
+}
+
+body.page-notiser .notis-offer .notis-table th,
+body.page-notiser .notis-offer .notis-table td {
+    padding: 0 12px;
+    height: 46px;
+    border-bottom: 1px solid var(--row-line);
+    font-size: 13.5px;
+    color: var(--text-primary);
+    vertical-align: middle;
+}
+
+body.page-notiser .notis-offer .notis-table th {
+    height: 34px;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-bottom: 1px solid var(--col-line);
+    background: var(--bg-subtle);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+body.page-notiser .notis-offer .notis-table tr:last-child td {
+    border-bottom: 0;
+}
+
+body.page-notiser .notis-offer .notis-table td:first-child a {
+    color: var(--text-primary);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+body.page-notiser .notis-offer .notis-table td:first-child a:hover {
+    text-decoration: underline;
+}
+
+body.page-notiser .notis-offer .notis-table tr[data-href]:hover td {
+    background: var(--row-hover);
+    cursor: pointer;
+}
+
+body.page-notiser .notis-offer .notis-status.is-ice {
+    background: var(--ice-soft);
+    color: var(--ice);
+}
+
+/* Luft mellan rubrik, ingress och verktygsrad. Segmentet bryts i stället för att gå utanför skärmen. */
+body.page-notiser .notis-mallar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+body.page-notiser .notis-offer .notis-seg {
+    flex-wrap: wrap;
+    max-width: 100%;
+}

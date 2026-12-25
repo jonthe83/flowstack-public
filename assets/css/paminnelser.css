@@ -1,0 +1,1670 @@
+/* Orchid Påminnelser — tokens and layout copied from
+   https://orchid-blue-flora-slate.grok.me/paminnelser
+   (styles-C_QoqymS.css + paminnelser-CyOmz1-t.js). */
+
+/* Orchid-namnen pekar på de delade temavariablerna så att både mörkt och
+   ljust läge slår igenom här (värdena är identiska med mörka temat). */
+html body.page-reminders {
+    --orchid-bg: var(--bg-page);
+    --orchid-surface: var(--bg-subtle);
+    --orchid-raised: var(--bg-raised);
+    --orchid-fg: var(--text-primary);
+    --orchid-muted: var(--text-secondary);
+    --orchid-subtle: var(--text-subtle);
+    --orchid-border: var(--border);
+    --orchid-border-strong: var(--border-strong);
+    --orchid-accent: var(--brand);
+    --orchid-accent-fg: var(--text-inverse);
+    --orchid-ok: var(--success);
+    --orchid-ok-fg: var(--text-inverse);
+    --orchid-sms: var(--channel-sms);
+    --orchid-chat: var(--channel-chat);
+    --orchid-call: var(--channel-call);
+    --orchid-radius-sm: 8px;
+    --orchid-radius-md: 12px;
+    --orchid-radius-lg: 18px;
+    font-family: var(--font);
+    background: var(--orchid-bg);
+    color: var(--orchid-fg);
+    -webkit-font-smoothing: antialiased;
+}
+
+html body.page-reminders .main {
+    max-width: var(--container);
+    margin-left: auto;
+    margin-right: auto;
+    padding: 20px var(--pad) 32px;
+}
+
+html body.page-reminders .apple-app.crm-app {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 0;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0;
+    grid-template-columns: none !important;
+}
+
+html body.page-reminders [hidden] {
+    display: none !important;
+}
+
+/* Chrome (JE-badge, bolagsväljare, flikar, temaknapp) stylas bara i app.css
+   så att alla undersidor får exakt samma toppmeny. */
+
+/* —— Page header —— */
+html body.page-reminders .crm-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+html body.page-reminders .apple-eyebrow {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+    color: var(--orchid-subtle);
+}
+
+html body.page-reminders .crm-title {
+    margin: 4px 0 0;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: var(--orchid-fg);
+}
+
+html body.page-reminders .crm-add,
+html body.page-reminders button.crm-add,
+html body.page-reminders .chip.chip-primary.crm-add {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    min-height: 44px !important;
+    height: 44px !important;
+    padding: 0 16px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: var(--orchid-accent) !important;
+    color: var(--orchid-accent-fg) !important;
+    -webkit-text-fill-color: var(--orchid-accent-fg) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0;
+}
+
+html body.page-reminders .crm-add:hover {
+    opacity: 0.9;
+}
+
+html body.page-reminders .crm-add-ico {
+    display: none;
+    width: 16px;
+    height: 16px;
+}
+
+/* —— Counter strip (MUST be full width = same as search) ——
+   Earlier builds kept shrinking this to a tiny segment control.
+   These rules win over every app.css reminder override. */
+html body.page-reminders .crm-app > .crm-stats,
+html body.page-reminders .crm-stats.smart-grid,
+html body.page-reminders .smart-grid.crm-stats,
+html body.page-reminders .crm-stats {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-auto-flow: unset !important;
+    gap: 0 !important;
+    column-gap: 0 !important;
+    row-gap: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+    box-sizing: border-box !important;
+    align-self: stretch !important;
+    flex: none !important;
+    float: none !important;
+    margin: 0 0 16px !important;
+    padding: 4px !important;
+    border: 1px solid var(--orchid-border) !important;
+    border-radius: 18px !important;
+    background: var(--orchid-surface) !important;
+    overflow: hidden !important;
+}
+
+html body.page-reminders .crm-stats .smart-tile,
+html body.page-reminders .crm-stats .smart-wide,
+html body.page-reminders .crm-stats .smart-tile.is-today,
+html body.page-reminders .crm-stats .smart-tile.is-on,
+html body.page-reminders .crm-stats a.smart-tile {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    min-height: 44px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 4px 8px !important;
+    border: 0 !important;
+    border-right: 0 !important;
+    border-radius: 12px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-align: center !important;
+    color: var(--orchid-muted) !important;
+    text-decoration: none !important;
+}
+
+html body.page-reminders .crm-stats .smart-tile i,
+html body.page-reminders .crm-stats .smart-wide i {
+    display: none !important;
+}
+
+html body.page-reminders .crm-stats .smart-tile b,
+html body.page-reminders .crm-stats .smart-wide b {
+    display: block !important;
+    position: static !important;
+    margin: 0 !important;
+    font-family: inherit !important;
+    font-size: 1.75rem !important;
+    line-height: 1 !important;
+    font-weight: 600 !important;
+    font-variant-numeric: tabular-nums !important;
+    letter-spacing: -0.03em !important;
+    color: inherit !important;
+}
+
+html body.page-reminders .crm-stats .smart-tile span,
+html body.page-reminders .crm-stats .smart-wide span {
+    display: block !important;
+    margin-top: 6px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.2 !important;
+    color: inherit !important;
+}
+
+html body.page-reminders .crm-stats .smart-tile.is-on,
+html body.page-reminders .crm-stats .smart-wide.is-on,
+html body.page-reminders .crm-stats .smart-tile.is-today.is-on,
+html body.page-reminders .crm-stats a.smart-tile.is-on {
+    background: var(--orchid-raised) !important;
+    color: var(--orchid-fg) !important;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, #eef0f3 35%, transparent) !important;
+}
+
+/* —— Search —— */
+html body.page-reminders .crm-search,
+html body.page-reminders form.apple-search {
+    position: relative;
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    margin-top: 16px;
+}
+
+html body.page-reminders .crm-search-ico {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    width: 16px;
+    height: 16px;
+    transform: translateY(-50%);
+    color: var(--orchid-subtle);
+    pointer-events: none;
+    z-index: 1;
+}
+
+html body.page-reminders .apple-search-field {
+    display: block;
+    width: 100%;
+}
+
+html body.page-reminders .crm-search input[type="search"],
+html body.page-reminders .apple-search input[type="search"],
+html body.page-reminders .apple-search input[name="q"] {
+    width: 100%;
+    height: 44px;
+    min-height: 44px;
+    padding: 0 40px 0 40px !important;
+    border: 1px solid var(--orchid-border) !important;
+    border-radius: 999px !important;
+    background: var(--orchid-surface) !important;
+    background-image: none !important;
+    color: var(--orchid-fg);
+    font-size: 16px;
+    outline: none;
+}
+
+html body.page-reminders .crm-search input::placeholder,
+html body.page-reminders .apple-search input::placeholder {
+    color: var(--orchid-subtle);
+}
+
+html body.page-reminders .crm-search input:focus {
+    border-color: var(--orchid-border-strong) !important;
+}
+
+html body.page-reminders .apple-search-clear {
+    right: 4px;
+    color: var(--orchid-subtle);
+}
+
+/* —— Filter chips —— */
+html body.page-reminders .crm-tags,
+html body.page-reminders .crm-who {
+    width: 100%;
+    margin-top: 16px;
+}
+
+html body.page-reminders .crm-who {
+    margin-top: 12px;
+}
+
+html body.page-reminders .crm-scroll,
+html body.page-reminders .tag-chips.crm-scroll,
+html body.page-reminders .crm-who .crm-scroll {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+}
+
+html body.page-reminders .crm-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+html body.page-reminders .crm-scroll .tag-chip,
+html body.page-reminders .crm-who .chip,
+html body.page-reminders .tag-block .tag-chip,
+html body.page-reminders .cal-filter .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    height: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--orchid-border) !important;
+    border-radius: 999px !important;
+    background: var(--orchid-surface) !important;
+    color: var(--orchid-muted) !important;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+html body.page-reminders .crm-scroll .tag-chip.is-on,
+html body.page-reminders .crm-who .chip.is-on,
+html body.page-reminders .tag-block .tag-chip.is-on,
+html body.page-reminders .cal-filter .chip.is-on {
+    border-color: rgba(245, 245, 247, 0.85) !important;
+    background: color-mix(in oklab, var(--orchid-fg) 12%, var(--orchid-raised)) !important;
+    color: var(--orchid-fg) !important;
+}
+
+html body.page-reminders .crm-who .chip-who {
+    padding-left: 10px;
+}
+
+html body.page-reminders .who-scope-note {
+    flex: 0 0 auto;
+    margin: 0;
+    color: var(--orchid-muted, var(--text-secondary));
+    font-size: 13px;
+    line-height: 36px;
+    white-space: nowrap;
+}
+
+html body.page-reminders .who-scope-note summary {
+    display: inline;
+    cursor: pointer;
+    min-height: 44px;
+}
+
+html body.page-reminders .crm-who .chip-avatar {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--orchid-raised);
+    color: var(--orchid-fg);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1;
+}
+
+/* —— Section —— */
+html body.page-reminders .crm-main {
+    margin-top: 20px;
+    min-width: 0;
+}
+
+html body.page-reminders .crm-section-head,
+html body.page-reminders .apple-head.crm-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 12px;
+}
+
+html body.page-reminders .crm-section-title {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: var(--orchid-fg);
+}
+
+html body.page-reminders .crm-section-tag {
+    margin-left: 0;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--orchid-muted);
+}
+
+html body.page-reminders .crm-section-head strong {
+    font-size: 14px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    color: var(--orchid-subtle);
+}
+
+html body.page-reminders .empty {
+    margin: 0;
+    padding: 40px 16px;
+    border: 1px solid var(--orchid-border);
+    border-radius: 18px;
+    background: var(--orchid-surface);
+    text-align: center;
+    font-size: 14px;
+    color: var(--orchid-muted);
+}
+
+/* —— Card list —— */
+html body.page-reminders .apple-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+html body.page-reminders .apple-list .item,
+html body.page-reminders .apple-list .item.is-open,
+html body.page-reminders .apple-list .item:not(.is-open) {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0;
+    padding: 12px !important;
+    border: 1px solid var(--orchid-border) !important;
+    border-radius: 18px !important;
+    background: var(--orchid-surface) !important;
+    overflow: visible;
+}
+
+html body.page-reminders .apple-list .item.is-open {
+    border-color: var(--orchid-border-strong) !important;
+}
+
+html body.page-reminders .apple-list .item.is-done {
+    opacity: 1;
+}
+
+html body.page-reminders .apple-list .item-stack {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    overflow: visible;
+}
+
+html body.page-reminders .apple-list .item.is-open .item-head-open:not([hidden]) {
+    display: flex !important;
+    flex-direction: column;
+    pointer-events: auto !important;
+    width: 100%;
+}
+
+html body.page-reminders .apple-list .item.is-open .item-head-shut,
+html body.page-reminders .apple-list .item.is-open .item-head-shut[hidden] {
+    display: none !important;
+}
+
+html body.page-reminders .apple-list .item:not(.is-open) .item-head-open,
+html body.page-reminders .apple-list .item:not(.is-open) .item-extra,
+html body.page-reminders .apple-list .item:not(.is-open) .contact-line,
+html body.page-reminders .apple-list .item:not(.is-open) .item-inkorg-row {
+    display: none !important;
+}
+
+html body.page-reminders .apple-list .item.is-open .item-extra:not([hidden]) {
+    display: flex !important;
+    flex-direction: column;
+    gap: 0;
+    pointer-events: auto;
+}
+
+/* Checkbox: 44×44 träffyta, visuell cirkel 28 px. */
+html body.page-reminders .check-form {
+    margin: 0;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+html body.page-reminders .apple-list .check,
+html body.page-reminders .theme-reminders .check {
+    display: grid !important;
+    place-items: center;
+    position: relative;
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px;
+    min-height: 28px;
+    margin: 0 !important;
+    padding: 0;
+    border: 1px solid var(--orchid-border-strong) !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: transparent !important;
+}
+
+html body.page-reminders .apple-list .check::before,
+html body.page-reminders .theme-reminders .check::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+}
+
+html body.page-reminders .apple-list .check:hover {
+    border-color: var(--orchid-ok) !important;
+    color: var(--orchid-ok) !important;
+}
+
+html body.page-reminders .apple-list .item.is-done .check,
+html body.page-reminders .theme-reminders .item.is-done .check {
+    border-color: var(--orchid-ok) !important;
+    background: var(--orchid-ok) !important;
+    color: var(--orchid-ok-fg) !important;
+    box-shadow: none !important;
+}
+
+html body.page-reminders .check-mark {
+    display: block;
+    width: 14px;
+    height: 14px;
+}
+
+/* Closed summary */
+html body.page-reminders .apple-list a.item-main {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    color: inherit;
+    text-decoration: none;
+    text-align: left;
+}
+
+html body.page-reminders .item-head-shut {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+html body.page-reminders .item-head-shut > a.item-main {
+    flex: 1 1 auto;
+    width: auto;
+}
+
+html body.page-reminders .item-shut-copy {
+    min-width: 0;
+}
+
+html body.page-reminders .item-shut-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+html body.page-reminders .item-shut-meta {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+html body.page-reminders .item-shut-meta .item-tap-total,
+html body.page-reminders .apple-list .item:not(.is-open) .item-shut-meta .item-tap-total {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    clip: auto;
+    flex: 0 0 auto;
+    font-size: 22px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--orchid-fg);
+    background: none;
+    border: 0;
+}
+
+html body.page-reminders .item-shut-addr {
+    margin: 2px 0 0;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    color: var(--orchid-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+html body.page-reminders .item-shut-city {
+    color: var(--orchid-muted);
+    font-weight: 400;
+}
+
+html body.page-reminders .item-shut-name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--orchid-fg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+html body.page-reminders:not(.page-kontakter) .item-shut-copy {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    gap: 0.4em;
+    min-width: 0;
+}
+
+html body.page-reminders:not(.page-kontakter) .item-shut-addr {
+    margin: 0;
+    min-width: 0;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--orchid-fg);
+}
+
+html body.page-reminders:not(.page-kontakter) .item-shut-name {
+    margin: 0;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--orchid-muted);
+}
+
+html body.page-reminders:not(.page-kontakter) .item-shut-name:only-child {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--orchid-fg);
+}
+
+html body.page-reminders .item-head-shut .item-note,
+html body.page-reminders .item-stack > .item-note {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    margin: 8px 0 0;
+    overflow: hidden;
+    font-size: 14px;
+    color: var(--orchid-muted);
+}
+
+/* Öppet kort: samma text står redan i textrutan. */
+html body.page-reminders .apple-list .item.is-open .item-stack > .item-note {
+    display: none;
+}
+
+html body.page-reminders .item-stack > .item-note a {
+    color: var(--orchid-sms);
+    text-decoration: underline;
+    position: relative;
+    z-index: 1;
+}
+
+html body.page-reminders a.item-kontakt {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1.2;
+    color: var(--orchid-sms);
+    text-decoration: underline;
+    white-space: nowrap;
+    position: relative;
+    z-index: 2;
+}
+
+html body.page-reminders .item-icon-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0 0;
+}
+
+html body.page-reminders .item-icon-row .item-taps {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    margin-top: 0;
+}
+
+html body.page-reminders .item-snooze-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 1.2;
+    color: var(--orchid-fg);
+}
+
+html body.page-reminders .item-snooze-status[hidden] {
+    display: none;
+}
+
+html body.page-reminders .item-link-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 2px 0 0;
+    min-height: 44px;
+}
+
+html body.page-reminders .apple-list .item:not(.is-open) .item-link-row:not(:has(.item-kontakt)) {
+    display: none !important;
+}
+
+html body.page-reminders .item-link-row .item-inkorg-row {
+    margin: 0;
+}
+
+html body.page-reminders .item-link-row a.item-kontakt,
+html body.page-reminders .item-link-row a.item-inkorg {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+}
+
+html body.page-reminders .item-inkorg-row {
+    margin: 8px 0 0;
+}
+
+html body.page-reminders a.item-inkorg {
+    display: inline-block;
+    padding: 8px 0;
+    font-size: 14px;
+    line-height: 1.3;
+    color: var(--orchid-sms);
+    text-decoration: underline;
+    position: relative;
+    z-index: 1;
+}
+
+html body.page-reminders .contact-epost {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+}
+
+html body.page-reminders .contact-epost-label {
+    color: var(--orchid-muted);
+    flex: 0 0 auto;
+}
+
+html body.page-reminders .item-foot .item-due-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+
+html body.page-reminders .item-due-short,
+html body.page-reminders .item-created-ymd {
+    font-size: 12px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    color: var(--orchid-subtle);
+}
+
+html body.page-reminders .item-due-chip,
+html body.page-reminders button.item-due-chip {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    margin-top: 2px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--orchid-subtle);
+    font-size: 14px;
+    line-height: 1.2;
+    min-height: 44px;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+}
+
+html body.page-reminders .apple-list .item.is-done .item-shut-addr,
+html body.page-reminders .apple-list .item.is-done .item-shut-name,
+html body.page-reminders .apple-list .item.is-done .item-inline input[name="address"],
+html body.page-reminders .apple-list .item.is-done .item-inline textarea[name="address"],
+html body.page-reminders .apple-list .item.is-done .item-inline input[name="customer"] {
+    text-decoration: line-through;
+}
+
+/* Open fields = .box-field from orchid */
+html body.page-reminders .item-inline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+}
+
+html body.page-reminders .item-addr-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+html body.page-reminders .item-inline input.item-title,
+html body.page-reminders .item-inline textarea.item-note,
+html body.page-reminders .item-addr-row input.item-title,
+html body.page-reminders .item-addr-row textarea.item-title,
+html body.page-reminders .item-inline .item-title,
+html body.page-reminders .item-inline .item-note {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0.7rem 0.85rem !important;
+    border: 1px solid var(--orchid-border) !important;
+    border-radius: 12px !important;
+    background: var(--orchid-raised) !important;
+    background-color: var(--orchid-raised) !important;
+    color: var(--orchid-fg) !important;
+    -webkit-text-fill-color: var(--orchid-fg) !important;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+    outline: none;
+}
+
+html body.page-reminders .item-inline input.item-title,
+html body.page-reminders .item-addr-row input.item-title,
+html body.page-reminders .item-addr-row textarea.item-title {
+    font-weight: 500;
+}
+
+html body.page-reminders .item-addr-row input.item-title,
+html body.page-reminders .item-addr-row textarea.item-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    padding-right: 0.85rem !important;
+}
+
+html body.page-reminders .item-addr-row textarea.item-title {
+    display: block;
+    resize: none;
+    overflow: hidden;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    field-sizing: content;
+    height: auto;
+}
+
+/* Skrivbordets öppna kort ligger i .pam-mid. Samma utseende som enradsinputen,
+   utan att röra min-width 900px-blocken. */
+html body.page-reminders:not(.page-kontakter) .pam-mid .item-addr-row textarea.item-title {
+    border: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    border-radius: 0 !important;
+    font-size: 18px !important;
+    font-weight: 650 !important;
+    line-height: 1.25 !important;
+    resize: none;
+    overflow: hidden;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    field-sizing: fixed;
+}
+
+html body.page-reminders .item-inline input.item-title:focus,
+html body.page-reminders .item-inline textarea.item-note:focus,
+html body.page-reminders .item-addr-row textarea.item-title:focus {
+    border-color: var(--orchid-border-strong) !important;
+}
+
+html body.page-reminders .item-name-row {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+}
+
+html body.page-reminders .item-inline textarea.item-note,
+html body.page-reminders .item-inline .item-note {
+    margin-top: 8px;
+    min-height: 44px !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+    font-weight: 400;
+    resize: vertical;
+    field-sizing: content;
+    max-height: none;
+}
+
+html body.page-reminders .item-name-row .item-tap-total,
+html body.page-reminders .item-title-row .item-tap-total {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+
+html body.page-reminders .item-addr-row .item-due-label {
+    display: none;
+}
+
+html body.page-reminders .item-inline .box-field,
+html body.page-reminders .box-field {
+    border-radius: 12px;
+    border: 1px solid var(--orchid-border);
+    background: var(--orchid-raised);
+    width: 100%;
+    color: var(--orchid-fg);
+    outline: none;
+    padding: 0.7rem 0.85rem;
+}
+
+/* Contact */
+html body.page-reminders .apple-list .item.is-open .contact-line {
+    display: block !important;
+}
+
+html body.page-reminders .contact-line {
+    margin-top: 12px;
+    padding: 0;
+}
+
+html body.page-reminders .contact-show {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    font-size: 14px;
+}
+
+html body.page-reminders .contact-phone {
+    flex: 0 0 auto;
+}
+
+html body.page-reminders .contact-digits,
+html body.page-reminders .contact-mail,
+html body.page-reminders .apple-list a.contact-digits,
+html body.page-reminders .apple-list a.contact-mail {
+    color: var(--orchid-sms) !important;
+    -webkit-text-fill-color: var(--orchid-sms) !important;
+    text-decoration: none;
+    font-weight: 400;
+}
+
+html body.page-reminders .apple-list .item.is-open a.contact-digits,
+html body.page-reminders .apple-list .item.is-open a.contact-mail {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 12px 0;
+}
+
+html body.page-reminders .contact-digits:hover,
+html body.page-reminders .contact-mail:hover {
+    text-decoration: underline;
+}
+
+html body.page-reminders .contact-mail {
+    min-width: 0;
+    margin-left: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+html body.page-reminders:not(.page-kontakter) .contact-pen,
+html body.page-reminders:not(.page-kontakter) .apple-list .contact-pen,
+html body.page-reminders:not(.page-kontakter) .apple-list .item.is-open .contact-pen:not([hidden]) {
+    display: grid !important;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--orchid-muted);
+}
+
+html body.page-reminders.page-kontakter .contact-pen,
+html body.page-reminders.page-kontakter .apple-list .contact-pen,
+html body.page-reminders.page-kontakter .apple-list .item.is-open .contact-pen:not([hidden]) {
+    display: grid !important;
+    place-items: center;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--orchid-muted);
+}
+
+html body.page-reminders .contact-pen:hover {
+    background: var(--orchid-raised);
+    color: var(--orchid-fg);
+}
+
+html body.page-reminders .contact-pen svg {
+    width: 14px;
+    height: 14px;
+}
+
+html body.page-reminders .contact-pen[hidden] {
+    display: none !important;
+}
+
+html body.page-reminders .contact-edit-form:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+html body.page-reminders .contact-edit-form input,
+html body.page-reminders .contact-edit-save {
+    min-height: 44px;
+    border-radius: 8px;
+    border: 1px solid var(--orchid-border);
+    background: var(--orchid-raised);
+    color: var(--orchid-fg);
+}
+
+html body.page-reminders .contact-edit-save {
+    background: var(--orchid-accent);
+    border-color: var(--orchid-accent);
+    color: var(--orchid-accent-fg);
+    -webkit-text-fill-color: var(--orchid-accent-fg);
+}
+
+/* 2×4 action grid */
+html body.page-reminders .item-taps,
+html body.page-reminders .apple-list .snooze,
+html body.page-reminders .snooze,
+html body.page-reminders .theme-reminders .apple-list .snooze {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px !important;
+    width: 100%;
+    margin: 12px 0 0;
+    padding: 0;
+    overflow: visible !important;
+}
+
+/* Räknarna hänger utanför knapphörnet, så inget led mellan knappen och kortet
+   får klippa. app.css och flash.css sätter overflow-x: hidden på .item-extra
+   och .item.is-open — då försvann den fjärde räknaren i högerkanten. */
+html body.page-reminders .apple-list .item,
+html body.page-reminders .apple-list .item.is-open,
+html body.page-reminders .apple-list .item-stack,
+html body.page-reminders .apple-list .item-extra,
+html body.page-reminders .apple-list .item.is-open .item-extra,
+html body.page-reminders .apple-list .item.is-open .item-extra:not([hidden]) {
+    overflow: visible !important;
+}
+
+html body.page-reminders .snooze {
+    margin-top: 8px !important;
+}
+
+html body.page-reminders .item-tap-form,
+html body.page-reminders .apple-list .snooze form,
+html body.page-reminders .snooze .item-due,
+html body.page-reminders .apple-list .snooze .due-form {
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    flex: none;
+    overflow: visible;
+    position: relative;
+    z-index: 1;
+}
+
+html body.page-reminders .item-tap,
+html body.page-reminders .apple-list .item-tap,
+html body.page-reminders .snooze button,
+html body.page-reminders .apple-list .snooze button,
+html body.page-reminders .theme-reminders .apple-list .snooze button,
+html body.page-reminders .snooze .item-due,
+html body.page-reminders .apple-list .snooze .item-due,
+html body.page-reminders .apple-list .item-due {
+    box-sizing: border-box;
+    display: grid !important;
+    place-items: center;
+    position: relative;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+    border: 1px solid var(--orchid-border) !important;
+    border-radius: 12px !important;
+    background: var(--orchid-raised) !important;
+    background-color: var(--orchid-raised) !important;
+    color: var(--orchid-muted) !important;
+    -webkit-text-fill-color: currentColor !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    overflow: visible !important;
+}
+
+/* Klockknappen är bara träffytan inuti .item-due — ingen egen ram. */
+html body.page-reminders .snooze button.due-clock,
+html body.page-reminders .apple-list .snooze button.due-clock,
+html body.page-reminders .theme-reminders .apple-list .snooze button.due-clock,
+html body.page-reminders .apple-list .item-due .due-clock,
+html body.page-reminders .due-clock {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+html body.page-reminders .item-tap:hover,
+html body.page-reminders .snooze button:not(.due-clock):hover {
+    border-color: var(--orchid-border-strong) !important;
+    color: var(--orchid-fg) !important;
+}
+
+html body.page-reminders .item-tap-form:nth-child(1) .item-tap {
+    color: var(--orchid-sms) !important;
+    background: color-mix(in oklab, var(--orchid-sms) 14%, var(--orchid-raised)) !important;
+}
+html body.page-reminders .item-tap-form:nth-child(2) .item-tap {
+    color: var(--orchid-sms) !important;
+    background: color-mix(in oklab, var(--orchid-sms) 10%, var(--orchid-raised)) !important;
+}
+html body.page-reminders .item-tap-form:nth-child(3) .item-tap {
+    color: var(--orchid-chat) !important;
+    background: color-mix(in oklab, var(--orchid-chat) 16%, var(--orchid-raised)) !important;
+}
+html body.page-reminders .item-tap-form:nth-child(4) .item-tap {
+    color: var(--orchid-call) !important;
+    background: color-mix(in oklab, var(--orchid-call) 16%, var(--orchid-raised)) !important;
+}
+
+html body.page-reminders .item-tap img.item-tap-ico,
+html body.page-reminders .item-tap-ico {
+    display: none !important;
+}
+
+html body.page-reminders .item-tap-svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
+html body.page-reminders .item-tap-at {
+    width: 20px;
+    height: 20px;
+}
+
+html body.page-reminders .item-tap .item-tap-n,
+html body.page-reminders .apple-list .item-tap .item-tap-n,
+html body.page-reminders .theme-reminders .apple-list .item-tap .item-tap-n {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: auto !important;
+    bottom: auto !important;
+    display: grid !important;
+    place-items: center;
+    width: auto;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: 999px !important;
+    background: var(--orchid-fg) !important;
+    color: var(--orchid-bg) !important;
+    -webkit-text-fill-color: var(--orchid-bg) !important;
+    font-size: 10px !important;
+    font-weight: 500 !important;
+    font-variant-numeric: tabular-nums;
+    line-height: 1 !important;
+    z-index: 3;
+    pointer-events: none;
+    transform: translate(35%, -35%);
+}
+
+/* Väljarna måste vara minst lika tunga som display-regeln ovan, annars vinner
+   `display: grid !important` och en nolla blir en tom vit prick på knappen. */
+html body.page-reminders .item-tap-n[hidden],
+html body.page-reminders .item-tap-n:empty,
+html body.page-reminders .item-tap .item-tap-n[hidden],
+html body.page-reminders .item-tap .item-tap-n:empty,
+html body.page-reminders .apple-list .item-tap .item-tap-n[hidden],
+html body.page-reminders .apple-list .item-tap .item-tap-n:empty,
+html body.page-reminders .theme-reminders .apple-list .item-tap .item-tap-n[hidden],
+html body.page-reminders .theme-reminders .apple-list .item-tap .item-tap-n:empty {
+    display: none !important;
+}
+
+html body.page-reminders .apple-list .item-due .due,
+html body.page-reminders .theme-reminders .apple-list .item-due .due {
+    display: none !important;
+}
+
+html body.page-reminders .apple-list .item-due .due-clock,
+html body.page-reminders .due-clock {
+    display: grid;
+    place-items: center;
+    width: 100% !important;
+    max-width: none !important;
+    height: 44px !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+}
+
+html body.page-reminders .due-clock svg {
+    width: 16px;
+    height: 16px;
+}
+
+html body.page-reminders .apple-list .item-due .due-input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+/* Taggar + ansvarig */
+html body.page-reminders .item-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    margin-top: 16px;
+}
+
+html body.page-reminders .item-tags-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+html body.page-reminders .tap44 {
+    box-sizing: border-box;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+html body.page-reminders .item-tags-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 6px 8px;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--orchid-subtle);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    text-align: left;
+}
+
+html body.page-reminders .item-tags-toggle:hover,
+html body.page-reminders .item-tags-toggle[aria-expanded="true"] {
+    color: var(--orchid-fg);
+}
+
+html body.page-reminders .item-tags-caret {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 auto;
+    transition: transform 0.15s ease;
+}
+
+html body.page-reminders .item-tags-toggle[aria-expanded="true"] .item-tags-caret {
+    transform: rotate(180deg);
+}
+
+html body.page-reminders .tag-chips.tag-pick[hidden] {
+    display: none !important;
+}
+
+html body.page-reminders .item-cal-row {
+    display: flex;
+    width: 100%;
+    margin-top: 8px;
+    justify-content: flex-start;
+}
+
+html body.page-reminders .item-cal-btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--orchid-border);
+    border-radius: 10px;
+    background: var(--orchid-raised);
+    color: var(--orchid-fg);
+    font-size: 13px;
+    font-weight: 400;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+html body.page-reminders .item-cal-btn:hover {
+    border-color: var(--orchid-border-strong);
+}
+
+html body.page-reminders .item-foot .item-created {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    width: auto;
+    margin: 0 0 0 auto;
+    padding: 0;
+    flex: 0 0 auto;
+}
+
+html body.page-reminders .item-foot .item-created:empty {
+    display: none !important;
+}
+
+html body.page-reminders .item-more-panel[hidden] {
+    display: none !important;
+}
+
+html body.page-reminders .item-more-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    margin-top: 8px;
+}
+
+html body.page-reminders .item-more-panel .item-cal-row {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+html body.page-reminders .item-more-panel .item-who-label {
+    margin-top: 12px;
+}
+
+html body.page-reminders .item-trash {
+    margin-top: 12px;
+}
+
+html body.page-reminders .item-trash-btn {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: auto;
+    max-width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--late-date);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+html body.page-reminders .due-clock svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Liten väntindikator. Avbryt och 20 s sitter kvar. Sidan går att se bakom. */
+.flow-nav-spinner {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    left: auto;
+    top: auto;
+    z-index: 9999;
+    display: block;
+    width: max-content;
+    max-width: min(360px, calc(100vw - 32px));
+    background: transparent;
+    pointer-events: none;
+}
+
+.flow-nav-spinner[hidden] {
+    display: none !important;
+}
+
+.flow-nav-spinner-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 100%;
+    pointer-events: auto;
+    padding: 14px 18px;
+    border-radius: 14px;
+    border: 1px solid var(--orchid-border, rgba(255,255,255,0.14));
+    background: var(--orchid-raised, #1c1c1e);
+    color: var(--orchid-fg, #f5f5f7);
+    font-size: 14px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+}
+
+.flow-nav-spinner-cancel {
+    box-sizing: border-box;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid color-mix(in oklab, currentColor 35%, transparent);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.flow-nav-spinner-ring {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid color-mix(in oklab, currentColor 25%, transparent);
+    border-top-color: currentColor;
+    animation: flow-nav-spin 0.7s linear infinite;
+    flex: 0 0 auto;
+}
+
+@keyframes flow-nav-spin {
+    to { transform: rotate(360deg); }
+}
+
+.flow-vunnen-ask {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: color-mix(in oklab, #0b0c0e 35%, transparent);
+}
+
+.flow-vunnen-ask-card {
+    width: min(420px, calc(100vw - 32px));
+    padding: 16px;
+    border: 1px solid var(--orchid-border, rgba(255,255,255,0.14));
+    border-radius: 14px;
+    background: var(--orchid-raised, #1c1c1e);
+    color: var(--orchid-fg, #f5f5f7);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+.flow-vunnen-ask-card p {
+    margin: 0 0 12px;
+    font-size: 16px;
+    line-height: 1.35;
+}
+
+.flow-vunnen-ask-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.flow-vunnen-ask-keep,
+.flow-vunnen-ask-drop {
+    box-sizing: border-box;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid color-mix(in oklab, currentColor 35%, transparent);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.flow-vunnen-ask-keep {
+    font-weight: 600;
+}
+
+html.is-nav-loading,
+html.is-nav-loading body {
+    cursor: progress;
+}
+
+html body.page-reminders .item-tags-head p,
+html body.page-reminders .item-who-label,
+html body.page-reminders .item-more summary {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--orchid-subtle);
+}
+
+html body.page-reminders .item-created,
+html body.page-reminders .item-created span,
+html body.page-reminders .item-created-label,
+html body.page-reminders .item-due-label {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    color: var(--orchid-subtle);
+}
+
+html body.page-reminders .item-more {
+    margin: 0;
+}
+
+html body.page-reminders .item-more summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+html body.page-reminders .item-more summary::-webkit-details-marker {
+    display: none;
+}
+
+html body.page-reminders .apple-list .item-extra .tag-chips,
+html body.page-reminders .apple-list .item-more-panel .tag-chips,
+html body.page-reminders .tag-chips.tag-pick,
+html body.page-reminders .item-who-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    width: auto;
+    overflow: visible;
+}
+
+html body.page-reminders .item-who-label {
+    margin-top: 16px;
+}
+
+html body.page-reminders .apple-list .item-extra .tag-toggle,
+html body.page-reminders .item-who-form {
+    margin: 0;
+    flex: 0 0 auto;
+    width: auto;
+}
+
+html body.page-reminders .tag-toggle:has(.vunnen-need) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 100%;
+    width: 100%;
+}
+
+html body.page-reminders .vunnen-need {
+    flex: 1 0 100%;
+    display: block;
+    box-sizing: border-box;
+    margin: 4px 0 0;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--bg-subtle);
+    color: var(--late);
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.35;
+}
+
+html body.page-reminders .apple-list .item-extra .tag-chip,
+html body.page-reminders .apple-list .item-more-panel .tag-chip,
+html body.page-reminders .item-who-chip {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    height: 44px !important;
+    min-height: 44px !important;
+    min-width: unset !important;
+    width: auto !important;
+    padding: 0 12px !important;
+    border: 1px solid var(--orchid-border) !important;
+    border-radius: 12px !important;
+    background: var(--orchid-bg) !important;
+    color: var(--orchid-muted) !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+}
+
+html body.page-reminders .tag-chip.is-test {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px dashed var(--text-secondary);
+    cursor: default;
+}
+
+html body.page-reminders .apple-list .item-extra .tag-chip.is-on,
+html body.page-reminders .item-who-chip.is-on {
+    border-color: var(--orchid-border-strong) !important;
+    background: var(--orchid-raised) !important;
+    color: var(--orchid-fg) !important;
+}
+
+html body.page-reminders .item-tags-head .tag-chip.is-primary,
+html body.page-reminders .item-tags-head button.tag-chip.is-primary,
+html body.page-reminders .apple-list .item-extra .tag-chip.is-primary,
+html body.page-reminders .apple-list .item-more-panel .tag-chip.is-primary,
+html body.page-reminders .item-tags-head .tag-chip.is-primary.is-on,
+html body.page-reminders .apple-list .item-extra .tag-chip.is-primary.is-on,
+html body.page-reminders .apple-list .item-more-panel .tag-chip.is-primary.is-on {
+    background: var(--orchid-accent) !important;
+    background-color: var(--orchid-accent) !important;
+    border-color: var(--orchid-accent) !important;
+    color: var(--orchid-accent-fg) !important;
+    -webkit-text-fill-color: var(--orchid-accent-fg) !important;
+    font-weight: 600 !important;
+}
+
+html body.page-reminders .crm-who .chip-count {
+    margin-left: 6px;
+    font-variant-numeric: tabular-nums;
+}
+
+html body.page-reminders .flag-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+/* uppdelning: paminnelser-del2.css paminnelser-del3.css paminnelser-del4.css */

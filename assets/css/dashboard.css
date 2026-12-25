@@ -1,0 +1,389 @@
+/* Översikt (p=oversikt). Bara .dash-*. Färgerna kommer från tokens (ljust och mörkt), raka hörn, inga skuggor. */
+
+.dash {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 36px 0 48px;
+}
+
+.dash-h1 {
+    margin: 0 0 28px;
+    font-size: 21px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+}
+
+.dash-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.dash-card,
+.dash-card:link,
+.dash-card:visited {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-height: 300px;
+    padding: 26px 28px 28px;
+    border: 1px solid var(--col-line, var(--border));
+    border-radius: 0;
+    background: var(--bg-page);
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.dash-card:hover {
+    border-color: var(--ice);
+    background: var(--bg-subtle);
+}
+
+.dash-card:focus-visible {
+    outline: 2px solid var(--ice);
+    outline-offset: 2px;
+}
+
+.dash-card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-secondary);
+}
+
+.dash-card-ico {
+    display: inline-flex;
+    width: 18px;
+    height: 18px;
+    color: var(--ice);
+}
+
+.dash-card-ico svg {
+    width: 18px;
+    height: 18px;
+}
+
+.dash-card-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.dash-visual {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    min-height: 130px;
+}
+
+.dash-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--text-secondary);
+}
+
+.dash-lines strong {
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+}
+
+.dash-lines .dash-tone-late strong { color: var(--late); }
+.dash-lines .dash-tone-warn strong { color: var(--warn-ink); }
+
+/* Ring */
+.dash-ring {
+    display: block;
+    width: 132px;
+    height: 132px;
+    margin: 0 auto;
+    fill: none;
+}
+
+.dash-ring-track {
+    fill: none;
+    stroke: var(--col-line, var(--border));
+    stroke-width: 9;
+}
+
+.dash-ring-fill {
+    fill: none;
+    stroke: var(--ice);
+    stroke-width: 9;
+}
+
+.dash-ring.dash-warn .dash-ring-fill { stroke: var(--warn-icon, var(--warn-ink)); }
+.dash-ring.dash-late .dash-ring-fill { stroke: var(--late); }
+
+.dash-ring-n {
+    fill: var(--text-primary);
+    stroke: none;
+    font-size: 30px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Stor siffra och stapel */
+.dash-big {
+    font-size: 54px;
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+}
+
+.dash-big-l {
+    margin-top: -8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.dash-bar {
+    display: flex;
+    width: 100%;
+    height: 10px;
+    background: var(--col-line, var(--border));
+}
+
+.dash-seg {
+    display: block;
+    height: 100%;
+}
+
+.dash-seg.dash-ice { background: var(--ice); }
+.dash-seg.dash-late { background: var(--late); }
+.dash-seg.dash-warn { background: var(--warn-icon, var(--warn-ink)); }
+.dash-seg.dash-rest { background: var(--ice-soft); }
+
+/* Veckostaplar */
+.dash-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    align-items: end;
+    height: 170px;
+}
+
+.dash-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+}
+
+.dash-col-n {
+    font-size: 22px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+}
+
+.dash-col-bar {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    width: 100%;
+    background: var(--ice-soft);
+}
+
+.dash-col-bar > span {
+    display: block;
+    width: 100%;
+}
+
+.dash-col-bar > .dash-ice { background: var(--ice); }
+.dash-col-bar > .dash-ice-2 { background: var(--ice); opacity: 0.55; }
+
+.dash-col-l {
+    min-height: 2.6em;
+    font-size: 12px;
+    line-height: 1.3;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+@media (max-width: 919px) {
+    .dash { padding: 20px 0 32px; }
+    .dash-grid { grid-template-columns: 1fr; gap: 14px; }
+    .dash-card { min-height: 0; padding: 22px 20px; }
+}
+
+/* Att göra (p=attgora): layout efter mockupen ko_attgora_v1. Bara tokens, så ljust och mörkt tema följer användarens val. Bara .att-*, scopat till sidan. */
+.att { width: 100%; max-width: 860px; margin: 0; padding: 36px 0 48px; color: var(--text-primary); }
+.att-h1 { margin-bottom: 4px; }
+.dash > .dash-h1 + .att-lead { margin-top: -20px; }
+.att-lead { margin: 0 0 18px; font-size: 14px; color: var(--text-secondary); }
+.att-add { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; padding: 8px 10px 8px 14px; border: 1px solid var(--border-strong); background: var(--bg-field); }
+.att-plus { font-size: 20px; line-height: 1; font-weight: 300; color: var(--ice); }
+.att-add input[type="text"] { flex: 1; min-width: 160px; border: 0; outline: 0; background: transparent; font: inherit; font-size: 14.5px; color: var(--text-primary); padding: 6px 0; }
+.att-whens { display: flex; gap: 6px; }
+.att-chip { position: relative; font-size: 12px; padding: 4px 10px; border: 1px solid var(--border-strong); color: var(--text-secondary); cursor: pointer; white-space: nowrap; }
+.att-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.att-chip:has(input:checked) { background: var(--ice-soft); border-color: var(--ice); color: var(--ice); font-weight: 600; }
+.att-chip:has(input:focus-visible) { outline: 2px solid var(--ice); outline-offset: 2px; }
+.att-due-in { display: none; font: inherit; font-size: 12px; color: var(--text-primary); }
+.att-add:has(input[name="when"][value="datum"]:checked) .att-due-in { display: inline-block; }
+.att-btn { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 14px; border: 0; background: var(--ice); color: var(--ice-ink); cursor: pointer; }
+.att-tabs { display: flex; gap: 18px; margin: 0 0 6px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; font-size: 13px; color: var(--text-secondary); }
+.att-tab { color: inherit; padding-bottom: 4px; border-bottom: 2px solid transparent; }
+.att-tab b { font-weight: 600; color: var(--text-subtle); margin-left: 2px; }
+.att-tab-on { color: var(--text-primary); font-weight: 600; border-bottom-color: var(--text-primary); }
+.att-k { display: flex; align-items: center; gap: 8px; padding: 14px 12px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
+.att-day { padding: 10px 12px 6px; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.att-cnt { background: var(--ice); color: var(--ice-ink); padding: 0 6px; font-size: 11px; letter-spacing: 0; }
+.att-row { display: flex; align-items: center; gap: 12px; padding: 12px; margin-bottom: 8px; border: 1px solid var(--border); background: var(--bg-subtle); }
+.att-f { margin: 0; display: flex; }
+.att-box { width: 16px; height: 16px; flex: none; padding: 0; border: 1.5px solid var(--text-secondary); background: transparent; cursor: pointer; }
+.att-box:hover { border-color: var(--ice); }
+.att-box:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
+.att-box-none { border-style: dashed; opacity: 0.35; cursor: default; }
+.att-t { flex: 1; min-width: 0; }
+.att-t b { display: block; font-size: 14.5px; font-weight: 600; color: var(--text-primary); overflow-wrap: anywhere; }
+.att-t small { color: var(--text-secondary); font-size: 12.5px; }
+.att-src { font-size: 11px; font-weight: 600; padding: 2px 8px; border: 1px solid var(--border); color: var(--text-secondary); white-space: nowrap; }
+.att-src-egna { color: var(--success); border-color: currentColor; }
+.att-src-inkorg { color: var(--ice); border-color: currentColor; }
+.att-src-reminders { color: var(--warn-ink); border-color: currentColor; }
+.att-due { font-size: 12px; min-width: 54px; text-align: right; color: var(--text-secondary); }
+.att-due.late { color: var(--late); }
+.att-due.today { color: var(--ice); }
+.att-act, .att-act:link, .att-act:visited { font: inherit; font-size: 12px; padding: 0; background: none; border: 0; border-bottom: 1px dotted var(--text-secondary); color: var(--text-secondary); cursor: pointer; text-decoration: none; white-space: nowrap; list-style: none; }
+.att-act:hover { color: var(--text-primary); border-bottom-color: var(--text-primary); }
+.att-snz { position: relative; }
+.att-snz > summary::-webkit-details-marker { display: none; }
+.att-menu { position: absolute; right: 0; top: 26px; z-index: 20; width: 262px; padding: 8px; background: var(--bg-panel); border: 1px solid var(--border-strong); }
+.att-menu-h { padding: 6px 10px 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-subtle); }
+.att-menu .att-f { display: block; }
+.att-opt { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 8px 10px; border: 0; background: none; font: inherit; font-size: 13.5px; color: var(--text-primary); text-align: left; cursor: pointer; }
+.att-opt:hover { background: var(--row-hover); }
+.att-opt i { font-style: normal; font-size: 12px; color: var(--text-subtle); }
+.att-pick { color: var(--ice); font-weight: 600; }
+.att-menu .att-pickform { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 10px; }
+.att input[type="date"], .att select { background-color: var(--bg-field); color: var(--text-primary); }
+.att-pickform input[type="date"] { font: inherit; font-size: 12.5px; color: var(--text-primary); }
+.att-pickform .att-pick { width: auto; padding: 4px 0; }
+.att-menu-f { padding: 8px 10px 4px; margin-top: 6px; border-top: 1px solid var(--border); font-size: 11.5px; line-height: 1.4; color: var(--text-secondary); }
+.att-toast { position: fixed; left: 50%; bottom: 34px; z-index: 60; display: flex; align-items: center; gap: 18px; margin: 0; padding: 12px 18px; transform: translateX(-50%); background: var(--btn-primary); color: var(--btn-primary-ink); font-size: 13.5px; white-space: nowrap; }
+.att-undo { font: inherit; font-size: 13.5px; font-weight: 600; padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; cursor: pointer; }
+@media (min-width: 920px) {
+    .att-toast { left: calc(240px + (100vw - 240px) / 2); }
+}
+.att-empty { margin: 8px 12px; color: var(--text-secondary); }
+.att-note { margin: 0; padding: 0 12px; font-size: 12px; color: var(--text-secondary); }
+.att-note a { color: var(--text-secondary); }
+/* Kalender, tilldelning och upprepning (p7): lila källa, förslagsruta, menyer med avatarer och upprepningspanel. */
+.att-src-kalender { color: color-mix(in srgb, var(--dot-esign) 65%, var(--text-primary)); border-color: currentColor; }
+.att-src-affarer { color: var(--channel-chat); border-color: currentColor; }
+.att-src-esign { color: var(--channel-sms); border-color: currentColor; }
+.att .att-kbs { display: inline-flex; gap: 6px; flex: none; }
+.att .att-kb, .att .att-kb:link, .att .att-kb:visited { font-size: 12px; font-weight: 600; padding: 3px 10px; border: 1px solid var(--border); color: var(--text-primary); text-decoration: none; white-space: nowrap; }
+.att .att-kb:hover { border-color: var(--text-primary); }
+.att-src-tilldelade_mig { color: var(--success); border-color: currentColor; }
+.att-tabs-r { display: flex; gap: 18px; margin-left: auto; }
+
+.att-from { color: var(--ice) !important; }
+.att-ico { vertical-align: -2px; margin-right: 4px; }
+.att-fang { margin: 0 0 14px; padding: 10px 12px 4px; border: 1.5px dashed var(--border-strong); background: var(--bg-subtle); }
+.att-fang-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 0 0 6px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: color-mix(in srgb, var(--dot-esign) 65%, var(--text-primary)); }
+.att-fang-h span { font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text-secondary); }
+.att-fang-r { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
+.att-star { flex: none; font-size: 14px; color: color-mix(in srgb, var(--dot-esign) 65%, var(--text-primary)); }
+.att-btn-s { padding: 4px 12px; background: transparent; color: var(--ice); border: 1px solid var(--ice); font-size: 12.5px; }
+.att-snz > summary.att-chip { display: inline-block; list-style: none; cursor: pointer; }
+.att-snz > summary.att-chip::-webkit-details-marker { display: none; }
+.att-menu-w { width: 280px; }
+.att-av { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 26px; height: 26px; border-radius: 0; background: var(--ice-soft); color: var(--ice); font-size: 10.5px; font-weight: 700; }
+.att-pn { display: flex; flex: 1; flex-direction: column; min-width: 0; font-size: 13.5px; color: var(--text-primary); }
+.att-pn small { font-size: 11.5px; color: var(--text-subtle); }
+.att-menu .att-opt { gap: 10px; }
+.att-tick { font-style: normal; font-weight: 700; color: var(--ice); }
+.att-pickrow { display: block; }
+.att-menu-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; padding: 8px 10px 4px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--text-secondary); }
+.att-radio { display: flex; align-items: center; gap: 8px; padding: 7px 10px; font-size: 13.5px; color: var(--text-primary); cursor: pointer; }
+.att-radio input[type="radio"] { margin: 0; accent-color: var(--ice); }
+.att-num { width: 56px; font: inherit; font-size: 12.5px; padding: 2px 4px; }
+.att-panel { top: calc(100% + 6px); right: 0; width: 470px; }
+.att-pcols { display: flex; }
+.att-pcol { flex: 1; min-width: 0; padding: 0 6px 6px; }
+.att-pcol + .att-pcol { padding-left: 14px; border-left: 1px solid var(--border); }
+.att-days { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 10px 8px; }
+.att-wd { position: relative; font-size: 12px; padding: 4px 8px; border: 1px solid var(--border-strong); color: var(--text-secondary); cursor: pointer; }
+.att-wd input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.att-wd:has(input:checked) { background: var(--ice-soft); border-color: var(--ice); color: var(--ice); font-weight: 600; }
+.att-rep .att-menu-f, .att-asg-add .att-menu-f { margin-top: 6px; }
+
+@media (max-width: 919px) {
+    .att { padding: 20px 0 32px; }
+    .att-row { flex-wrap: wrap; }
+    .att-t { flex-basis: calc(100% - 40px); }
+    .att-row { position: relative; }
+    .att-row .att-f:has(> .att-stj) { margin-left: auto; }
+    .att-pcols { flex-direction: column; }
+    .att-pcol + .att-pcol { padding-left: 6px; border-left: 0; }
+    .att-row .att-snz { position: static; }
+    .att-row .att-menu { left: 0; right: 0; top: 100%; width: auto; } /* menyn följer radens bredd, annars hamnar den utanför skärmen */
+    .att-add .att-snz { position: static; }
+    .att-add .att-menu { left: 0; right: 0; top: 100%; width: auto; }
+}
+
+/* Min dag, gruppering, stjärna och påminnelse om signering. */
+.att-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px 12px 4px; }
+.att-md { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-width: 0; }
+.att-md h2 { margin: 0; font-size: 21px; font-weight: 650; letter-spacing: -0.02em; color: var(--text-primary); }
+.att-md p { margin: 2px 0 0; font-size: 13px; color: var(--text-secondary); }
+.att-segs { display: inline-flex; margin-left: auto; padding: 2px; background: var(--seg-bg); }
+.att-seg, .att-seg:link, .att-seg:visited { padding: 5px 12px; font-size: 12.5px; color: var(--text-secondary); text-decoration: none; white-space: nowrap; }
+.att-seg-on, .att-seg-on:link, .att-seg-on:visited { background: var(--seg-on); color: var(--text-primary); font-weight: 600; }
+.att-seg:focus-visible, .att-tab:focus-visible { outline: 2px solid var(--ice); outline-offset: -2px; }
+.att-k-kund { font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--text-primary); }
+.att-stj { display: inline-flex; padding: 4px; border: 0; background: none; color: var(--text-subtle); cursor: pointer; }
+.att-stj svg { fill: none; }
+.att-stj:hover, .att-stj-on { color: var(--warn-icon); }
+.att-stj-on svg { fill: currentColor; }
+.att-stj:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
+.att-menu-p { margin: 0; padding: 4px 10px 8px; font-size: 13px; line-height: 1.45; color: var(--text-primary); overflow-wrap: anywhere; }
+.att-menu .att-menu-go { padding: 0 10px 8px; }
+@media (max-width: 919px) {
+    .att-md { flex-basis: 100%; justify-content: space-between; }
+    .att-segs { margin-left: 0; }
+}
+
+/* Touchmål (44 px-riktlinjen, WCAG 2.5.5/2.5.8): rutan (16x16) och Öppna/Snooze-länkarna (12 px text) är för små att träffa med tummen.
+   Trycket förlängs osynligt med ett pseudo-element, så utseende och layout är oförändrade. Rutan blir 44x44; länkarna ca 44 px
+   höga och minst ca 41 px breda. Länkar mot länkar överlappar inte i sidled (kolumngap 12 px, sidoförlängning 6 px). Rutan och länkarna
+   kan i sidled överlappa lodrätt när raden bryts, men länkarna ligger efter i DOM och vinner (båda är knappar för samma rad).
+   Gäller även pekskärmar >=920 px (surfplatta liggande). */
+@media (max-width: 919px), (pointer: coarse) {
+    button.att-box,
+    .att-act { position: relative; }
+    .att-stj { padding: 13px; margin: -9px; }
+    .att-seg { padding: 13px 14px; }
+    button.att-box::after {
+        content: "";
+        position: absolute;
+        inset: -14px;
+    }
+    .att-act::after {
+        content: "";
+        position: absolute;
+        inset: -15px -6px;
+    }
+}
+.att-panel .att-opt { justify-content: flex-start; text-align: left; }
+.att-panel .att-opt span { flex: 1 1 auto; text-align: left; }
+.att-panel .att-opt i { margin-left: auto; }

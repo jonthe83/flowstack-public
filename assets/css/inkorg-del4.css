@@ -1,0 +1,2304 @@
+/* Del 4 av inkorg.css (filuppdelning, KOM-124). Laddas direkt efter inkorg-del3.css, i den här ordningen. */
+/* Smal ärendevy: Till-adressen får hela bredden under flikarna.
+   Helskärm och grepp ligger på nästa rad så de inte klipper adressen.
+   Träffytan är 44 px utan att knapparnas ruta växer. */
+@media (max-width: 520px) {
+    body.page-inkorg #ix.ix-nd .ix-nd-compose.is-grown {
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas: "tabs to" "tools tools" "text text" "foot foot";
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-compose.is-grown .ix-to,
+    body.page-inkorg #ix.ix-nd.is-open.is-reply-writing .ix-nd-compose.is-grown .ix-to {
+        overflow: visible;
+        text-overflow: unset;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        height: auto;
+        max-height: none;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-compose.is-grown .ix-reply-tools,
+    body.page-inkorg #ix.ix-nd.is-open.is-reply-writing .ix-nd-compose.is-grown .ix-reply-tools {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        justify-content: flex-end;
+    }
+}
+
+body.page-inkorg #ix.ix-nd .ix-nd-compose.is-grown .ix-cfoot > .ix-cc,
+body.page-inkorg #ix.ix-nd .ix-nd-compose.is-grown .ix-reply-grip,
+body.page-inkorg #ix.ix-nd .ix-nd-compose.is-grown .ix-reply-full {
+    position: relative;
+}
+
+body.page-inkorg #ix.ix-nd .ix-nd-compose.is-grown .ix-cfoot > .ix-cc::before,
+body.page-inkorg #ix.ix-nd .ix-nd-compose.is-grown .ix-reply-grip::before,
+body.page-inkorg #ix.ix-nd .ix-nd-compose.is-grown .ix-reply-full::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+}
+
+
+/* ═══ Design 2/4: Inkorg (docs/design.md, docs/design/inkorg-final*.png, m-02..m-04) ═══
+   Bara utseende. Markup, data-attribut och id:n är desamma som förut. Dator från 920 px: sidopanelens mappar
+   (.ixs i .side-slot), lista 390 px och läsvy; kundkortet är ett lager. Under 920 px: mobilens helbreddsvyer. */
+body.page-inkorg {
+    font-family: var(--font);
+}
+
+/* —— Sidopanelens Inkorg-del (ritas i .side-slot, syns bara från 920 px) —— */
+.ixs {
+    display: block;
+    margin: 0 0 4px;
+}
+
+.ixs-head {
+    display: flex;
+    align-items: center;
+    padding: 6px 9px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--side-muted);
+}
+
+.ixs-head.ixs-sub {
+    margin-top: 6px;
+}
+
+.ixs-badge {
+    margin-left: auto;
+    min-width: 20px;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 9px;
+    background: var(--ice);
+    color: var(--ice-ink);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: center;
+}
+
+.ixs-i {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 9px;
+    color: var(--side-text);
+    font-size: 14px;
+    font-weight: 450;
+    text-decoration: none;
+}
+
+.ixs-i:hover,
+.ixs-i.is-on {
+    background: var(--side-on);
+}
+
+.ixs-i.is-on {
+    font-weight: 600;
+}
+
+.ixs-ico {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    color: var(--ice);
+}
+
+.ixs-t {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ixs-n {
+    margin-left: auto;
+    color: var(--side-muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.ixs-i.is-on .ixs-n {
+    color: var(--side-text-2);
+}
+
+.ixs-i.is-extra {
+    padding: 5px 9px;
+    color: var(--side-text-2);
+    font-size: 13px;
+}
+
+.ixs-i.is-extra .ixs-ico {
+    color: var(--side-muted);
+}
+
+/* Fyra mappar och extra vyer: räknare som tom text visas inte. */
+.ixs-n:empty {
+    display: none;
+}
+
+/* —— Listrader —— */
+body.page-inkorg #ix.ix-nd #ix-items-wrap > ul.ix-items,
+body.page-inkorg #ix.ix-nd .ix-items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: block;
+}
+
+body.page-inkorg #ix.ix-nd li.ix-it {
+    position: relative;
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid var(--row-line);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+body.page-inkorg #ix.ix-nd li.ix-it > a.item-main {
+    position: relative;
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: start;
+    row-gap: 0;
+    padding: 12px 16px 12px 30px;
+    min-height: 0 !important;
+    height: auto !important;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+body.page-inkorg #ix.ix-nd li.ix-it > a.item-main:hover {
+    background: var(--row-hover);
+}
+
+body.page-inkorg #ix.ix-nd li.ix-it > a.item-main.is-on {
+    background: var(--row-sel);
+    color: #fff;
+}
+
+body.page-inkorg #ix.ix-nd .ix-dot {
+    position: absolute;
+    left: 13px;
+    top: 24px;
+    width: 7px;
+    height: 7px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none;
+}
+
+body.page-inkorg #ix.ix-nd li.is-unread .ix-dot {
+    background: var(--ice);
+}
+
+body.page-inkorg #ix.ix-nd .is-on .ix-dot {
+    background: transparent !important;
+}
+
+body.page-inkorg #ix.ix-nd .ix-av32 {
+    grid-row: 1;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--ice-soft);
+    color: var(--ice);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+body.page-inkorg #ix.ix-nd .is-on .ix-av32 {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+}
+
+body.page-inkorg #ix.ix-nd .ix-card-copy {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-column: 2;
+    min-width: 0;
+    gap: 0;
+}
+
+body.page-inkorg #ix.ix-nd .ix-l1 {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+}
+
+body.page-inkorg #ix.ix-nd .ix-nm {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+body.page-inkorg #ix.ix-nd li.is-unread .ix-nm {
+    font-weight: 650;
+}
+
+body.page-inkorg #ix.ix-nd .ix-dt {
+    flex: 0 0 auto;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+body.page-inkorg #ix.ix-nd .ix-l2 {
+    display: contents;
+}
+
+body.page-inkorg #ix.ix-nd .ix-addr,
+body.page-inkorg #ix.ix-nd .ix-sub {
+    grid-column: 1 / -1;
+    order: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+body.page-inkorg #ix.ix-nd .ix-addr {
+    margin-top: 1px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+body.page-inkorg #ix.ix-nd .ix-prod {
+    grid-column: 1;
+    order: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin: 3px 6px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+body.page-inkorg #ix.ix-nd .ix-prod::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text-subtle);
+}
+
+body.page-inkorg #ix.ix-nd .ix-prod[data-prod="sol"]::before { background: var(--dot-sol); }
+body.page-inkorg #ix.ix-nd .ix-prod[data-prod="batteri"]::before { background: var(--dot-batteri); }
+body.page-inkorg #ix.ix-nd .ix-prod[data-prod="elbil"]::before { background: var(--dot-elbil); }
+body.page-inkorg #ix.ix-nd .ix-prod[data-prod="service"]::before { background: var(--dot-service); }
+
+body.page-inkorg #ix.ix-nd .ix-pre {
+    grid-column: 2;
+    order: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-top: 3px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+body.page-inkorg #ix.ix-nd .ix-miss,
+body.page-inkorg #ix.ix-nd .ix-offerstat {
+    grid-column: 1 / -1;
+    order: 3;
+    margin: 7px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--warn-icon);
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.page-inkorg #ix.ix-nd .ix-offerstat.is-sent {
+    color: var(--text-secondary);
+}
+
+body.page-inkorg #ix.ix-nd .is-on .ix-nm,
+body.page-inkorg #ix.ix-nd .is-on .ix-dt,
+body.page-inkorg #ix.ix-nd .is-on .ix-sub,
+body.page-inkorg #ix.ix-nd .is-on .ix-addr,
+body.page-inkorg #ix.ix-nd .is-on .ix-prod,
+body.page-inkorg #ix.ix-nd .is-on .ix-pre,
+body.page-inkorg #ix.ix-nd .is-on .ix-miss,
+body.page-inkorg #ix.ix-nd .is-on .ix-offerstat {
+    color: #fff;
+}
+
+body.page-inkorg #ix.ix-nd .is-on .ix-prod::before {
+    background: #fff !important;
+}
+
+/* —— Dator —— */
+@media (min-width: 920px) {
+    html:has(body.page-inkorg #ix.ix-nd),
+    body.page-inkorg:has(#ix.ix-nd) {
+        overflow: hidden;
+    }
+
+    body.page-inkorg:has(#ix.ix-nd) .main {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    body.page-inkorg #ix.ix-nd {
+        display: grid !important;
+        grid-template-columns: 390px minmax(0, 1fr);
+        grid-template-rows: auto auto auto minmax(0, 1fr);
+        gap: 0 !important;
+        height: 100vh;
+        height: 100dvh;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden;
+        background: var(--bg-page);
+        border: 0;
+    }
+
+    body.page-inkorg #ix.ix-nd > .ix-banner,
+    body.page-inkorg #ix.ix-nd > p.ink-muted {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        margin: 0;
+        border-radius: 0;
+    }
+
+    body.page-inkorg #ix.ix-nd > .ix-split {
+        display: contents !important;
+    }
+
+    body.page-inkorg #ix.ix-nd > .ix-nd-bar {
+        grid-column: 1;
+        grid-row: 2;
+        display: block;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        background: var(--bg-page);
+    }
+
+    body.page-inkorg #ix.ix-nd > .ix-nd-tools {
+        grid-column: 1;
+        grid-row: 3;
+        display: flex !important;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px;
+        min-width: 0;
+        padding: 0 16px 12px;
+        border: 0;
+        border-bottom: 1px solid var(--col-line);
+        background: var(--bg-page);
+    }
+
+    body.page-inkorg #ix.ix-nd #ix-list {
+        grid-column: 1;
+        grid-row: 4;
+        display: block !important;
+        min-width: 0 !important;
+        min-height: 0;
+        height: auto !important;
+        max-height: none !important;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 0 !important;
+        border: 0 !important;
+        border-right: 1px solid var(--col-line) !important;
+        border-radius: 0 !important;
+        background: var(--bg-page) !important;
+        box-shadow: none !important;
+    }
+
+    body.page-inkorg #ix.ix-nd #ix-conv {
+        grid-column: 2;
+        grid-row: 2 / -1;
+        position: relative;
+        display: flex !important;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+        height: auto !important;
+        max-height: none !important;
+        overflow: hidden;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: var(--bg-page) !important;
+        box-shadow: none !important;
+    }
+
+    /* —— Listhuvud —— */
+    body.page-inkorg #ix.ix-nd .ix-nd-views,
+    body.page-inkorg #ix.ix-nd .ix-nd-gear,
+    body.page-inkorg #ix.ix-nd .ix-nd-filterbtn,
+    body.page-inkorg #ix.ix-nd .ix-nd-sheet-x {
+        display: none !important;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-lh {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 18px 16px 12px 18px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-lht {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-title {
+        margin: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--text-primary);
+        font-size: 21px;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-sub {
+        margin: 2px 0 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--text-secondary);
+        font-size: 12px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-search {
+        position: relative;
+        flex: 0 0 auto !important;
+        width: auto !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-search input[type="search"] {
+        box-sizing: border-box;
+        width: 72px !important;
+        min-width: 0 !important;
+        height: 30px !important;
+        min-height: 0 !important;
+        margin: 0;
+        padding: 0 8px 0 26px !important;
+        border: 0;
+        border-radius: 0;
+        background: var(--row-hover-2);
+        color: var(--text-primary);
+        font: inherit;
+        font-size: 13px;
+        transition: width 0.15s ease;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-search input[type="search"]::placeholder {
+        color: transparent;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-search::before {
+        content: "Sök";
+        position: absolute;
+        left: 26px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-secondary);
+        font-size: 13px;
+        pointer-events: none;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-search::after {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: 50%;
+        width: 12px;
+        height: 12px;
+        transform: translateY(-50%);
+        background: currentColor;
+        color: var(--text-secondary);
+        pointer-events: none;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") center / contain no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-search:focus-within::before,
+    body.page-inkorg #ix.ix-nd .ix-nd-search:has(input[type="search"]:not(:placeholder-shown))::before {
+        display: none;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-search input[type="search"]:focus,
+    body.page-inkorg #ix.ix-nd .ix-nd-search input[type="search"]:not(:placeholder-shown) {
+        width: 210px !important;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-search input[type="search"]:focus::placeholder {
+        color: var(--text-secondary);
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-new {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex: 0 0 auto;
+        height: 34px;
+        padding: 0 14px;
+        border: 0;
+        border-radius: 0;
+        background: var(--btn-primary);
+        color: var(--btn-primary-ink);
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    /* Varningschip och filter som små chips */
+    body.page-inkorg #ix.ix-nd .ix-nd-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 27px;
+        padding: 0 9px;
+        border: 0;
+        border-radius: 0;
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+        font-size: 12px;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-chip.is-on {
+        background: var(--warn-ink);
+        color: var(--btn-primary-ink);
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-filterform {
+        display: contents !important;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-field {
+        position: relative;
+        display: inline-flex !important;
+        flex-direction: row !important;
+        align-items: center;
+        gap: 4px;
+        height: 27px;
+        min-height: 0;
+        margin: 0;
+        padding: 0 8px;
+        border: 1px solid var(--col-line);
+        border-radius: 0;
+        background: var(--bg-page);
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-field select {
+        height: 25px !important;
+        min-height: 0 !important;
+        width: auto !important;
+        margin: 0;
+        padding: 0 14px 0 0 !important;
+        border: 0 !important;
+        border-radius: 0;
+        outline-offset: 2px;
+        background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23a0a8b2' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right center / 10px no-repeat;
+        color: var(--text-primary);
+        font: inherit;
+        font-size: 12px;
+        -webkit-appearance: none;
+        appearance: none;
+        max-width: 84px;
+    }
+
+    /* —— Läsvy —— */
+    body.page-inkorg #ix.ix-nd #ix-conv > .ix-cmain {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        min-height: 0;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    body.page-inkorg #ix.ix-nd:not(.is-open) #ix-conv > .ix-cmain {
+        align-items: center;
+        justify-content: center;
+    }
+
+    body.page-inkorg #ix.ix-nd #ix-conv > .ix-cust-empty {
+        display: none !important;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-back {
+        display: none !important;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-casehead {
+        flex: 0 0 auto;
+        padding: 26px 32px 0;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-casehead .ix-flash:empty {
+        display: none;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-casehead .ix-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 12px;
+        padding: 0;
+        margin: 0;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-casehead .ix-h1 {
+        flex: 1 1 260px;
+        min-width: 0;
+        margin: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 23px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.25;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-headform {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-casehead .ix-chip,
+    body.page-inkorg #ix.ix-nd .ix-casehead .ix-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 32px;
+        padding: 0 12px;
+        border: 1px solid var(--col-line);
+        border-radius: 0;
+        background: var(--bg-page);
+        color: var(--text-primary);
+        font-size: 13px;
+        font-weight: 550;
+        box-shadow: none;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-casehead .ix-pill.ix-s-open {
+        border-color: var(--ice);
+        background: var(--ice);
+        color: var(--ice-ink);
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-casehead .ix-pill.ix-s-park {
+        border-color: transparent;
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-casehead .ix-pill.ix-s-closed {
+        border-color: transparent;
+        background: var(--seg-bg);
+        color: var(--text-secondary);
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-casehead .ix-more {
+        width: 32px;
+        padding: 0;
+        justify-content: center;
+        border-color: transparent;
+        background: transparent;
+        color: var(--text-secondary);
+        font-size: 18px;
+        line-height: 1;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-casehead .ix-av {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        font-size: 9px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-menu {
+        border-radius: 0;
+        box-shadow: 0 8px 24px rgba(30, 45, 70, 0.14);
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-grok {
+        order: 10;
+        flex: 0 0 100%;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 6px 0 0;
+        padding: 9px 13px;
+        border: 0;
+        border-radius: 0;
+        background: var(--bg-subtle);
+        color: var(--text-secondary);
+        font-size: 13px;
+    }
+
+    :root.theme-dark body.page-inkorg #ix.ix-nd .ix-nd-grok {
+        background: var(--seg-bg);
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-grok b {
+        color: var(--text-primary);
+        font-weight: 600;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-grokstrip {
+        margin: 8px 32px 0;
+        flex: 0 0 auto;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-vgrid {
+        display: flex !important;
+        flex: 1 1 auto;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        min-height: 0;
+        min-width: 0;
+        gap: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-vcol {
+        flex: 1 1 auto !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-height: 0;
+        min-width: 0;
+        padding: 0 !important;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-thread {
+        min-height: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-msgs {
+        margin: 14px 32px 0;
+        padding: 0;
+        border-top: 1px solid var(--col-line);
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-msg {
+        margin: 0;
+        padding: 20px 0 8px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-msg.is-us {
+        background: transparent;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-mh {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-t16 {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-meta {
+        margin-left: auto;
+        color: var(--text-secondary);
+        font-size: 12.5px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-mh .ix-view {
+        order: 3;
+        display: inline-flex;
+        padding: 2px;
+        border: 0;
+        border-radius: 0;
+        background: var(--seg-bg);
+        font-size: 12px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-mh .ix-view button {
+        padding: 4px 10px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: var(--text-secondary);
+        font: inherit;
+        font-size: 12px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-mh .ix-view button.is-on,
+    body.page-inkorg #ix.ix-nd .ix-mh .ix-view button[aria-pressed="true"] {
+        background: var(--seg-on);
+        color: var(--text-primary);
+        font-weight: 550;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-sec {
+        margin-top: 2px;
+        color: var(--text-secondary);
+        font-size: 12.5px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-msg .ix-body {
+        max-width: 720px;
+        margin-top: 18px;
+        color: var(--text-primary);
+        font-size: 15px;
+        line-height: 1.65;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-msg .ix-body + .ix-body,
+    body.page-inkorg #ix.ix-nd .ix-nd-quoted .ix-body {
+        margin-top: 8px;
+    }
+
+    /* Svarsrutan längst ner: kant, raka hörn */
+    body.page-inkorg #ix.ix-nd .ix-nd-compose {
+        margin: 12px 24px 24px;
+        border: 1px solid var(--col-line);
+        border-radius: 0;
+        background: var(--bg-page);
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-compose:not(.is-grown) .ix-btn.ix-pri,
+    body.page-inkorg #ix.ix-nd .ix-nd-compose .ix-pri {
+        border: 0;
+        border-radius: 0;
+        background: var(--btn-primary);
+        color: var(--btn-primary-ink);
+        font-weight: 600;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-compose .ix-btn {
+        border-radius: 0;
+    }
+
+    /* —— Kundkort: flik + lager —— */
+    body.page-inkorg #ix.ix-nd .ix-kcard-tab {
+        position: absolute;
+        right: 0;
+        top: 50%;
+        z-index: 3;
+        transform: translateY(-50%);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 16px 8px;
+        border: 0;
+        border-radius: 0;
+        background: var(--bg-page);
+        box-shadow: -4px 0 18px rgba(30, 45, 70, 0.1);
+        color: var(--ice);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        writing-mode: vertical-rl;
+        cursor: pointer;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-kcard-tab svg {
+        width: 14px;
+        height: 14px;
+        transform: rotate(90deg);
+    }
+
+    body.page-inkorg #ix.ix-nd.ix-side-on .ix-kcard-tab {
+        display: none;
+    }
+
+    body.page-inkorg #ix.ix-nd #ix-cust {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 5;
+        display: flex !important;
+        flex-direction: column;
+        width: 300px !important;
+        min-width: 0 !important;
+        max-width: 100%;
+        padding: 18px 20px 24px !important;
+        overflow-y: auto;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: var(--bg-page) !important;
+        box-shadow: -10px 0 40px rgba(30, 45, 70, 0.16);
+        transform: translateX(calc(100% + 60px));
+        visibility: hidden;
+        transition: transform 0.22s ease, visibility 0s linear 0.22s;
+    }
+
+    body.page-inkorg #ix.ix-nd.ix-side-on #ix-cust {
+        transform: none;
+        visibility: visible;
+        transition: transform 0.22s ease;
+    }
+
+    body.page-inkorg #ix.ix-nd #ix-cust > :not(.ix-sidefold) {
+        display: block;
+    }
+
+    body.page-inkorg #ix.ix-nd #ix-cust > .ix-kund-toggle {
+        display: none !important;
+    }
+
+    body.page-inkorg #ix.ix-nd #ix-cust > .ix-kund-body[hidden] {
+        display: block !important;
+    }
+
+    body.page-inkorg #ix.ix-nd #ix-cust .ix-sidefold {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        margin: 0;
+        width: 28px;
+        height: 28px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: var(--text-secondary);
+    }
+
+    body.page-inkorg #ix.ix-nd #ix-cust .ix-kund-label {
+        margin: 0 0 14px;
+        padding: 0 0 12px;
+        border-bottom: 1px solid var(--col-line);
+        color: var(--ice);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0;
+        text-transform: none;
+    }
+
+    body.page-inkorg #ix.ix-nd #ix-cust select,
+    body.page-inkorg #ix.ix-nd #ix-cust input,
+    body.page-inkorg #ix.ix-nd #ix-cust textarea,
+    body.page-inkorg #ix.ix-nd #ix-cust .ix-btn,
+    body.page-inkorg #ix.ix-nd #ix-cust .ix-chip {
+        border-radius: 0;
+    }
+
+    /* Raka hörn på resten av ytan (docs/design.md) */
+    body.page-inkorg #ix.ix-nd .ix-btn,
+    body.page-inkorg #ix.ix-nd .ix-chip,
+    body.page-inkorg #ix.ix-nd .ix-nd-quoted,
+    body.page-inkorg #ix.ix-nd dialog,
+    body.page-inkorg #ix.ix-nd .ix-newmail {
+        border-radius: 0;
+    }
+}
+
+/* —— Mobil (under 920 px): helbreddsvyer enligt m-02 (lista), m-03 (öppet mejl) och m-04 (kundkort som ark) —— */
+@media (max-width: 919px) {
+    /* KOM-114: dokumentet rullar under 920 px. Skalets lås (viewporthöjd + overflow: hidden)
+       hör till skrivbordets inre scrollyta, som här är borttagen (overflow: visible nedan). */
+    html:has(body.page-inkorg #ix.ix-nd.is-open),
+    body.page-inkorg:has(#ix.ix-nd.is-open),
+    body.page-inkorg:has(#ix.ix-nd.is-open) > .main,
+    body.page-inkorg #ix.ix-nd.is-open,
+    body.page-inkorg #ix.ix-nd.is-open > .ix-split {
+        height: auto !important;
+        max-height: none !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+    }
+
+    html:has(body.page-inkorg #ix.ix-nd.is-open) {
+        overflow-y: auto !important;
+    }
+
+    body.page-inkorg:has(#ix.ix-nd) .main {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    body.page-inkorg #ix.ix-nd {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-content: start;
+        gap: 0 !important;
+        margin: 0 !important;
+        padding: 0 0 calc(var(--tabbar-h) + var(--tabbar-extra) + 16px + env(safe-area-inset-bottom)) !important;
+        background: var(--bg-page);
+    }
+
+    body.page-inkorg #ix.ix-nd > .ix-banner,
+    body.page-inkorg #ix.ix-nd > p.ink-muted {
+        grid-column: 1 / -1;
+        margin: 0;
+        border-radius: 0;
+    }
+
+    body.page-inkorg #ix.ix-nd > .ix-split,
+    body.page-inkorg #ix.ix-nd > .ix-nd-bar,
+    body.page-inkorg #ix.ix-nd > .ix-nd-tools,
+    body.page-inkorg #ix.ix-nd .ix-nd-lh {
+        display: contents !important;
+    }
+
+    body.page-inkorg #ix.ix-nd.is-open > .ix-nd-bar,
+    body.page-inkorg #ix.ix-nd.is-open > .ix-nd-tools,
+    body.page-inkorg #ix.ix-nd.is-open #ix-list,
+    body.page-inkorg #ix.ix-nd:not(.is-open) #ix-conv {
+        display: none !important;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-lht {
+        grid-column: 1;
+        grid-row: 2;
+        min-width: 0;
+        padding: 14px 8px 10px 16px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-title {
+        margin: 0;
+        color: var(--text-primary);
+        font-size: 26px;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-sub {
+        margin: 3px 0 0;
+        color: var(--text-secondary);
+        font-size: 14px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-new {
+        grid-column: 2;
+        grid-row: 2;
+        align-self: center;
+        display: inline-flex;
+        align-items: center;
+        height: 38px;
+        margin: 4px 16px 0 0;
+        padding: 0 16px;
+        border: 0;
+        border-radius: 0;
+        background: var(--btn-primary);
+        color: var(--btn-primary-ink);
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-views {
+        grid-column: 1;
+        grid-row: 3;
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        margin: 0;
+        padding: 10px 0 10px 16px;
+        border: 0;
+        border-top: 1px solid var(--col-line);
+        overflow-x: auto;
+        scrollbar-width: none;
+        /* Rullindikator utan JS: en skuggkant vid sidan där det finns fler flikar att rulla till. Täckskikten ligger
+           "local" (följer innehållet) och döljer skuggan när kanten är nådd; skuggan ligger "scroll" (fast i kanten). */
+        background: var(--bg-page); /* reserv om webbläsaren saknar color-mix: då ingen indikator, men samma färg som förut */
+        background:
+            linear-gradient(to right, var(--bg-page) 30%, transparent) left center / 36px 100% no-repeat local,
+            linear-gradient(to left, var(--bg-page) 30%, transparent) right center / 36px 100% no-repeat local,
+            linear-gradient(to right, color-mix(in srgb, var(--text-secondary) 35%, transparent), transparent) left center / 16px 100% no-repeat scroll,
+            linear-gradient(to left, color-mix(in srgb, var(--text-secondary) 35%, transparent), transparent) right center / 16px 100% no-repeat scroll,
+            var(--bg-page);
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-views::-webkit-scrollbar {
+        display: none;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-tab {
+        display: inline-flex;
+        align-items: center;
+        flex: 0 0 auto;
+        height: 32px;
+        min-height: 32px !important;
+        min-width: 0 !important;
+        padding: 0 12px;
+        border: 1px solid var(--col-line);
+        border-radius: 0;
+        /* genomskinlig (samma färg som raden) så att rullindikatorn syns genom flikarna vid kanten */
+        background: transparent;
+        color: var(--text-secondary);
+        font-size: 14px;
+        font-weight: 450;
+        text-decoration: none;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-tab.is-on {
+        border-color: transparent;
+        background: var(--ice-soft);
+        color: var(--ice);
+        font-weight: 600;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-count {
+        margin-left: 6px;
+        color: inherit;
+        font-size: 14px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-chip {
+        grid-column: 2;
+        grid-row: 3;
+        align-self: center;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 32px;
+        margin: 0 16px 0 6px;
+        padding: 0 10px;
+        border: 0;
+        border-radius: 0;
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-chip.is-on {
+        background: var(--warn-ink);
+        color: var(--btn-primary-ink);
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-search {
+        grid-column: 1 / -1;
+        grid-row: 4;
+        position: relative;
+        margin: 0 16px 8px !important;
+        padding: 0 !important;
+        width: auto !important;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-search input[type="search"] {
+        box-sizing: border-box;
+        width: 100% !important;
+        height: 40px !important;
+        min-height: 40px !important;
+        padding: 0 12px 0 38px !important;
+        border: 1px solid var(--col-line);
+        border-radius: 0;
+        background: var(--bg-page);
+        color: var(--text-primary);
+        font: inherit;
+        font-size: 16px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-search input[type="search"]::placeholder {
+        color: transparent;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-search input[type="search"]:focus::placeholder {
+        color: var(--text-secondary);
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-search::before {
+        content: "Sök";
+        position: absolute;
+        left: 38px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-secondary);
+        font-size: 16px;
+        pointer-events: none;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-search:focus-within::before,
+    body.page-inkorg #ix.ix-nd .ix-nd-search:has(input[type="search"]:not(:placeholder-shown))::before {
+        display: none;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-search::after {
+        content: "";
+        position: absolute;
+        left: 13px;
+        top: 50%;
+        width: 16px;
+        height: 16px;
+        transform: translateY(-50%);
+        background: var(--text-secondary);
+        pointer-events: none;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") center / contain no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-filterbtn {
+        grid-column: 1 / -1;
+        grid-row: 5;
+        justify-self: start;
+        height: 30px;
+        min-height: 30px !important;
+        margin: 0 16px 8px;
+        padding: 0 12px;
+        border: 1px solid var(--col-line);
+        border-radius: 0;
+        background: var(--bg-page);
+        color: var(--text-secondary);
+        font: inherit;
+        font-size: 13px;
+    }
+
+    body.page-inkorg #ix.ix-nd #ix-list {
+        grid-column: 1 / -1;
+        grid-row: 6;
+        min-width: 0;
+        padding: 0 !important;
+        border: 0 !important;
+        border-top: 1px solid var(--col-line) !important;
+        border-radius: 0 !important;
+        background: var(--bg-page) !important;
+        box-shadow: none !important;
+    }
+
+    body.page-inkorg #ix.ix-nd li.ix-it > a.item-main {
+        grid-template-columns: 40px minmax(0, 1fr);
+        padding: 14px 16px 14px 32px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-av32 {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-dot {
+        left: 14px;
+        top: 28px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nm {
+        font-size: 16px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-dt {
+        font-size: 14px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-sub,
+    body.page-inkorg #ix.ix-nd .ix-pre {
+        font-size: 15px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-addr {
+        font-size: 13px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-prod {
+        font-size: 13px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-miss,
+    body.page-inkorg #ix.ix-nd .ix-offerstat {
+        font-size: 13px;
+    }
+
+    /* Öppet mejl, full bredd */
+    body.page-inkorg #ix.ix-nd #ix-conv,
+    body.page-inkorg #ix.ix-nd #ix-conv > .ix-cmain,
+    body.page-inkorg #ix.ix-nd #ix-conv .ix-vgrid,
+    body.page-inkorg #ix.ix-nd #ix-conv .ix-vcol,
+    body.page-inkorg #ix.ix-nd #ix-conv .ix-thread,
+    body.page-inkorg #ix.ix-nd #ix-conv .ix-msgs {
+        display: block !important;
+        height: auto !important;
+        max-height: none !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+    }
+
+    body.page-inkorg #ix.ix-nd #ix-conv {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        position: static;
+        min-width: 0;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    body.page-inkorg #ix.ix-nd #ix-conv > .ix-cust-empty {
+        display: none !important;
+    }
+
+    body.page-inkorg #ix.ix-nd #ix-conv > .ix-cmain {
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-back {
+        position: relative;
+        display: flex !important;
+        align-items: center;
+        height: 56px;
+        padding: 0 16px;
+        border-bottom: 1px solid var(--col-line);
+        font-size: 0;
+        color: var(--text-primary);
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-back::before {
+        content: "";
+        width: 22px;
+        height: 22px;
+        background: currentColor;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-casehead {
+        position: relative;
+        padding: 18px 16px 0;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-casehead .ix-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-casehead .ix-h1 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        margin: 0;
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        white-space: normal;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-headform {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-casehead .ix-chip,
+    body.page-inkorg #ix.ix-nd .ix-casehead .ix-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 40px;
+        min-height: 40px;
+        padding: 0 14px;
+        border: 1px solid var(--col-line);
+        border-radius: 0;
+        background: var(--bg-page);
+        color: var(--text-primary);
+        font-size: 15px;
+        font-weight: 500;
+        box-shadow: none;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-casehead .ix-pill.ix-s-open {
+        border-color: var(--ice);
+        background: var(--ice);
+        color: var(--ice-ink);
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-casehead .ix-pill.ix-s-park {
+        border-color: transparent;
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-casehead .ix-pill.ix-s-closed {
+        border-color: transparent;
+        background: var(--seg-bg);
+        color: var(--text-secondary);
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-casehead .ix-row > .ix-dd {
+        position: absolute;
+        top: -44px;
+        right: 8px;
+        z-index: 4;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-casehead .ix-more {
+        width: 40px;
+        padding: 0;
+        justify-content: center;
+        border-color: transparent;
+        background: transparent;
+        color: var(--text-secondary);
+        font-size: 20px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-grok {
+        order: 10;
+        flex: 0 0 100%;
+        display: flex;
+        gap: 8px;
+        margin: 2px 0 0;
+        padding: 10px 14px;
+        border: 0;
+        border-radius: 0;
+        background: var(--bg-subtle);
+        color: var(--text-secondary);
+        font-size: 14px;
+    }
+
+    :root.theme-dark body.page-inkorg #ix.ix-nd .ix-nd-grok {
+        background: var(--seg-bg);
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-grok b {
+        color: var(--ice);
+        font-weight: 600;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-vgrid {
+        display: block !important;
+        padding: 0;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-msgs {
+        margin: 14px 16px 0;
+        padding: 0;
+        border-top: 1px solid var(--col-line);
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-msg {
+        margin: 0;
+        padding: 16px 0 8px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-mh {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 12px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-t16 {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-meta {
+        margin-left: auto;
+        color: var(--text-secondary);
+        font-size: 13px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-mh .ix-view {
+        flex: 0 0 100%;
+        display: flex;
+        padding: 3px;
+        border: 0;
+        border-radius: 0;
+        background: var(--seg-bg);
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-mh .ix-view button {
+        flex: 1;
+        height: 36px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: var(--text-secondary);
+        font: inherit;
+        font-size: 15px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-mh .ix-view button.is-on,
+    body.page-inkorg #ix.ix-nd .ix-mh .ix-view button[aria-pressed="true"] {
+        background: var(--seg-on);
+        color: var(--text-primary);
+        font-weight: 600;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-sec {
+        color: var(--text-secondary);
+        font-size: 13px;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-msg .ix-body {
+        margin-top: 14px;
+        color: var(--text-primary);
+        font-size: 16px;
+        line-height: 1.65;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-compose {
+        box-sizing: border-box;
+        width: auto !important;
+        max-width: none !important;
+        margin: 12px 16px;
+        border: 1px solid var(--col-line);
+        border-radius: 0;
+        background: var(--bg-page);
+        box-shadow: none !important;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-readreply::before,
+    body.page-inkorg #ix.ix-nd .ix-readreply::after,
+    body.page-inkorg #ix.ix-nd .ix-nd-compose::before {
+        display: none !important;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-compose .ix-pri {
+        border: 0;
+        border-radius: 0;
+        background: var(--btn-primary);
+        color: var(--btn-primary-ink);
+        font-weight: 600;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-compose .ix-btn {
+        border-radius: 0;
+    }
+
+    /* Kundkort: tunn vertikal flik i högerkanten som öppnar ett ark underifrån (m-04, KOM-114).
+       Alla lägesegenskaper sätts uttryckligen så inget läcker från skrivbordsregeln. */
+    body.page-inkorg #ix.ix-nd .ix-kcard-tab {
+        position: fixed;
+        right: 0;
+        left: auto;
+        top: 50%;
+        bottom: auto;
+        transform: translateY(-50%);
+        writing-mode: vertical-rl;
+        z-index: 6;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: auto;
+        height: auto;
+        padding: 12px 6px;
+        border: 0;
+        border-radius: 0;
+        background: var(--bg-page);
+        box-shadow: -2px 0 12px rgba(30, 45, 70, 0.18);
+        color: var(--ice);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-kcard-tab svg {
+        width: 14px;
+        height: 14px;
+        transform: rotate(90deg);
+    }
+
+    body.page-inkorg #ix.ix-nd.ix-side-on .ix-kcard-tab {
+        display: none;
+    }
+
+    /* Fliken ligger över högerkanten: tråden reserverar plats så att texten aldrig hamnar under den. */
+    body.page-inkorg #ix.ix-nd.is-open .ix-msgs {
+        margin-right: 40px;
+    }
+
+    body.page-inkorg #ix.ix-nd.ix-side-on::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 59;
+        background: rgba(20, 30, 45, 0.4);
+    }
+
+    body.page-inkorg #ix.ix-nd #ix-cust {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        display: flex !important;
+        flex-direction: column;
+        width: auto !important;
+        max-height: 84dvh;
+        padding: 26px 16px calc(20px + env(safe-area-inset-bottom)) !important;
+        overflow-y: auto;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: var(--bg-page) !important;
+        box-shadow: 0 -10px 40px rgba(30, 45, 70, 0.18);
+        transform: translateY(105%);
+        visibility: hidden;
+        transition: transform 0.22s ease, visibility 0s linear 0.22s;
+    }
+
+    body.page-inkorg #ix.ix-nd.ix-side-on #ix-cust {
+        transform: none;
+        visibility: visible;
+        transition: transform 0.22s ease;
+    }
+
+    body.page-inkorg #ix.ix-nd #ix-cust::before {
+        content: "";
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        width: 36px;
+        height: 4px;
+        margin-left: -18px;
+        background: var(--col-line);
+    }
+
+    body.page-inkorg #ix.ix-nd #ix-cust > .ix-kund-toggle {
+        display: none !important;
+    }
+
+    body.page-inkorg #ix.ix-nd #ix-cust > .ix-kund-body[hidden] {
+        display: block !important;
+    }
+
+    body.page-inkorg #ix.ix-nd #ix-cust .ix-sidefold {
+        position: absolute;
+        top: 18px;
+        right: 12px;
+        display: inline-flex;
+        width: 36px;
+        height: 36px;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: var(--text-secondary);
+    }
+
+    body.page-inkorg #ix.ix-nd #ix-cust .ix-sidefold-arrow {
+        transform: rotate(90deg);
+    }
+
+    body.page-inkorg #ix.ix-nd #ix-cust .ix-kund-label {
+        margin: 0 0 12px;
+        padding: 0 0 12px;
+        border-bottom: 1px solid var(--col-line);
+        color: var(--text-primary);
+        font-size: 20px;
+        font-weight: 650;
+        letter-spacing: -0.01em;
+        text-transform: none;
+    }
+
+    body.page-inkorg #ix.ix-nd #ix-cust select,
+    body.page-inkorg #ix.ix-nd #ix-cust input,
+    body.page-inkorg #ix.ix-nd #ix-cust textarea,
+    body.page-inkorg #ix.ix-nd #ix-cust .ix-btn,
+    body.page-inkorg #ix.ix-nd #ix-cust .ix-chip {
+        border-radius: 0;
+    }
+}
+
+/* Design 2/4 rättning 1: 801–919 px. Flikraden i botten gäller från 920 px nedåt, men filterarket (Filter-knappen) var bara på från 800 px nedåt,
+   så filtren låg som rå formulärrad ovanför sidan. Samma ark som på mobil, i samma kantiga stil. */
+@media (min-width: 801px) and (max-width: 919px) {
+    body.page-inkorg #ix.ix-nd .ix-nd-filterbtn {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-sheet-x {
+        display: inline-flex;
+        align-self: flex-end;
+        border: 0;
+        background: transparent;
+        color: var(--text-primary);
+        font: inherit;
+        padding: 6px 0;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-filterform:not(.is-sheet) {
+        display: none;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-filterform.is-sheet {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        position: fixed;
+        z-index: 40;
+        left: 12px;
+        right: 12px;
+        top: 64px;
+        padding: 12px;
+        background: var(--bg-page);
+        border: 1px solid var(--col-line);
+        border-radius: 0;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+    }
+}
+
+/* Regler: vanliga inkorgsregler överst, resten hopfällt under Avancerat */
+body.page-inkorg .rg-rules {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+body.page-inkorg .rg-h {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+body.page-inkorg .rg-count {
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+body.page-inkorg .rg-sentence {
+    flex: 1 1 260px;
+    min-width: 0;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+body.page-inkorg .rg-rule-form,
+body.page-inkorg .rg-conds {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+body.page-inkorg .rg-cond,
+body.page-inkorg .rg-rule-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+body.page-inkorg .rg-cond input[type="text"] {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+
+body.page-inkorg .rg-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+}
+
+body.page-inkorg .rg-arrow {
+    color: var(--text-secondary);
+}
+
+body.page-inkorg .rg-rule-save {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 0;
+    background: var(--brand);
+    color: var(--text-inverse);
+    -webkit-text-fill-color: var(--text-inverse);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+body.page-inkorg .rg-cond select,
+body.page-inkorg .rg-cond input[type="text"],
+body.page-inkorg .rg-rule-line select {
+    display: inline-block;
+    width: auto;
+    flex: 0 0 auto;
+    height: 34px;
+    min-height: 34px;
+    padding: 0 32px 0 8px;
+    border: 1px solid var(--border);
+    border-radius: 0;
+    background-color: var(--bg-field);
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+}
+
+body.page-inkorg .rg-cond input[type="text"] {
+    flex: 1 1 200px;
+    padding-right: 8px;
+}
+
+@media (max-width: 719px) {
+    body.page-inkorg .rg-cond input[type="text"] {
+        flex-basis: 100%;
+    }
+}
+
+body.page-inkorg .rg-adv {
+    margin-top: 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+}
+
+body.page-inkorg .rg-adv > summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+body.page-inkorg .rg-adv[open] > summary {
+    color: var(--brand);
+}
+
+/* Instack på smal skärm (#656). */
+@media (max-width: 480px) {
+    /* #656: flikraden får hela bredden och scrollar i sidled; «att granska» ligger på Filter-raden i stället för att täcka flikarna. */
+    body.page-inkorg #ix.ix-nd .ix-nd-views {
+        grid-column: 1 / -1;
+        padding-right: 16px;
+        scroll-snap-type: x proximity;
+        scroll-padding-left: 16px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-views > * {
+        scroll-snap-align: start;
+    }
+
+    body.page-inkorg #ix.ix-nd .ix-nd-chip {
+        grid-column: 2;
+        grid-row: 5;
+        margin: 4px 16px 0 6px;
+    }
+}
+
+/* Manuell Skicka offert: besked under knapparna och dubblettvarning (inkorg-quote-send.js) */
+body.page-inkorg .ix-quote-status { margin: 6px 0 0; font-size: 13px; }
+body.page-inkorg .ix-quote-status[data-state="err"] { color: #b3261e; }
+body.page-inkorg .ix-quote-status[data-state="ok"] { color: #1b6e3c; }
+body.page-inkorg .ix-quote-confirm { flex-basis: 100%; margin-top: 8px; padding: 10px; border: 1px solid #d8d8d8; border-radius: 8px; background: #fffbe6; }
+body.page-inkorg .ix-quote-confirm p { margin: 0 0 8px; }
+body.page-inkorg .ix-quote-confirm .ix-btn + .ix-btn { margin-left: 6px; }
+
+
+/* CLA-70: Skicka-knappen på mobil. .ix-cfoot .ix-split stretchas under 430 px
+   (flex: 1 i del2) medan innerknapparna är innehållsbreda och målade med
+   var(--btn-primary) av nd-reglerna — då syns v2-containerns var(--brand)
+   som en tom blå yta och pilen som en svart fyrkant. Hela kontrollen ska
+   vara en färg, huvudknappen fylla vänster del och pilen sitta till höger.
+   Busy/disabled dimmar hela gruppen, även på desktop. */
+body.page-inkorg .ix-v2 .ix-cfoot .ix-split:has([data-savebtn]:disabled),
+body.page-inkorg .ix-v2 .ix-cfoot .ix-split:has([data-savebtn][aria-busy="true"]),
+body.page-inkorg .ix-v2 .ix-cfoot .ix-split.is-busy {
+    opacity: 0.55;
+    background: var(--btn-primary);
+}
+
+body.page-inkorg .ix-v2 .ix-cfoot .ix-split:has([data-savebtn]:disabled) [data-savebtn],
+body.page-inkorg .ix-v2 .ix-cfoot .ix-split:has([data-savebtn]:disabled) .ix-car,
+body.page-inkorg .ix-v2 .ix-cfoot .ix-split:has([data-savebtn][aria-busy="true"]) [data-savebtn],
+body.page-inkorg .ix-v2 .ix-cfoot .ix-split:has([data-savebtn][aria-busy="true"]) .ix-car,
+body.page-inkorg .ix-v2 .ix-cfoot .ix-split.is-busy [data-savebtn],
+body.page-inkorg .ix-v2 .ix-cfoot .ix-split.is-busy .ix-car {
+    opacity: 1;
+    cursor: not-allowed;
+    background: var(--btn-primary);
+    color: var(--btn-primary-ink);
+    -webkit-text-fill-color: var(--btn-primary-ink);
+    -webkit-appearance: none;
+    appearance: none;
+    box-shadow: none;
+}
+
+@media (max-width: 430px) {
+    body.page-inkorg .ix-v2 .ix-cfoot .ix-split {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        flex: 1 1 100%;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        margin-left: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: var(--btn-primary);
+        overflow: hidden;
+    }
+
+    body.page-inkorg .ix-v2 .ix-cfoot .ix-split [data-savebtn] {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: auto;
+        justify-content: center;
+        text-align: center;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        background: var(--btn-primary);
+        color: var(--btn-primary-ink);
+        -webkit-text-fill-color: var(--btn-primary-ink);
+        -webkit-appearance: none;
+        appearance: none;
+        box-shadow: none;
+    }
+
+    body.page-inkorg .ix-v2 .ix-cfoot .ix-split .ix-car {
+        flex: 0 0 46px;
+        width: 46px;
+        max-width: 46px;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        border-left: 1px solid color-mix(in srgb, var(--btn-primary-ink) 22%, transparent);
+        border-radius: 0;
+        background: var(--btn-primary);
+        color: var(--btn-primary-ink);
+        -webkit-text-fill-color: var(--btn-primary-ink);
+        -webkit-appearance: none;
+        appearance: none;
+        box-shadow: none;
+    }
+}
+
+/* Nytt ärende: träfflistan under Till (kontaktsökning). Inline, ingen överlappning; 44 px målyta. */
+body.page-inkorg .ix-newmail .ix-nc-to { display: block; }
+body.page-inkorg .ix-newmail .ix-nc-picked { margin: 4px 0 0; font-size: 13px; color: var(--text-secondary); }
+body.page-inkorg .ix-newmail .ix-nc-err { margin: 8px 0 0; color: var(--danger, #b42318); font-size: 14px; }
+body.page-inkorg .ix-newmail .ix-nc-hits {
+    margin: 6px 0 0; padding: 0; list-style: none; max-height: 40vh; overflow-y: auto;
+    border: 1px solid var(--border); border-radius: 8px; background: var(--bg-field);
+}
+body.page-inkorg .ix-newmail .ix-nc-hit { min-height: 44px; box-sizing: border-box; padding: 8px 12px; cursor: pointer; border-bottom: 1px solid var(--border); }
+body.page-inkorg .ix-newmail .ix-nc-hit:last-child { border-bottom: 0; }
+body.page-inkorg .ix-newmail .ix-nc-hit[aria-selected="true"],
+body.page-inkorg .ix-newmail .ix-nc-hit:hover { background: var(--side-on); }
+body.page-inkorg .ix-newmail .ix-nc-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 14px; }
+body.page-inkorg .ix-newmail .ix-nc-badge { font-size: 12px; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border); color: var(--text-secondary); }
+body.page-inkorg .ix-newmail .ix-nc-sub { display: block; font-size: 13px; color: var(--text-secondary); overflow-wrap: anywhere; }
+
+/* Nytt ärende: flikarna Intern anteckning / Skicka till kund som i svarsrutan, och gul textyta i anteckningsläge. */
+body.page-inkorg .ix-newmail .ix-ctabs { flex-direction: row; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+body.page-inkorg .ix-newmail .ix-ctabs label { flex-direction: row; gap: 0; margin: 0; }
+body.page-inkorg .ix-newmail .ix-ctabs input { width: 0; height: 0; min-height: 0; padding: 0; border: 0; }
+body.page-inkorg .ix-nc-form.is-note textarea { background: color-mix(in srgb, var(--warning) 10%, var(--bg-field)); }
+body.page-inkorg .ix-newmail .ix-ctabs .ix-tab:has(input:focus-visible) { outline: 2px solid var(--accent, #0a66c2); outline-offset: 2px; }
+
+/* Mer ▾ (ix-nd-more i vyraden, ixs-more i sidopanelen): bara kärnkunder, tenant 1 har inte klasserna. */
+body.page-inkorg .ixs-more > summary { list-style: none; cursor: pointer; }
+body.page-inkorg .ixs-more > summary::-webkit-details-marker { display: none; }
+
+@media (max-width: 919px) {
+    /* I vyraden (mobil, overflow-x:auto) är Mer ▾ inte en absolut dropdown, som klipps av: öppen visas innehållet inline i flikraden. */
+    body.page-inkorg #ix.ix-nd .ix-nd-more { display: inline-flex; flex: 0 0 auto; position: static; }
+    body.page-inkorg #ix.ix-nd .ix-nd-more > summary { list-style: none; cursor: pointer; }
+    /* samma flikstil som .ix-nd-tab (ca rad 1180) */
+    body.page-inkorg #ix.ix-nd .ix-nd-more > summary {
+        display: inline-flex; align-items: center; flex: 0 0 auto; height: 32px; min-height: 32px !important; min-width: 0 !important;
+        padding: 0 12px; border: 1px solid var(--col-line); border-radius: 0; background: transparent;
+        color: var(--text-secondary); font-size: 14px; font-weight: 450; text-decoration: none;
+    }
+    body.page-inkorg #ix.ix-nd .ix-nd-more > summary::-webkit-details-marker { display: none; }
+    body.page-inkorg #ix.ix-nd .ix-nd-more:not([open]) > :not(summary) { display: none; }
+    body.page-inkorg #ix.ix-nd .ix-nd-more[open] > :not(summary) {
+        display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; position: static; z-index: auto;
+        margin: 0; padding: 0; background: none; border: 0;
+    }
+}
+
+/* Redigerbar rubrik i ärendehuvudet */
+body.page-inkorg #ix .ix-h1 .ix-title-edit { background: none; border: 0; padding: 0 0 0 .4em; cursor: pointer; opacity: 0; font-size: .7em; color: inherit; }
+body.page-inkorg #ix .ix-h1:hover .ix-title-edit, body.page-inkorg #ix .ix-h1 .ix-title-edit:focus { opacity: .6; }
+body.page-inkorg #ix .ix-h1 .ix-h1-text { cursor: text; }
+body.page-inkorg #ix .ix-h1 .ix-title-input { font: inherit; width: 100%; min-width: 12em; box-sizing: border-box; }
+
+/* Inkorg: slå ihop ärenden för hand och vidarebefordra (kö 6). Ljust tema, som mockupen. */
+body.page-inkorg #ix.ix-nd .ix-nd-compose[hidden], body.page-inkorg #ix.ix-nd .ix-fwd[hidden],
+body.page-inkorg .ix-merge-dialog [hidden] { display: none !important; }
+body.page-inkorg #ix.ix-nd .ix-nd-compose.ix-fwd { display: flex; flex-direction: column; gap: 6px; }
+body.page-inkorg .ix-ctabs button.ix-tab, body.page-inkorg .ix-ctabs span.ix-tab { display: inline-flex; align-items: center; background: transparent; border: 0; font: inherit; font-size: 14px; color: var(--text-secondary, #4b5563); cursor: pointer; }
+body.page-inkorg .ix-ctabs button.ix-tab:disabled { opacity: .5; cursor: default; }
+body.page-inkorg .ix-fwd .ix-ctabs .ix-tab.is-on { background: var(--bg-raised, #e8f1fb); font-weight: 600; color: var(--text-primary, #1a1f27); cursor: default; }
+body.page-inkorg #ix.ix-nd .ix-nd-compose.ix-fwd { align-items: stretch; }
+body.page-inkorg .ix-fwd-head { align-self: stretch; }
+body.page-inkorg .ix-fwd-row { justify-content: flex-start; text-align: left; }
+body.page-inkorg .ix-fwd-head { display: flex; flex-direction: column; gap: 2px; padding: 4px 0 6px; }
+body.page-inkorg .ix-fwd-row { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: #4b5563; }
+body.page-inkorg .ix-fwd-row input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 13px; background: transparent; color: #1a1f27; }
+body.page-inkorg .ix-fwd-subj > span:last-child { color: #1a1f27; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.page-inkorg .ix-fwd-quote { margin: 8px 0 6px; border-left: 3px solid rgba(26, 31, 39, 0.18); padding: 4px 0 4px 12px; font-size: 12.5px; color: #4b5563; }
+body.page-inkorg .ix-fwd-qh { font-weight: 650; color: #1a1f27; margin-bottom: 4px; }
+body.page-inkorg .ix-fwd-qh span { font-weight: 400; color: #6b7280; }
+body.page-inkorg .ix-fwd-qb { line-height: 1.45; white-space: pre-wrap; max-height: 220px; overflow: auto; }
+body.page-inkorg .ix-merge-dialog { width: 560px; max-width: calc(100vw - 32px); background: #fff; color: #1a1f27; border: 1px solid rgba(26, 31, 39, 0.12); border-radius: 14px; box-shadow: 0 18px 48px rgba(15, 23, 42, 0.22); padding: 20px 22px 18px; }
+body.page-inkorg .ix-merge-dialog::backdrop { background: rgba(15, 23, 42, 0.28); }
+body.page-inkorg .ix-merge-h { display: flex; align-items: center; justify-content: space-between; }
+body.page-inkorg .ix-merge-h h2 { margin: 0; font-size: 18px; font-weight: 650; }
+body.page-inkorg .ix-merge-x { border: 0; background: none; font-size: 22px; color: #6b7280; cursor: pointer; }
+body.page-inkorg .ix-merge-p { margin: 6px 0 14px; font-size: 13.5px; color: #4b5563; }
+body.page-inkorg .ix-merge-k { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #8a93a1; margin-bottom: 6px; }
+body.page-inkorg .ix-merge-keep { display: flex; flex-direction: column; gap: 2px; border: 1px solid rgba(26, 31, 39, 0.1); border-radius: 10px; padding: 10px 12px; background: #f7f8fa; }
+body.page-inkorg .ix-merge-keep b { font-size: 14px; }
+body.page-inkorg .ix-merge-keep span:last-child { font-size: 12.5px; color: #4b5563; }
+body.page-inkorg .ix-merge-search { display: block; margin: 12px 0 10px; }
+body.page-inkorg .ix-merge-search input { width: 100%; box-sizing: border-box; font: inherit; font-size: 13.5px; border: 1px solid rgba(26, 31, 39, 0.16); border-radius: 8px; padding: 8px 11px; }
+body.page-inkorg .ix-merge-cand { display: flex; gap: 10px; align-items: flex-start; border: 1px solid rgba(26, 31, 39, 0.12); border-radius: 10px; padding: 9px 12px; margin-bottom: 6px; cursor: pointer; }
+body.page-inkorg .ix-merge-cand:has(input:checked) { border-color: #0a66c2; background: rgba(10, 102, 194, 0.05); }
+body.page-inkorg .ix-merge-cand input { margin-top: 3px; accent-color: #0a66c2; }
+body.page-inkorg .ix-merge-cb { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+body.page-inkorg .ix-merge-cb b { font-size: 13.5px; }
+body.page-inkorg .ix-merge-cb > span { font-size: 12px; color: #4b5563; }
+body.page-inkorg .ix-merge-cb em { font-style: normal; font-size: 12.5px; color: #6b7280; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 510px; }
+body.page-inkorg .ix-merge-none, body.page-inkorg .ix-merge-status { font-size: 12.5px; color: #6b7280; margin: 6px 0; }
+body.page-inkorg .ix-merge-prev { margin-top: 12px; border-top: 1px solid rgba(26, 31, 39, 0.1); padding-top: 10px; }
+body.page-inkorg .ix-merge-pr { display: flex; gap: 12px; font-size: 12.5px; padding: 2px 0; }
+body.page-inkorg .ix-merge-pr time { flex: none; width: 92px; color: #6b7280; font-variant-numeric: tabular-nums; }
+body.page-inkorg .ix-merge-pn { margin: 8px 0 0; font-size: 12px; color: #4b5563; line-height: 1.45; }
+body.page-inkorg .ix-merge-f { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+body.page-inkorg .ix-merge-f .ix-btn { height: 36px; padding: 0 16px; }
+
+/* KOM-173: ärendehuvudet på mobil är vänsterställt i alla lägen (vanligt, skrivläge, parkerad/stängd).
+   Den tomma flash-rutan tar ingen plats, raden får full bredd och rubriken ellips. Desktop (≥1024 px) rörs inte. */
+@media screen and (max-width: 1023px) {
+    body.page-inkorg #ix.ix-nd.is-open .ix-casehead,
+    body.page-inkorg #ix.ix-nd.is-open.is-reply-writing .ix-casehead {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    body.page-inkorg #ix.ix-nd.is-open .ix-casehead .ix-flash:empty,
+    body.page-inkorg #ix.ix-nd.is-open.is-reply-writing .ix-casehead .ix-flash:empty {
+        display: none;
+    }
+
+    body.page-inkorg #ix.ix-nd.is-open .ix-casehead .ix-row,
+    body.page-inkorg #ix.ix-nd.is-open.is-reply-writing .ix-casehead .ix-row {
+        flex: 1 1 100%;
+        flex-wrap: wrap;
+        width: 100%;
+        min-width: 0;
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    /* Kontaktpersonsmenyn ligger i flödet efter status/ansvarig (inte i Mer-positionen uppe i tillbakaraden).
+       Mer-menyn (.ix-dd med .ix-more) behåller sin absoluta placering uppe till höger. */
+    body.page-inkorg #ix.ix-nd.is-open .ix-casehead .ix-row > .ix-dd.ix-cp,
+    body.page-inkorg #ix.ix-nd .ix-casehead .ix-row > .ix-dd.ix-cp {
+        position: relative;
+        top: auto;
+        right: auto;
+        z-index: auto;
+    }
+
+    /* I skrivläget försvinner kontaktpersonsknappen, som ansvarig-knappen, så skrivytan inte krymper. */
+    body.page-inkorg #ix.ix-nd.is-open.is-reply-writing .ix-casehead .ix-cp,
+    body.page-inkorg #ix.ix-nd.is-reply-writing .ix-casehead .ix-cp {
+        display: none;
+    }
+
+    body.page-inkorg #ix.ix-nd.is-open .ix-casehead .ix-h1,
+    body.page-inkorg #ix.ix-nd.is-open.is-reply-writing .ix-casehead .ix-h1 {
+        flex: 0 0 100%;
+        min-width: 0;
+        max-width: 100%;
+        text-align: left;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    body.page-inkorg #ix.ix-nd.is-open .ix-casehead .ix-headform {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    body.page-inkorg #ix.ix-nd.is-open .ix-casehead .ix-cp {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    body.page-inkorg #ix.ix-nd.is-open .ix-casehead .ix-cp-btn {
+        max-width: 100%;
+    }
+
+    body.page-inkorg #ix.ix-nd.is-open .ix-casehead .ix-cp-name {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    body.page-inkorg #ix.ix-nd.is-open .ix-casehead .ix-cp-menu {
+        left: 0;
+        right: auto;
+        top: 100%;
+        width: min(360px, calc(100vw - 32px));
+        max-width: calc(100vw - 32px);
+    }
+
+    /* «Till: adress» bryts aldrig tecken för tecken: en rad med ellips. */
+    body.page-inkorg #ix.ix-nd .ix-nd-compose .ix-to,
+    body.page-inkorg #ix.ix-nd.is-open.is-reply-writing .ix-nd-compose .ix-to {
+        min-width: 0;
+        max-width: 100%;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        word-break: normal;
+        overflow-wrap: normal;
+    }
+}
+
+/* KOM-173: menyn «Byt kontaktperson». */
+body.page-inkorg #ix.ix-nd .ix-cp-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+}
+
+body.page-inkorg #ix.ix-nd .ix-cp-menu[hidden] {
+    display: none;
+}
+
+body.page-inkorg #ix.ix-nd .ix-cp-form {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+}
+
+body.page-inkorg #ix.ix-nd .ix-cp-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+body.page-inkorg #ix.ix-nd .ix-cp-who {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+body.page-inkorg #ix.ix-nd .ix-cp-who small,
+body.page-inkorg #ix.ix-nd .ix-cp-hits small {
+    color: var(--text-subtle);
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+body.page-inkorg #ix.ix-nd .ix-cp-search {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--col-line);
+    background: var(--bg-page);
+    color: var(--text-primary);
+    padding: 8px 10px;
+    font: inherit;
+}
+
+body.page-inkorg #ix.ix-nd .ix-cp-hits {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+body.page-inkorg #ix.ix-nd .ix-cp-hits .ix-mi {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    text-align: left;
+}
+
+body.page-inkorg #ix.ix-nd .ix-cp-note {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: var(--text-subtle);
+}

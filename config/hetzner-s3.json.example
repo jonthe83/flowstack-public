@@ -1,0 +1,8 @@
+{
+    "endpoint": "https://hel1.your-objectstorage.com",
+    "region": "hel1",
+    "bucket_attachments": "my-app-attachments",
+    "bucket_backups": "my-app-backups",
+    "access_key": "DIN_HETZNER_ACCESS_KEY",
+    "secret_key": "DIN_HETZNER_SECRET_KEY"
+}

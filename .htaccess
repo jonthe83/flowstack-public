@@ -1,0 +1,126 @@
+# Flowstack (AGPL-3.0-or-later)
+Options -Indexes
+
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "same-origin"
+    Header always set X-Robots-Tag "noindex, nofollow"
+    # Bara /assets med ?v=mtime. Nginx ignorerar det här.
+    Header set Cache-Control "public, max-age=31536000, immutable" env=FLOW_ASSET_IMMUTABLE
+</IfModule>
+<FilesMatch "\.(?:css|js|mjs|svg|woff2?)$">
+    FileETag MTime Size
+</FilesMatch>
+# HSTS sätts från PHP i src/shield.php (bara på HTTPS, max-age=31536000). Nginx ignorerar Header-direktiv.
+
+<IfModule mod_mime.c>
+    AddDefaultCharset UTF-8
+    AddCharset UTF-8 .html
+</IfModule>
+
+<FilesMatch "^(config\.php|config\.example\.php|passwords\.json|passwords\.example\.json|README\.md|AGENTS\.md|.*\.sql)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Deploy till flow: under själva bytet (under en sekund) finns .deploy-maint och allt svarar 503.
+# Bara fel som Apache själv ger använder texten. Appens egna 503-svar behåller sin kropp.
+# Statisk UTF-8-sida (underhall.html): en citerad ErrorDocument-sträng saknar charset och gav fÃ¶rsÃ¶k.
+ErrorDocument 503 /underhall.html
+<IfModule mod_headers.c>
+    Header always set Retry-After "30" env=FLOW_DEPLOY_MAINT
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Authorization når PHP (annars tappar Apache/FastCGI Bearer-nyckeln för /api/v1).
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+    RewriteRule ^\.deploy-staging(?:/|$) - [F,L]
+    RewriteRule ^\.deploy-maint$ - [F,L]
+    RewriteCond %{DOCUMENT_ROOT}/.deploy-maint -f
+    RewriteCond %{REQUEST_URI} !^/deploy-swap-[0-9a-f]+\.php$
+    RewriteCond %{REQUEST_URI} !^/underhall\.html$
+    RewriteRule ^ - [R=503,L,E=FLOW_DEPLOY_MAINT:1]
+    RewriteCond %{REQUEST_URI} ^/assets/.+\.(css|js|svg|woff2?)$
+    RewriteCond %{QUERY_STRING} (^|&)v=[0-9]+
+    RewriteRule ^ - [E=FLOW_ASSET_IMMUTABLE:1]
+    RewriteRule ^data/ - [F,L]
+    RewriteRule ^private/ - [F,L]
+    RewriteRule ^private$ - [F,L]
+    RewriteRule ^privat/ - [F,L]
+    RewriteRule ^privat$ - [F,L]
+    RewriteRule ^privat/fullmakt/signed/ - [F,L]
+    RewriteRule ^privat/fullmakt/originals/ - [F,L]
+    RewriteRule ^data/\.private/fullmakt/signed/ - [F,L]
+    RewriteRule ^data/\.private/fullmakt/originals/ - [F,L]
+    RewriteRule ^privat/fullmakt/installer-signature\.png$ - [F,L]
+    RewriteRule ^data/\.private/fullmakt/installer-signature\.png$ - [F,L]
+    RewriteRule ^src/ - [F,L]
+    RewriteRule ^kunder/ - [F,L]
+    RewriteRule ^tests/ - [F,L]
+    RewriteRule ^fullmakt/data/ - [F,L]
+    RewriteRule ^fullmakt/lib/ - [F,L]
+    RewriteRule ^fullmakt/vendor/ - [F,L]
+    RewriteRule ^gi/data/ - [F,L]
+    RewriteRule ^tools/ - [F,L]
+    RewriteRule ^scripts/ - [F,L]
+    RewriteRule ^deploy/ - [F,L]
+    RewriteRule ^filer\.php$ - [F,L]
+    RewriteRule ^inkorg_list_ops\.php$ - [F,L]
+    RewriteRule ^docs/ - [F,L]
+    RewriteRule \.(?:sqlite|sqlite-wal|sqlite-shm|log)$ - [F,L]
+    RewriteRule ^schema/ - [F,L]
+    RewriteRule (?:^|/)(?:README|AGENTS)\.md$ - [F,L,NC]
+    RewriteRule ^rot/(?:address_lookup|fortnox|logger)\.php$ - [F,L]
+    # app.example.com -> https://app.example.com, samma väg och query. /.well-known/ stannar (Let's Encrypt).
+    RewriteCond %{HTTP_HOST} ^www\.flow\.eu(?::[0-9]+)?$ [NC]
+    RewriteCond %{REQUEST_URI} !^/\.well-known(?:/|$)
+    RewriteRule ^ https://app.example.com%{REQUEST_URI} [R=301,L]
+    # Vanlig HTTP når PHP och sajten svarar 500. Skicka till HTTPS innan PHP.
+    # Hoppa över när en proxy redan terminerat TLS, annars loopar nginx→Apache.
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteCond %{HTTP_HOST} ^[A-Za-z0-9.-]+(?::[0-9]+)?$
+    RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,QSA]
+    # REST-API: /api/v1/* och /api/mcp går till front-controllern (src/api/api_router.php).
+    RewriteRule ^api/v1/(?!index\.php$). api/v1/index.php [L,QSA]
+    RewriteRule ^api/mcp/?$ api/v1/index.php [L,QSA]
+    # OAuth 2.1 för /api/mcp: discovery (/.well-known/oauth-*) och /api/oauth/* går till api/oauth/index.php.
+    # Rör aldrig /.well-known/acme-challenge/ (Let's Encrypt): bara de tre exakta discovery-adresserna routas.
+    RewriteRule ^\.well-known/oauth-protected-resource(?:/api/mcp)?/?$ api/oauth/index.php [L,QSA]
+    RewriteRule ^\.well-known/oauth-authorization-server/?$ api/oauth/index.php [L,QSA]
+    RewriteRule ^api/oauth/(?!index\.php$). api/oauth/index.php [L,QSA]
+    RewriteCond %{REQUEST_METHOD} =POST
+    RewriteCond %{REQUEST_URI} ^(.*/)rot/?$
+    RewriteRule ^rot/?$ %1index.php?p=manuell-order [R=307,L,QSA]
+    RewriteCond %{REQUEST_METHOD} =POST
+    RewriteCond %{REQUEST_URI} ^(.*/)rot/index\.php$
+    RewriteRule ^rot/index\.php$ %1index.php?p=manuell-order [R=307,L,QSA]
+    RewriteCond %{REQUEST_URI} ^(.*/)rot/?$
+    RewriteRule ^rot/?$ %1index.php?p=manuell-order [R=302,L,QSA]
+    RewriteCond %{REQUEST_URI} ^(.*/)rot/index\.php$
+    RewriteRule ^rot/index\.php$ %1index.php?p=manuell-order [R=302,L,QSA]
+    RewriteCond %{REQUEST_URI} ^(.*/)bokning/rot/?$
+    RewriteRule ^bokning/rot/?$ %1index.php?p=manuell-order [R=302,L,QSA]
+    RewriteCond %{REQUEST_URI} ^(.*/)bokning/rot/index\.php$
+    RewriteRule ^bokning/rot/index\.php$ %1index.php?p=manuell-order [R=302,L,QSA]
+</IfModule>
+
+<IfModule mod_php.c>
+    php_value memory_limit 256M
+    <Files "filer.php">
+        php_value auto_prepend_file "src/filer_boot.php"
+    </Files>
+</IfModule>
+<IfModule mod_php8.c>
+    php_value memory_limit 256M
+    <Files "filer.php">
+        php_value auto_prepend_file "src/filer_boot.php"
+    </Files>
+</IfModule>
