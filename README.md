@@ -1,3 +1,13 @@
+> **English summary**
+>
+> Flowstack is a self-hosted, single-tenant business platform for small and medium-sized businesses: contacts, calendar and bookings, inbox, tasks and reminders, quotes, e-signing and cases in one place.
+> It is a plain PHP application with no build step, runs on ordinary web hosting with Apache or Nginx, and uses SQLite or MySQL/MariaDB. Installation is done through a browser-based setup guide (`install.php`).
+> The code is licensed under AGPL-3.0-or-later. The name *Flowstack*, the logo and the design are protected by the trademark policy (`TRADEMARK.md`), and contributions require the CLA (`CLA.md`).
+> This open version is meant for one standalone installation per organisation; it does not include the multi-tenant hosting or the Super Flow Admin used in the Flowstack cloud service.
+> Overview and requirements: https://flowstack.se/oppen-kallkod · Live demo: https://demo.flowstack.se/?demo=1
+>
+> *The documentation below is in Swedish.*
+
 # Flowstack (Open Source / Single-Tenant)
 
 Flowstack är ett webbaserat verksamhetssystem för små och medelstora företag: kontakter, kalender och bokningar, inkorg, att göra/påminnelser, offerter, e-signering, ärenden och integrationer (bl.a. Microsoft 365 / Entra ID och SMS) på ett ställe.
