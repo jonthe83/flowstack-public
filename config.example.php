@@ -16,6 +16,10 @@ if (PHP_SAPI !== 'cli' && realpath((string) ($_SERVER['SCRIPT_FILENAME'] ?? ''))
 return [
     'timezone' => 'Europe/Stockholm',
 
+    // Länken «Drivs av Flowstack» på publika kundsidor (e-signering, avregistrering, mejlval). Standard: visas.
+    // Döljs av false här eller av miljövariabeln FLOWSTACK_HIDE_POWERED_BY=1.
+    // 'powered_by' => false,
+
     // Bakgrundsarbete: tick.php, sms-cron.php, sms-tick.php (svarar 503), webhookarna hook.php,
     // graph-hook.php, webshop-hook.php (svarar 503), samt efter sidvisning: tömning av utskicksspärrens kö
     // (send_guard), mejlkön, offertutskick och ortuppslag för påminnelser.

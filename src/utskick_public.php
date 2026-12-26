@@ -9,6 +9,7 @@ require_once __DIR__ . '/utskick_token.php';
 require_once __DIR__ . '/utskick_suppress.php';
 require_once __DIR__ . '/utskick_events.php';
 require_once __DIR__ . '/utskick_render.php';
+require_once __DIR__ . '/powered_by.php';
 
 /**
  * @return array{code:int,headers:array<string,string>,body:string}
@@ -379,8 +380,8 @@ function flow_utskick_public_html(int $code, string $title, string $inner, strin
     $titleSafe = htmlspecialchars($title, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     $html = '<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         . '<title>' . $titleSafe . '</title>'
-        . '<style>body{margin:0;background:#f4f1ea;color:#1c1915;font-family:Georgia,serif;}main{max-width:32rem;margin:2rem auto;padding:1.25rem;background:#fff;border:1px solid #e4ddd0;border-radius:16px;}button{min-height:44px;padding:0 16px;margin:8px 8px 0 0;background:#1f4d3a;color:#fff;border:0;border-radius:8px;font-size:16px;}h1{font-size:1.4rem;}</style>'
-        . '</head><body><main data-view="' . htmlspecialchars($view, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '"><h1>' . $titleSafe . '</h1>' . $inner . '</main></body></html>';
+        . '<style>body{margin:0;background:#f4f1ea;color:#1c1915;font-family:Georgia,serif;}main{max-width:32rem;margin:2rem auto;padding:1.25rem;background:#fff;border:1px solid #e4ddd0;border-radius:16px;}button{min-height:44px;padding:0 16px;margin:8px 8px 0 0;background:#1f4d3a;color:#fff;border:0;border-radius:8px;font-size:16px;}h1{font-size:1.4rem;}.flow-powered{margin:0 0 2rem;text-align:center;font-size:12px;}.flow-powered a{color:#6b6357;text-decoration:none;}.flow-powered a:hover,.flow-powered a:focus{text-decoration:underline;}</style>'
+        . '</head><body><main data-view="' . htmlspecialchars($view, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '"><h1>' . $titleSafe . '</h1>' . $inner . '</main>' . flow_powered_by_footer_html() . '</body></html>';
 
     return [
         'code' => $code,

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once dirname(__DIR__, 2) . '/src/shield.php';
 flow_deny_if_direct(__FILE__);
+require_once dirname(__DIR__, 2) . '/src/powered_by.php';
 
 function fullmakt_layout_start(string $title, string $pageClass = ''): void
 {
@@ -32,6 +33,7 @@ function fullmakt_layout_start(string $title, string $pageClass = ''): void
 function fullmakt_layout_end(?string $js = null): void
 {
     ?>
+    <?= flow_powered_by_footer_html() ?>
     </div>
     <?php if ($js): ?>
     <?php

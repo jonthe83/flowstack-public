@@ -8,6 +8,7 @@ flow_deny_if_direct(__FILE__);
 require_once __DIR__ . '/mail_pref.php';
 require_once __DIR__ . '/system_mail.php';
 require_once __DIR__ . '/utskick_events.php';
+require_once __DIR__ . '/powered_by.php';
 
 /**
  * Publik inställningssida. Token är HMAC över adressen. Ingen inloggning.
@@ -183,6 +184,9 @@ function flow_mail_pref_public_html(
         . '.bird p{margin:0;font-size:16px;font-weight:600;}'
         . '.is-free .bird{animation:flyoff 2.8s ease-in forwards;}'
         . '@keyframes flyoff{0%,28%{transform:translate(0,0);opacity:1}100%{transform:translate(70vw,-32vh) rotate(-8deg);opacity:0}}'
+        . '.flow-powered{padding:0 16px 32px;text-align:center;font-size:12px;}'
+        . '.flow-powered a{color:var(--text-secondary);text-decoration:none;}'
+        . '.flow-powered a:hover,.flow-powered a:focus{text-decoration:underline;}'
         . '@media (prefers-reduced-motion:reduce){.is-free .bird{animation:none;opacity:1;transform:none}}'
         . '@media (max-width:768px){main{padding:24px 16px 48px}.hero{padding:32px 0 24px}.actions{align-items:stretch}.btn{width:100%;}}';
     $bird = '<svg viewBox="0 0 76 48" aria-hidden="true"><path fill="#0A84FF" d="M2 28c12-2 20-12 30-14 2 5 1 10-2 14-8 2-18 4-28 0z"/><path fill="#409CFF" d="M30 16c14-8 28-10 44-7-12 5-22 10-32 18-5-3-8-7-12-11z"/><circle cx="62" cy="12" r="1.6" fill="#F5F5F7"/></svg>';
@@ -213,7 +217,7 @@ function flow_mail_pref_public_html(
     $view = $email === '' ? 'ogiltig' : ($slip ? 'fri' : 'preferens');
     $html = '<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         . '<title>' . $titleSafe . '</title><style>' . $css . '</style></head><body><main class="hero"><article class="card"><div class="card-text" data-view="'
-        . $view . '">' . $body . '</div></article></main></body></html>';
+        . $view . '">' . $body . '</div></article></main>' . flow_powered_by_footer_html() . '</body></html>';
 
     return [
         'code' => $code,

@@ -459,3 +459,7 @@ a.foranmalan-open:focus {
 .alp-facts div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--linje); }
 .alp-facts dt { color: var(--hjalp); font-size: 14px; }
 .alp-facts dd { margin: 0; text-align: right; word-break: break-word; }
+
+.flow-powered { margin: 32px 0 0; text-align: center; font-size: 12px; }
+.flow-powered a { color: var(--hjalp); text-decoration: none; }
+.flow-powered a:hover, .flow-powered a:focus { text-decoration: underline; }

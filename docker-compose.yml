@@ -1,0 +1,40 @@
+# Flowstack (AGPL-3.0-or-later). Se DOCKER.md. Variablerna beskrivs i .env.example.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${FLOWSTACK_BIND:-127.0.0.1}:${FLOWSTACK_PORT:-8080}:8080"
+    environment:
+      # Förifyller installationsguiden. Lösenordet förifylls aldrig.
+      FLOWSTACK_DB_HOST: db
+      FLOWSTACK_DB_NAME: ${FLOWSTACK_DB_NAME:-flowstack}
+      FLOWSTACK_DB_USER: ${FLOWSTACK_DB_USER:-flowstack}
+      FLOWSTACK_HIDE_POWERED_BY: ${FLOWSTACK_HIDE_POWERED_BY:-0}
+    volumes:
+      - app_data:/var/www/html/data
+      - app_privat:/var/www/privat
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${FLOWSTACK_DB_NAME:-flowstack}
+      MARIADB_USER: ${FLOWSTACK_DB_USER:-flowstack}
+      MARIADB_PASSWORD: ${FLOWSTACK_DB_PASSWORD:?Copy .env.example to .env first}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  app_data:
+  app_privat:
+  db_data:

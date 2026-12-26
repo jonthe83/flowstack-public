@@ -305,9 +305,9 @@ switch ($step) {
             . ($hasMysql ? '<label style="font-weight:500;display:block;margin:6px 0"><input type="radio" name="driver" value="mysql"' . ($defDriver === 'mysql' ? ' checked' : '') . ' onclick="document.getElementById(\'fs-mysql-fields\').style.display=\'block\'"> MySQL / MariaDB (rekommenderas för produktion)</label>' : '')
             . '</div>'
             . '<div id="fs-mysql-fields" style="display:' . ($defDriver === 'mysql' ? 'block' : 'none') . '">'
-            . '<label>Värd (host, eller värd:port)</label><input type="text" name="host" value="localhost">'
-            . '<label>Databasnamn</label><input type="text" name="name">'
-            . '<label>Användare</label><input type="text" name="user">'
+            . '<label>Värd (host, eller värd:port)</label><input type="text" name="host" value="' . h(getenv('FLOWSTACK_DB_HOST') ?: 'localhost') . '">'
+            . '<label>Databasnamn</label><input type="text" name="name" value="' . h(getenv('FLOWSTACK_DB_NAME') ?: '') . '">'
+            . '<label>Användare</label><input type="text" name="user" value="' . h(getenv('FLOWSTACK_DB_USER') ?: '') . '">'
             . '<label>Lösenord</label><input type="password" name="pass" autocomplete="new-password">'
             . '</div>'
             . $seedBox . '<button>Testa anslutningen och fortsätt</button></form>');
