@@ -1,5 +1,5 @@
 # Flowstack (AGPL-3.0-or-later). Bygger Docker-imagen och publicerar den på GitHub Container Registry.
-# Builds the Docker image and publishes it to ghcr.io/jonthe83/flowstack-public.
+# Builds the Docker image and publishes it to ghcr.io/jonthe83/flowstack-public and docker.io/flowstackab/flowstack.
 name: Docker image
 
 on:
@@ -39,11 +39,20 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Log in to Docker Hub
+        if: github.event_name != 'pull_request' && secrets.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != ''
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
       - name: Image tags and labels
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ${{ env.IMAGE }}
+          images: |
+            ${{ env.IMAGE }}
+            docker.io/flowstackab/flowstack
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
             type=ref,event=tag
