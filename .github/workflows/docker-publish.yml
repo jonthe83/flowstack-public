@@ -1,0 +1,102 @@
+# Flowstack (AGPL-3.0-or-later). Bygger Docker-imagen och publicerar den på GitHub Container Registry.
+# Builds the Docker image and publishes it to ghcr.io/jonthe83/flowstack-public.
+name: Docker image
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  IMAGE: ghcr.io/${{ github.repository }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Log in to ghcr.io
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Image tags and labels
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=ref,event=tag
+            type=semver,pattern={{major}}.{{minor}}
+            type=sha,prefix=sha-
+          labels: |
+            org.opencontainers.image.title=Flowstack
+            org.opencontainers.image.description=Self-hosted, single-tenant business platform for small businesses (PHP, SQLite or MySQL/MariaDB)
+            org.opencontainers.image.source=https://github.com/jonthe83/flowstack-public
+            org.opencontainers.image.url=https://flowstack.se/oppen-kallkod
+            org.opencontainers.image.documentation=https://github.com/jonthe83/flowstack-public/blob/main/DOCKER.md
+            org.opencontainers.image.licenses=AGPL-3.0-or-later
+            org.opencontainers.image.vendor=Flowstack AB
+
+      - name: Build and push (linux/amd64, linux/arm64)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          provenance: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Smoke test build (amd64)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          load: true
+          tags: flowstack-smoke:ci
+          cache-from: type=gha
+
+      - name: Start container and check install guide and blocked folders
+        run: |
+          set -euo pipefail
+          docker run -d --name fs -p 127.0.0.1:8080:8080 flowstack-smoke:ci
+          code=000
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/install.php || true)
+            [ "$code" = "200" ] && break
+            sleep 2
+          done
+          echo "install.php -> $code"
+          [ "$code" = "200" ]
+          fail=0
+          for p in data/ src/bootstrap.php config.example.php; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080/$p")
+            echo "/$p -> $c"
+            case "$c" in 403|404) ;; *) fail=1 ;; esac
+          done
+          docker exec fs sh -c 'id; php -v | head -1; command -v qpdf'
+          docker logs fs 2>&1 | tail -20
+          [ "$fail" = "0" ]
