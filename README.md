@@ -6,7 +6,7 @@
 > This open version is meant for one standalone installation per organisation; it does not include the multi-tenant hosting or the Super Flow Admin used in the Flowstack cloud service.
 > Overview and requirements: https://flowstack.se/oppen-kallkod · Live demo: https://demo.flowstack.se/?demo=1
 >
-> *The documentation below is in Swedish.*
+> *The documentation below is in Swedish. English version: [README.en.md](README.en.md)*
 
 # Flowstack (Open Source / Single-Tenant)
 
